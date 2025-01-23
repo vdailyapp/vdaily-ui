@@ -57,7 +57,7 @@ stages:
 #   dependencies:
 #     - install
 
-build:
+# build:
   # extends: .base_job
   # stage: build
   # script:
