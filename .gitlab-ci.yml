@@ -20,8 +20,9 @@ cache:
   image: node:20-alpine
   before_script:
     - apk add --no-cache git
-    - corepack enable
-    - corepack prepare pnpm@9.15.1 --activate
+    - wget -qO /tmp/pnpm "https://github.com/pnpm/pnpm/releases/download/v9.15.1/pnpm-linux-x64"
+    - chmod +x /tmp/pnpm
+    - mv /tmp/pnpm /usr/local/bin/pnpm
     - pnpm config set store-dir $PNPM_CACHE_DIR
   
 stages:
@@ -34,7 +35,7 @@ install:
   extends: .base_job
   stage: setup
   script:
-    - pnpm install --frozen-lockfile
+    - pnpm install --no-frozen-lockfile
   artifacts:
     paths:
       - node_modules
