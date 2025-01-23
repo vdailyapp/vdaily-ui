@@ -66,8 +66,8 @@ build:
     paths:
       - packages/ui/dist
       - packages/utils/dist
-  dependencies:
-    - install
+  # dependencies:
+  #   - install
 
 publish-ui:
   extends: .base_job
