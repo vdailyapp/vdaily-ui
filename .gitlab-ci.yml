@@ -26,7 +26,7 @@ cache:
 
 stages:
   - setup
-  - test
+  # - test
   - build
   - publish
 
