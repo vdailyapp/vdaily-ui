@@ -1,5 +1,5 @@
 {
-  "extends": "@pnstack/typescript-config/react-library.json",
+  "extends": "@vdailyapp/typescript-config/react-library.json",
   "compilerOptions": {
     "baseUrl": ".",
     "paths": {

@@ -1,5 +1,5 @@
 {
-  "extends": "@pnstack/typescript-config/base.json",
+  "extends": "@vdailyapp/typescript-config/base.json",
   "include": ["."],
   "exclude": ["dist", "build", "node_modules"]
 }

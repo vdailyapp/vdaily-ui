@@ -1,5 +1,5 @@
 {
-  "name": "@pnstack/eslint-config",
+  "name": "@vdailyapp/eslint-config",
   "version": "1.0.1",
   "private": true,
   "devDependencies": {

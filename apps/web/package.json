@@ -10,16 +10,16 @@
     "type-check": "tsc --noEmit"
   },
   "dependencies": {
-    "@pnstack/ui": "workspace:*",
+    "@vdailyapp/ui": "workspace:*",
     "next": "^15.1.6",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },
   "devDependencies": {
     "@next/eslint-plugin-next": "^15.1.6",
-    "@pnstack/eslint-config": "workspace:*",
-    "@pnstack/tailwind-config": "workspace:*",
-    "@pnstack/typescript-config": "workspace:*",
+    "@vdailyapp/eslint-config": "workspace:*",
+    "@vdailyapp/tailwind-config": "workspace:*",
+    "@vdailyapp/typescript-config": "workspace:*",
     "@types/node": "^22.10.7",
     "@types/react": "^19.0.7",
     "@types/react-dom": "^19.0.3",

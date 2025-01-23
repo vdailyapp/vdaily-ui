@@ -1,12 +1,12 @@
 {
-  "name": "@pnstack/tailwind-config",
+  "name": "@vdailyapp/tailwind-config",
   "version": "1.0.1",
   "private": true,
   "exports": {
     ".": "./tailwind.config.ts"
   },
   "devDependencies": {
-    "@pnstack/typescript-config": "workspace:*",
+    "@vdailyapp/typescript-config": "workspace:*",
     "tailwindcss": "^3.4.17"
   }
 }

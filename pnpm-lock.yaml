@@ -20,7 +20,7 @@ importers:
 
   apps/web:
     dependencies:
-      '@pnstack/ui':
+      '@vdailyapp/ui':
         specifier: workspace:*
         version: link:../../packages/ui
       next:
@@ -36,13 +36,13 @@ importers:
       '@next/eslint-plugin-next':
         specifier: ^15.1.6
         version: 15.1.6
-      '@pnstack/eslint-config':
+      '@vdailyapp/eslint-config':
         specifier: workspace:*
         version: link:../../packages/config-eslint
-      '@pnstack/tailwind-config':
+      '@vdailyapp/tailwind-config':
         specifier: workspace:*
         version: link:../../packages/config-tailwind
-      '@pnstack/typescript-config':
+      '@vdailyapp/typescript-config':
         specifier: workspace:*
         version: link:../../packages/config-typescript
       '@types/node':
@@ -80,7 +80,7 @@ importers:
 
   packages/config-tailwind:
     devDependencies:
-      '@pnstack/typescript-config':
+      '@vdailyapp/typescript-config':
         specifier: workspace:*
         version: link:../config-typescript
       tailwindcss:
@@ -146,16 +146,16 @@ importers:
         specifier: ^3.24.1
         version: 3.24.1
     devDependencies:
-      '@pnstack/eslint-config':
+      '@vdailyapp/eslint-config':
         specifier: workspace:*
         version: link:../config-eslint
-      '@pnstack/prettier-config':
+      '@vdailyapp/prettier-config':
         specifier: workspace:*
         version: link:../config-prettier
-      '@pnstack/tailwind-config':
+      '@vdailyapp/tailwind-config':
         specifier: workspace:*
         version: link:../config-tailwind
-      '@pnstack/typescript-config':
+      '@vdailyapp/typescript-config':
         specifier: workspace:*
         version: link:../config-typescript
       '@rollup/plugin-commonjs':
@@ -287,13 +287,13 @@ importers:
 
   packages/utils:
     devDependencies:
-      '@pnstack/eslint-config':
+      '@vdailyapp/eslint-config':
         specifier: workspace:*
         version: link:../config-eslint
-      '@pnstack/prettier-config':
+      '@vdailyapp/prettier-config':
         specifier: workspace:*
         version: link:../config-prettier
-      '@pnstack/typescript-config':
+      '@vdailyapp/typescript-config':
         specifier: workspace:*
         version: link:../config-typescript
       '@rollup/plugin-commonjs':

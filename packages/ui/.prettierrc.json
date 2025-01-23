@@ -1,6 +1,6 @@
 {
   "$schema": "http://json.schemastore.org/prettierrc",
-  "extends": ["@pnstack/prettier-config"],
+  "extends": ["@vdailyapp/prettier-config"],
   "trailingComma": "all",
   "singleQuote": true,
   "overrides": [

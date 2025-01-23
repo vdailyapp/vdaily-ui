@@ -1,5 +1,5 @@
 {
-  "name": "@pnstack/ui",
+  "name": "@vdailyapp/ui",
   "version": "1.0.1",
   "description": "Boilerplate for writing React Libraries bundled with Rollup.js to commonJs and ES6 Modules and Storybook",
   "license": "MIT",
@@ -47,10 +47,10 @@
     "react-dom": "19.x"
   },
   "devDependencies": {
-    "@pnstack/eslint-config": "workspace:*",
-    "@pnstack/prettier-config": "workspace:*",
-    "@pnstack/tailwind-config": "workspace:*",
-    "@pnstack/typescript-config": "workspace:*",
+    "@vdailyapp/eslint-config": "workspace:*",
+    "@vdailyapp/prettier-config": "workspace:*",
+    "@vdailyapp/tailwind-config": "workspace:*",
+    "@vdailyapp/typescript-config": "workspace:*",
     "@rollup/plugin-commonjs": "^28.0.2",
     "@rollup/plugin-node-resolve": "^16.0.0",
     "@rollup/plugin-terser": "^0.4.4",

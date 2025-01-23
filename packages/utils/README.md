@@ -1,17 +1,17 @@
-# @pnstack/utils
+# @vdailyapp/utils
 
 A collection of utility functions for PNStack applications.
 
 ## Installation
 
 ```bash
-pnpm add @pnstack/utils
+pnpm add @vdailyapp/utils
 ```
 
 ## Usage
 
 ```typescript
-import { get, isEmpty, delay, randomString } from "@pnstack/utils";
+import { get, isEmpty, delay, randomString } from "@vdailyapp/utils";
 
 // Access nested object properties safely
 const obj = { user: { profile: { name: "John" } } };

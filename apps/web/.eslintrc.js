@@ -1,3 +1,3 @@
 module.exports = {
-  extends: ["@pnstack/eslint-config/next.js"],
+  extends: ["@vdailyapp/eslint-config/next.js"],
 };
