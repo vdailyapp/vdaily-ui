@@ -8,9 +8,6 @@
     "url": "git+https://github.com/pnstack/template-turbo-ui.git",
     "directory": "packages/utils"
   },
-  "publishConfig": {
-    "access": "public"
-  },
   "main": "dist/index.js",
   "module": "dist/index.js",
   "types": "dist/index.d.ts",
