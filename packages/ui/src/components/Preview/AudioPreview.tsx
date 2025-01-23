@@ -1,8 +1,4 @@
 import React from 'react';
-import P5 from 'p5';
-import { P5Canvas } from '../P5Canvas';
-
-
 
 export type AudioPreviewProps = {
   value: ArrayBuffer;
@@ -16,23 +12,6 @@ const AudioPreview: React.FC<AudioPreviewProps> = ({ value, onChange, type }) =>
 
   return (
     <div className="h-[500px] w-[500px]">
-      <P5Canvas
-        sketch={(width, height) => {
-          return (p5: any) => {
-            let sound;
-            let fft;
-            p5.preload = () => {
-              // sound = p5.loadSound(url);
-              //  sound = new p5.SoundFile();
-              //  sound.setBuffer([decodedBuffer]);
-            };
-            p5.setup = () => {
-              p5.createCanvas(width, height);
-              p5.background(222);
-            };
-          };
-        }}
-      />
       <audio controls className="min-w-80">
         <source src={url} type={type} />
         Your browser does not support the audio tag.

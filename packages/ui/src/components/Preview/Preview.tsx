@@ -15,27 +15,14 @@ export type PreviewProps = {
 export const Preview: React.FC<PreviewProps> = ({ file, onChange }) => {
   const [content, setContent] = useState<string>('');
   const [openPreview, setOpenPreview] = useState<boolean>(false);
-  const [thumbnail, setThumbnail] = useState<string | null>(null);
+  const [thumbnail, setThumbnail] = useState<string>('');
   const [editContent, setEditContent] = useState<string>('');
   const [bufferContent, setBufferContent] = useState<ArrayBuffer>();
-
-  // console.log('bufferContent', bufferContent);
-
-  // const decoder = new TextDecoder('utf-8');
-  // const text = decoder.decode(bufferContent);
-  // console.log(text);
-
-  // const uint8Array = new Uint8Array(bufferContent);
-  // let binaryString = '';
-  // for (let i = 0; i < uint8Array.length; i++) {
-  //   binaryString += uint8Array[i].toString(2).padStart(8, '0') + ' ';
-  // }
-  // console.log(binaryString.trim());
 
   useEffect(() => {
     const reader = new FileReader();
     reader.onload = (e) => {
-      if (e.target) {
+      if (e.target?.result) {
         setBufferContent(e.target.result as ArrayBuffer);
       }
     };
@@ -45,18 +32,24 @@ export const Preview: React.FC<PreviewProps> = ({ file, onChange }) => {
   useEffect(() => {
     const reader = new FileReader();
     reader.onload = (e) => {
-      setContent(e.target.result as string);
+      if (e.target?.result) {
+        setContent(e.target.result as string);
+      }
     };
     if (file.type.startsWith('image/')) {
       reader.onload = (e) => {
-        setThumbnail(e.target.result as string);
+        if (e.target?.result) {
+          setThumbnail(e.target.result as string);
+        }
       };
       reader.readAsDataURL(file);
       return;
     }
     if (file.type.startsWith('video/') || file.type.startsWith('audio/')) {
       reader.onload = (e) => {
-        setThumbnail(e.target.result as string);
+        if (e.target?.result) {
+          setThumbnail(e.target.result as string);
+        }
       };
       reader.readAsDataURL(file);
       return;
@@ -91,13 +84,6 @@ export const Preview: React.FC<PreviewProps> = ({ file, onChange }) => {
           onSave={(file) => {
             onChange?.(file);
           }}
-        ></ImagePreview>
-      );
-      return (
-        <img
-          src={thumbnail ? thumbnail : 'https://via.placeholder.com/150'}
-          alt={file.name}
-          className="h-48 w-full rounded-lg object-cover"
         />
       );
     }
@@ -112,13 +98,8 @@ export const Preview: React.FC<PreviewProps> = ({ file, onChange }) => {
     }
 
     if (file.type.startsWith('audio/')) {
+      if (!bufferContent) return null;
       return <AudioPreview value={bufferContent} onChange={(file) => {}} type={file.type} />;
-      return (
-        <audio controls className="w-full">
-          <source src={thumbnail} type={file.type} />
-          Your browser does not support the audio tag.
-        </audio>
-      );
     }
 
     return (
@@ -155,16 +136,6 @@ export const Preview: React.FC<PreviewProps> = ({ file, onChange }) => {
         </div>
       </div>
       {renderPreview()}
-      {/* <Modal
-        isOpen={openPreview}
-        onClose={() => setOpenPreview(false)}
-        onSave={() => {
-          handleSave();
-          setOpenPreview(false);
-        }}
-      >
-        {renderPreview()}
-      </Modal> */}
     </div>
   );
 };
