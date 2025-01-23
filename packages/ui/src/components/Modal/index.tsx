@@ -1,6 +1,6 @@
 import { Fragment } from 'react';
 import { Dialog, Transition } from '@headlessui/react';
-import Icon from '../Icon';
+import { Icon } from '../Icon';
 
 export type ModalProps = React.PropsWithChildren<{
   isOpen: boolean;

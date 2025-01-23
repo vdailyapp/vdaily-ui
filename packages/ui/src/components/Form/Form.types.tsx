@@ -1,0 +1,16 @@
+export enum FormType {
+  Text = 'Text',
+  Number = 'Number',
+  Date = 'Date',
+  DateRange = 'DateRange',
+  MonthYear = 'MonthYear',
+  Select = 'Select',
+  Checkbox = 'Checkbox',
+  Radio = 'Radio',
+  Switch = 'Switch',
+  Markdown = 'Markdown',
+  File = 'File',
+  DateTime = 'DateTime',
+  Code = 'Code',
+  Password = 'Password',
+}

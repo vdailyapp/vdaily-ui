@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useDropzone } from 'react-dropzone';
 import { v4 as uuidv4 } from 'uuid';
 
-import Icon from '../../Icon';
+import { Icon } from '../../Icon';
 import { Preview } from '../../Preview/Preview';
 import { InputProps } from '../Input.type';
 

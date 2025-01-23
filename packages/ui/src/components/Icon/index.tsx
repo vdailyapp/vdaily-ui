@@ -53,7 +53,7 @@ export type IconProps<T extends keyof typeof iconSets> = {
   className?: string;
 } & (T extends keyof iconSetsProps ? iconSetsProps[T] : never);
 
-export default function Icon<T extends keyof typeof iconSets = 'default'>({
+export function Icon<T extends keyof typeof iconSets = 'default'>({
   name,
   type,
   fontSize = 24, // Default font size

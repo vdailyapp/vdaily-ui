@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import moment from 'moment';
 
-import Icon from '../Icon';
+import { Icon } from '../Icon';
 
 import AudioPreview from './AudioPreview';
 import ImagePreview from './ImagePreview';
