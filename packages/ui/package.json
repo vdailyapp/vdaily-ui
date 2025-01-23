@@ -48,10 +48,6 @@
     "react-dom": "19.x"
   },
   "devDependencies": {
-    "@vdailyapp/eslint-config": "workspace:*",
-    "@vdailyapp/prettier-config": "workspace:*",
-    "@vdailyapp/tailwind-config": "workspace:*",
-    "@vdailyapp/typescript-config": "workspace:*",
     "@rollup/plugin-commonjs": "^28.0.2",
     "@rollup/plugin-node-resolve": "^16.0.0",
     "@rollup/plugin-terser": "^0.4.4",
@@ -69,6 +65,10 @@
     "@types/p5": "^1.7.6",
     "@types/react": "^19.0.2",
     "@types/react-dom": "^19.0.2",
+    "@vdailyapp/eslint-config": "workspace:*",
+    "@vdailyapp/prettier-config": "workspace:*",
+    "@vdailyapp/tailwind-config": "workspace:*",
+    "@vdailyapp/typescript-config": "workspace:*",
     "@vitejs/plugin-react": "^4.3.4",
     "autoprefixer": "^10.4.20",
     "clsx": "^2.1.1",
@@ -99,6 +99,7 @@
   "dependencies": {
     "@headlessui/react": "^2.2.0",
     "@hookform/resolvers": "^3.10.0",
+    "@monaco-editor/react": "^4.6.0",
     "@radix-ui/react-dialog": "^1.1.5",
     "antd": "^5.23.2",
     "classnames": "^2.5.1",

@@ -1,10 +1,8 @@
 import React from 'react';
-import dynamic from 'next/dynamic';
 import P5 from 'p5';
+import { P5Canvas } from '../P5Canvas';
 
 
-
-const P5Canvas = dynamic(() => import('@/components/ui/P5Canvas'), { ssr: false });
 
 export type AudioPreviewProps = {
   value: ArrayBuffer;

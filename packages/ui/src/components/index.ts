@@ -4,7 +4,6 @@ export * from './Image';
 export * from './Badge';
 export * from './Button';
 export * from './utils';
-export * from './hooks';
 export * from './Card';
 export * from './Divider';
 export * from './Drawer';
