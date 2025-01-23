@@ -1,45 +1,32 @@
-import { ButtonHTMLAttributes, FC, ReactNode } from "react";
-import cx from "clsx";
+import React, { PropsWithChildren } from 'react';
 
-export interface IButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  children?: ReactNode;
-  variant?: "primary" | "secondary" | "outline";
-  size?: "sm" | "md" | "lg";
-}
+import { useThemeProps } from '../hooks/use-theme-props';
+import { cn } from '../utils';
 
-export const Button: FC<IButtonProps> = ({
-  onClick,
-  disabled,
-  className,
-  children,
-  variant = "primary",
-  size = "md",
-  ...rest
-}) => {
-  const baseStyles =
-    "inline-flex items-center hello justify-center rounded-md font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 border border-red-500";
-
-  const variants = {
-    primary: "bg-blue-600 text-white hover:bg-blue-700 focus-visible:ring-blue-500",
-    secondary: "bg-gray-600 text-white hover:bg-gray-700 focus-visible:ring-gray-500",
-    outline: "border-2 border-gray-300 hover:bg-gray-50 focus-visible:ring-gray-500",
+type ButtonProps = PropsWithChildren &
+  React.ButtonHTMLAttributes<HTMLButtonElement> & {
+    disabled?: boolean;
+    title?: string;
+    variant?: 'primary' | 'secondary' | 'ghost';
   };
 
-  const sizes = {
-    sm: "h-8 px-3 text-sm",
-    md: "h-10 px-4 text-base",
-    lg: "h-12 px-6 text-lg",
-  };
+export const Button: React.FC<ButtonProps> = (props) => {
+  const { children, disabled, title, className, ...res } = useThemeProps({
+    name: 'Button',
+    props: { ...props },
+  });
 
   return (
     <button
-      type="button"
-      className={cx(baseStyles, variants[variant], sizes[size], disabled && "opacity-50 cursor-not-allowed", className)}
-      onClick={onClick}
+      className={cn(
+        `center flex h-10 items-center whitespace-nowrap rounded-2xl px-3 font-semibold text-white`,
+        disabled ? 'cursor-not-allowed bg-gray-300' : 'bg-gray-700 hover:bg-gray-800',
+        className,
+      )}
       disabled={disabled}
-      {...rest}
+      {...res}
     >
-      {children}
+      {title || children}
     </button>
   );
 };

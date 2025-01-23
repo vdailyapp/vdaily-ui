@@ -1,9 +1,10 @@
 {
   "extends": "@pnstack/typescript-config/react-library.json",
   "compilerOptions": {
-    "baseUrl": "./src",
+    "baseUrl": ".",
     "paths": {
-      "*": ["*"]
+      // "*": ["*"],
+      "@/*": ["src/*"]
     },
     "outDir": "dist"
   },
