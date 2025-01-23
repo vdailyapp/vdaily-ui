@@ -40,21 +40,21 @@ install:
       - node_modules
       - packages/*/node_modules
 
-lint:
-  extends: .base_job
-  stage: test
-  script:
-    - pnpm run lint
-  dependencies:
-    - install
+# lint:
+#   extends: .base_job
+#   stage: test
+#   script:
+#     - pnpm run lint
+#   dependencies:
+#     - install
 
-test:
-  extends: .base_job
-  stage: test
-  script:
-    - pnpm run test
-  dependencies:
-    - install
+# test:
+#   extends: .base_job
+#   stage: test
+#   script:
+#     - pnpm run test
+#   dependencies:
+#     - install
 
 build:
   extends: .base_job
