@@ -28,7 +28,7 @@ cache:
 stages:
   # - setup
   # - test
-  - build
+  # - build
   - publish
 
 # install:
@@ -58,14 +58,14 @@ stages:
 #     - install
 
 build:
-  extends: .base_job
-  stage: build
-  script:
-    - pnpm run build
-  artifacts:
-    paths:
-      - packages/ui/dist
-      - packages/utils/dist
+  # extends: .base_job
+  # stage: build
+  # script:
+  #   - pnpm run build
+  # artifacts:
+  #   paths:
+  #     - packages/ui/dist
+  #     - packages/utils/dist
   # dependencies:
   #   - install
 
@@ -73,26 +73,27 @@ publish-ui:
   extends: .base_job
   stage: publish
   script:
+    - pnpm run build
     - |
       echo "@vdaily:registry=https://${CI_SERVER_HOST}/api/v4/projects/${CI_PROJECT_ID}/packages/npm/" > .npmrc
       echo "//${CI_SERVER_HOST}/api/v4/projects/${CI_PROJECT_ID}/packages/npm/:_authToken=${CI_JOB_TOKEN}" >> .npmrc
-    - cd packages/ui
-    - pnpm publish --no-git-checks
+    # - cd packages/ui
+    - pnpm -r publish --no-git-checks --access public
   # rules:
   #   - if: $CI_COMMIT_TAG
-  dependencies:
-    - build
+  # dependencies:
+  #   - build
 
-publish-utils:
-  extends: .base_job
-  stage: publish
-  script:
-    - |
-      echo "@vdaily:registry=https://${CI_SERVER_HOST}/api/v4/projects/${CI_PROJECT_ID}/packages/npm/" > .npmrc
-      echo "//${CI_SERVER_HOST}/api/v4/projects/${CI_PROJECT_ID}/packages/npm/:_authToken=${CI_JOB_TOKEN}" >> .npmrc
-    - cd packages/utils
-    - pnpm publish --no-git-checks
-  # rules:
-  #   - if: $CI_COMMIT_TAG
-  dependencies:
-    - build
+# publish-utils:
+#   extends: .base_job
+#   stage: publish
+#   script:
+#     - |
+#       echo "@vdaily:registry=https://${CI_SERVER_HOST}/api/v4/projects/${CI_PROJECT_ID}/packages/npm/" > .npmrc
+#       echo "//${CI_SERVER_HOST}/api/v4/projects/${CI_PROJECT_ID}/packages/npm/:_authToken=${CI_JOB_TOKEN}" >> .npmrc
+#     - cd packages/utils
+#     - pnpm publish --no-git-checks
+#   # rules:
+#   #   - if: $CI_COMMIT_TAG
+#   dependencies:
+#     - build
