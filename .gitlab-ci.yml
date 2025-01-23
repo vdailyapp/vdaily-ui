@@ -23,22 +23,23 @@ cache:
     - corepack enable
     - corepack prepare pnpm@latest --activate
     - pnpm config set store-dir $PNPM_CACHE_DIR
+    - pnpm install --no-frozen-lockfile
 
 stages:
-  - setup
+  # - setup
   # - test
   - build
   - publish
 
-install:
-  extends: .base_job
-  stage: setup
-  script:
-    - pnpm install --no-frozen-lockfile
-  artifacts:
-    paths:
-      - node_modules
-      - packages/*/node_modules
+# install:
+#   extends: .base_job
+#   stage: setup
+#   script:
+#     - pnpm install --no-frozen-lockfile
+#   artifacts:
+#     paths:
+#       - node_modules
+#       - packages/*/node_modules
 
 # lint:
 #   extends: .base_job
