@@ -56,3 +56,71 @@ This Turborepo has some additional tools already setup for you:
 - [TypeScript](https://www.typescriptlang.org/) for static type checking
 - [ESLint](https://eslint.org/) for code linting
 - [Prettier](https://prettier.io) for code formatting
+
+## CI/CD and Package Publishing
+
+This repository is configured with automated CI/CD pipelines for both GitLab and GitHub. The pipelines handle building, testing, and publishing packages to their respective package registries.
+
+### Package Registry Configuration
+
+#### GitLab Package Registry
+
+The GitLab CI pipeline will automatically publish packages to the GitLab Package Registry when a new tag is pushed. The configuration uses the built-in CI_JOB_TOKEN for authentication.
+
+To consume packages from GitLab Package Registry:
+
+1. Add authentication to your .npmrc:
+```
+@vdaily:registry=https://gitlab.com/api/v4/projects/${PROJECT_ID}/packages/npm/
+//gitlab.com/api/v4/projects/${PROJECT_ID}/packages/npm/:_authToken=${CI_JOB_TOKEN}
+```
+
+2. Install the package:
+```bash
+pnpm add @vdaily/ui @vdaily/utils
+```
+
+#### GitHub Packages
+
+The GitHub Actions workflow will publish packages to GitHub Packages when a new tag is pushed. The workflow uses GITHUB_TOKEN for authentication.
+
+To consume packages from GitHub Packages:
+
+1. Add authentication to your .npmrc:
+```
+@vdaily:registry=https://npm.pkg.github.com
+//npm.pkg.github.com/:_authToken=${GITHUB_TOKEN}
+```
+
+2. Install the package:
+```bash
+pnpm add @vdaily/ui @vdaily/utils
+```
+
+### Publishing Process
+
+1. Update package versions in the respective package.json files
+2. Create and push a new tag:
+```bash
+git tag v1.0.0
+git push origin v1.0.0
+```
+
+This will trigger both CI pipelines to:
+1. Run tests
+2. Build packages
+3. Publish to respective registries
+
+### CI/CD Pipeline Structure
+
+Both pipelines include:
+- Dependency installation with pnpm
+- Linting checks
+- Unit tests
+- Package building
+- Package publishing (on tags only)
+- Caching for faster builds
+
+The full configurations can be found in:
+- `.gitlab-ci.yml` - GitLab CI configuration
+- `.github/workflows/publish.yml` - GitHub Actions configuration
