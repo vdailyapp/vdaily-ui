@@ -10,7 +10,6 @@
   },
   "publishConfig": {
     "access": "public",
-    "@vdaily:registry": "https://npm.pkg.github.com"
   },
   "main": "dist/index.js",
   "module": "dist/index.js",

@@ -9,8 +9,7 @@
     "directory": "packages/utils"
   },
   "publishConfig": {
-    "access": "public",
-    "@vdaily:registry": "https://npm.pkg.github.com"
+    "access": "public"
   },
   "main": "dist/index.js",
   "module": "dist/index.js",
