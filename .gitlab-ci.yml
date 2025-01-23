@@ -23,7 +23,6 @@ cache:
     - corepack enable
     - corepack prepare pnpm@latest --activate
     - pnpm config set store-dir $PNPM_CACHE_DIR
-    - pnpm i -g pnpm@9.15.1
 
 stages:
   - setup
@@ -35,7 +34,7 @@ install:
   extends: .base_job
   stage: setup
   script:
-    - pnpm install --frozen-lockfile
+    - pnpm install --no-frozen-lockfile
   artifacts:
     paths:
       - node_modules
