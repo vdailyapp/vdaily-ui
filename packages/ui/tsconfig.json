@@ -2,8 +2,8 @@
   "extends": "@vdailyapp/typescript-config/react-library.json",
   "compilerOptions": {
     "baseUrl": ".",
+    "jsx": "preserve",
     "paths": {
-      // "*": ["*"],
       "@/*": ["src/*"]
     },
     "outDir": "dist"
