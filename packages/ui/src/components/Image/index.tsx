@@ -1,7 +1,6 @@
 import React from 'react';
-import { Image as AntdImage } from 'antd';
-type Props<T = any> = React.ImgHTMLAttributes<T>;
+import { Image as AntdImage, ImageProps } from 'antd';
 
-export const Image = (props: Props) => {
+export const Image = (props: ImageProps) => {
   return <AntdImage {...props} />;
 };

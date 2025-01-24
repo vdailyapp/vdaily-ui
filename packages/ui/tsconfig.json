@@ -1,13 +1,33 @@
 {
-  "extends": "@vdailyapp/typescript-config/react-library.json",
   "compilerOptions": {
-    "baseUrl": ".",
-    "jsx": "preserve",
-    "paths": {
-      "@/*": ["src/*"]
-    },
-    "outDir": "dist"
+    "target": "ES6",
+    "module": "ESNext",
+    "lib": ["DOM", "DOM.Iterable", "ESNext"],
+    "declaration": true,
+    "declarationMap": true,
+    "sourceMap": true,
+    "outDir": "./dist",
+    "rootDir": "./src",
+    "strict": true,
+    "moduleResolution": "node",
+    "allowSyntheticDefaultImports": true,
+    "esModuleInterop": true,
+    "jsx": "react-jsx",
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "isolatedModules": true,
+    "allowJs": false,
+    "resolveJsonModule": true,
+    "types": ["jest", "node"]
   },
-  "include": ["src", "*.tsx", "*.ts", "eslint.config.js"],
-  "exclude": ["coverage", "config", "dist", "node_modules/**"]
+  "include": ["src"],
+  "exclude": [
+    "node_modules",
+    "dist",
+    "**/*.stories.tsx",
+    "**/*.test.tsx",
+    "**/*.spec.tsx",
+    "**/__tests__",
+    "**/__mocks__"
+  ]
 }
