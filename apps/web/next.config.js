@@ -1,5 +1,17 @@
 /** @type {import('next').NextConfig} */
-module.exports = {
+const nextConfig = {
   reactStrictMode: true,
-  transpilePackages: ["@vdailyapp/ui"],
+  webpack(config) {
+    config.module.rules.push({
+      test: /\.svg$/,
+      issuer: {
+        and: [/\.(js|ts)x?$/],
+      },
+      use: ['@svgr/webpack'],
+    });
+
+    return config;
+  },
 };
+
+module.exports = nextConfig;
