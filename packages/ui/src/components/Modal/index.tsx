@@ -1,116 +1,140 @@
-import { Fragment } from 'react';
-import { Dialog, Transition } from '@headlessui/react';
-import { Icon } from '../Icon';
+import React, { useEffect, useCallback, useMemo, useRef } from 'react';
+import ReactDOM from 'react-dom';
+import { motion, AnimatePresence } from 'motion/react';
 
-export type ModalProps = React.PropsWithChildren<{
+interface ModalProps {
+  /** Controls the visibility of the modal */
   isOpen: boolean;
+  /** Callback function called when the modal should close */
   onClose: () => void;
-  title?: string | React.ReactNode;
-  description?: string;
-  size?: 'sm' | 'md' | 'lg' | 'xl';
-  closeOnOverlayClick?: boolean;
-  showCloseButton?: boolean;
-  padding?: string;
-  rounded?: string;
-  overlayBlur?: boolean;
-  footer?: React.ReactNode;
-  initialFocus?: React.MutableRefObject<HTMLElement | null>;
-}>;
+  /** The content to be rendered inside the modal */
+  children?: React.ReactNode;
+  /** Optional title for the modal - used for accessibility */
+  title?: string;
+  /** Optional class name for the modal container */
+  className?: string;
+  /** Optional class name for the backdrop */
+  backdropClassName?: string;
+  /** Whether to close on backdrop click - defaults to true */
+  closeOnBackdropClick?: boolean;
+  /** Whether to close on Escape key press - defaults to true */
+  closeOnEsc?: boolean;
+}
 
 export const Modal: React.FC<ModalProps> = ({
   isOpen,
   onClose,
   children,
   title,
-  description,
-  size = 'md',
-  closeOnOverlayClick = true,
-  showCloseButton = true,
-  padding = 'p-6',
-  rounded = 'rounded-xl',
-  overlayBlur = false,
-  footer,
-  initialFocus,
+  className = '',
+  backdropClassName = '',
+  closeOnBackdropClick = true,
+  closeOnEsc = true,
 }) => {
-  const sizeClasses = {
-    sm: 'max-w-md',
-    md: 'max-w-lg',
-    lg: 'max-w-2xl',
-    xl: 'max-w-4xl',
-  };
+  const modalRef = useRef<HTMLDivElement>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
 
-  return (
-    <Transition appear show={isOpen} as={Fragment}>
-      <Dialog
-        as="div"
-        className="fixed inset-0 z-50 overflow-y-auto"
-        onClose={closeOnOverlayClick ? onClose : () => {}}
-        initialFocus={initialFocus}
+  // Memoize the portal element to prevent unnecessary re-renders
+  const portalElement = useMemo(() => {
+    if (typeof document === 'undefined') return null;
+    return document.body;
+  }, []);
+
+  const handleBackdropClick = useCallback(
+    (event: React.MouseEvent) => {
+      if (closeOnBackdropClick && event.target === event.currentTarget) {
+        onClose();
+      }
+    },
+    [closeOnBackdropClick, onClose],
+  );
+
+  const handleKeyDown = useCallback(
+    (event: KeyboardEvent) => {
+      if (closeOnEsc && event.key === 'Escape') {
+        onClose();
+      }
+    },
+    [closeOnEsc, onClose],
+  );
+
+  // Handle focus management
+  useEffect(() => {
+    if (isOpen) {
+      // Store the current focused element
+      previousFocusRef.current = document.activeElement as HTMLElement;
+      // Focus the modal
+      modalRef.current?.focus();
+
+      return () => {
+        // Restore focus when modal closes
+        previousFocusRef.current?.focus();
+      };
+    }
+  }, [isOpen]);
+
+  // Add event listeners
+  useEffect(() => {
+    if (isOpen) {
+      document.addEventListener('keydown', handleKeyDown);
+      return () => {
+        document.removeEventListener('keydown', handleKeyDown);
+      };
+    }
+  }, [isOpen, handleKeyDown]);
+
+  // Prevent body scroll when modal is open
+  useEffect(() => {
+    if (isOpen) {
+      document.body.style.overflow = 'hidden';
+      return () => {
+        document.body.style.overflow = '';
+      };
+    }
+  }, [isOpen]);
+
+  if (!isOpen || !portalElement) return null;
+
+  return ReactDOM.createPortal(
+    <AnimatePresence>
+      <div
+        className="fixed inset-0 z-50 flex items-center justify-center overflow-x-hidden overflow-y-auto"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={title ? 'modal-title' : undefined}
       >
-        <div className="min-h-screen px-4 text-center">
-          <Transition.Child
-            as={Fragment}
-            enter="ease-out duration-150"
-            enterFrom="opacity-0"
-            enterTo="opacity-100"
-            leave="ease-in duration-100"
-            leaveFrom="opacity-100"
-            leaveTo="opacity-0"
-          >
-            <Dialog.Overlay className={`fixed inset-0 bg-black/30 ${overlayBlur ? 'backdrop-blur-sm' : ''}`} />
-          </Transition.Child>
+        {/* Backdrop */}
+        <motion.div
+          onClick={handleBackdropClick}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 0.5 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.3 }}
+          className={`fixed inset-0 bg-black opacity-50 ${backdropClassName}`}
+          aria-hidden="true"
+        />
 
-          {/* Centering trick */}
-          <span className="inline-block h-screen align-middle" aria-hidden="true">
-            &#8203;
-          </span>
-
-          <Transition.Child
-            as={Fragment}
-            enter="ease-out duration-150"
-            enterFrom="opacity-0 scale-95"
-            enterTo="opacity-100 scale-100"
-            leave="ease-in duration-100"
-            leaveFrom="opacity-100 scale-100"
-            leaveTo="opacity-0 scale-95"
-          >
-            <div
-              className={`relative inline-block w-full ${sizeClasses[size]} ${padding} ${rounded} bg-white text-left align-middle shadow-2xl transition-all`}
-            >
-              {/* Header */}
-              <div className="mb-4 flex items-center justify-between">
-                <div className="pr-4">
-                  {title && (
-                    <Dialog.Title as="h3" className="text-lg font-semibold leading-6 text-gray-900">
-                      {title}
-                    </Dialog.Title>
-                  )}
-                  {description && (
-                    <Dialog.Description className="mt-1 text-sm text-gray-500">{description}</Dialog.Description>
-                  )}
-                </div>
-                {showCloseButton && (
-                  <button
-                    onClick={onClose}
-                    className="-m-1 p-1 text-gray-400 transition-colors hover:text-gray-500"
-                    aria-label="Close"
-                  >
-                    <Icon name="IoMdClose:io" className="h-5 w-5 cursor-pointer" />
-                  </button>
-                )}
-              </div>
-
-              {/* Content */}
-              <div className="max-h-[70vh] overflow-y-auto">
-                <div className="pr-2">{children}</div>
-              </div>
-
-              {/* Footer */}
-              {footer && <div className="mt-6 border-t border-gray-100 pt-4">{footer}</div>}
-            </div>
-          </Transition.Child>
-        </div>
-      </Dialog>
-    </Transition>
+        {/* Modal Content */}
+        <motion.div
+          ref={modalRef}
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={{ opacity: 1, scale: 1 }}
+          exit={{ opacity: 0, scale: 0.9 }}
+          transition={{ type: 'spring', stiffness: 300, damping: 20 }}
+          className={`relative w-auto max-w-3xl mx-auto my-6 ${className}`}
+          tabIndex={-1}
+        >
+          <div className="relative flex flex-col w-full bg-white border-0 rounded-lg shadow-lg">
+            {title && (
+              <h2 id="modal-title" className="sr-only">
+                {title}
+              </h2>
+            )}
+            <div className="relative flex-auto p-6">{children}</div>
+          </div>
+        </motion.div>
+      </div>
+    </AnimatePresence>,
+    portalElement,
   );
 };

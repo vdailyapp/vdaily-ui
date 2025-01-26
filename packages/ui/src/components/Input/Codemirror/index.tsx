@@ -25,17 +25,19 @@ export const Codemirror: React.FC<CodeMirrorProps> = ({ value, onChange, languag
     }
   };
   return (
-    <AutoSizer>
-      {({ width, height }) => (
-        <CodeMirror
-          value={value}
-          height={`${height}px`}
-          width={`${width}px`}
-          theme={oneDark}
-          extensions={[...getLanguageSupport()]}
-          onChange={onChange}
-        />
-      )}
-    </AutoSizer>
+    <div className="w-full min-h-[300px]">
+      <AutoSizer>
+        {({ width, height }) => (
+          <CodeMirror
+            value={value}
+            height={`${height}px`}
+            width={`${width}px`}
+            theme={oneDark}
+            extensions={[...getLanguageSupport()]}
+            onChange={onChange}
+          />
+        )}
+      </AutoSizer>
+    </div>
   );
 };

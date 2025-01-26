@@ -20,3 +20,4 @@ export * from './Tabs';
 export * from './Text';
 export * from './Table';
 export * from './Dialog';
+export * from './FlatList';

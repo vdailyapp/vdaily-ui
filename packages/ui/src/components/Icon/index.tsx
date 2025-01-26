@@ -4,86 +4,97 @@ import * as fa6Icons from 'react-icons/fa6';
 import * as fcIcons from 'react-icons/fc';
 import * as ioIcons from 'react-icons/io';
 import * as luIcons from 'react-icons/lu';
-
-// import * as svgIcons from '@/assets/svgs';
-const svgIcons = {};
+import * as luxIcon from 'lucide-react';
+import { get, memoize, merge } from 'lodash';
 
 import { cn } from '../utils';
 
+// Constants
+const DEFAULT_FONT_SIZE = 24;
+const DEFAULT_ICON_SET = 'default';
+
+// Icon set definitions with stronger typing
 const iconSets = {
-  default: svgIcons,
+  default: luxIcon,
   lu: luIcons,
   fa6: fa6Icons,
   fc: fcIcons,
   fa5: fa5Icons,
   io: ioIcons,
-  svg: svgIcons,
+  svg: luxIcon,
 } as const;
 
-export const allIconName: any = Object.keys(iconSets)
-  .map((set) => {
-    return Object.keys(iconSets[set]).map((icon) => `${icon}:${set}`);
-  })
-  .flat();
+type IconSet = typeof iconSets;
+type IconSetKey = keyof IconSet;
 
-export type iconSetsProps = {
-  default: IconBaseProps;
-  lu: IconBaseProps;
-  fa6: IconBaseProps;
-  fc: IconBaseProps;
-  fa5: IconBaseProps;
-  svg: IconBaseProps;
+// Memoized function to get all icon names
+const getAllIconNames = memoize(() =>
+  Object.entries(iconSets).flatMap(([set, icons]) => Object.keys(icons).map((icon) => `${icon}:${set}`)),
+);
+
+export const allIconName = getAllIconNames();
+
+// Type definitions
+type BaseIconProps = {
+  name: string;
+  type?: IconSetKey;
+  fontSize?: number;
+  width?: number;
+  height?: number;
+  className?: string;
+  fallback?: React.ReactNode;
 };
 
-export type IconSetName<T extends keyof typeof iconSets> = keyof (typeof iconSets)[T];
-export type IconName =
-  | `${IconSetName<'lu'>}:lu`
-  | `${IconSetName<'fa6'>}:fa6`
-  | `${IconSetName<'fc'>}:fc`
-  | `${IconSetName<'fa5'>}:fa5`
-  | `${IconSetName<'svg'>}:svg`
-  | `${IconSetName<'io'>}:io`
-  | IconSetName<'default'>;
+export type IconProps = BaseIconProps & IconBaseProps;
 
-export type IconProps<T extends keyof typeof iconSets> = {
-  name: IconName;
-  type?: T;
-  fontSize?: number; // Allow custom font size
-  width?: number; // Allow custom width
-  height?: number; // Allow custom height
-  className?: string;
-} & (T extends keyof iconSetsProps ? iconSetsProps[T] : never);
+// Memoized function to get icon component
+const getIconComponent = memoize(
+  (name: string, type: IconSetKey): React.ComponentType<IconBaseProps> | undefined => {
+    const iconSet = get(iconSets, type || DEFAULT_ICON_SET);
+    return get(iconSet, name);
+  },
+  (name, type) => `${name}-${type}`,
+);
 
-export function Icon<T extends keyof typeof iconSets = 'default'>({
+export function Icon({
   name,
-  type,
-  fontSize = 24, // Default font size
+  type = DEFAULT_ICON_SET,
+  fontSize = DEFAULT_FONT_SIZE,
   width,
   height,
   className,
+  fallback = null,
   ...props
-}: IconProps<T>) {
-  const [iconName, iconType] = name?.split(':') as [string, T | undefined];
-  const IconComponent = (iconSets[iconType || 'default'] as any)?.[iconName];
+}: IconProps) {
+  try {
+    const [iconName, iconType = type] = name?.split(':') as [string, IconSetKey];
 
-  const finalWidth = width || fontSize;
-  const finalHeight = height || fontSize;
+    if (!iconName) {
+      console.error('Invalid icon name provided:', name);
+      return fallback;
+    }
 
-  if (IconComponent) {
+    const IconComponent = getIconComponent(iconName, iconType);
+
+    if (!IconComponent) {
+      console.error(`Icon not found: ${name}`);
+      return fallback;
+    }
+
+    const dimensions = {
+      width: width || fontSize,
+      height: height || fontSize,
+    };
+
+    const iconProps = merge({}, dimensions, props);
+
     return (
-      <div className={cn('text-[24px]', className)}>
-        <IconComponent width={finalWidth} height={finalHeight} {...props} />
+      <div className={cn('inline-flex items-center justify-center', className)}>
+        <IconComponent {...iconProps} />
       </div>
     );
+  } catch (error) {
+    console.error('Error rendering icon:', error);
+    return fallback;
   }
-
-  return (
-    <img
-      alt="icon"
-      src={IconComponent}
-      width={finalWidth || 24}
-      height={finalHeight || 24}
-      className={cn('object-cover', className)}
-    />
-  );
 }

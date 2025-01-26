@@ -1,8 +1,8 @@
 /** @type {import('tailwindcss').Config} */
-import sharedConfig from "@vdailyapp/tailwind-config";
+import sharedConfig from '@vdailyapp/tailwind-config';
 
 export default {
-  content: ["./src/**/*.{js,jsx,ts,tsx}"],
+  content: ['./src/**/*.{js,jsx,ts,tsx}'],
   ...sharedConfig,
-  plugins: [require("@tailwindcss/forms"), ...(sharedConfig.plugins || [])],
+  plugins: [require('@tailwindcss/forms'), ...(sharedConfig.plugins || [])],
 };
