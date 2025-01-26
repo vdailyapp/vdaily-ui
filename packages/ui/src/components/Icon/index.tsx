@@ -5,7 +5,8 @@ import * as fcIcons from 'react-icons/fc';
 import * as ioIcons from 'react-icons/io';
 import * as luIcons from 'react-icons/lu';
 
-import * as svgIcons from '@/assets/svgs';
+// import * as svgIcons from '@/assets/svgs';
+const svgIcons = {};
 
 import { cn } from '../utils';
 

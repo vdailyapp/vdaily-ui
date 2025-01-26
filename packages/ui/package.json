@@ -38,7 +38,8 @@
     "check-types": "tsc --noEmit true",
     "ci": "pnpm lint && pnpm test --watch=false",
     "test": "vitest --config ./vitest.config.ts",
-    "release": "pnpm ci && pnpm build && pnpm publish"
+    "release": "pnpm ci && pnpm build && pnpm publish",
+    "storybook": "pnpm run dev"
   },
   "peerDependencies": {
     "clsx": "2.x",

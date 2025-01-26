@@ -1,5 +1,6 @@
 import type { Preview } from '@storybook/react';
 import '../src/styles/globals.scss';
+import '@vdailyapp/ui/styles.css';
 
 const preview: Preview = {
   parameters: {
