@@ -4,8 +4,6 @@ import { chunk } from 'lodash';
 
 import { cn } from '../utils';
 
-import 'react-virtualized/styles.css';
-
 export type FlatListProps<T = any> = {
   data: T[];
   renderItem: ({ item, index }: { item: T; index: number }) => React.ReactNode;
@@ -30,11 +28,7 @@ export const FlatList: React.FC<FlatListProps> = ({
   const rowRenderer = useCallback(
     ({ index, key, style }: ListRowProps) => {
       return (
-        <div
-          key={keyExtractor?.(data[index], index)}
-          style={style}
-          className={`flex w-full flex-row items-center`}
-        >
+        <div key={keyExtractor?.(data[index], index)} style={style} className={`flex w-full flex-row items-center`}>
           {Array(columnCount)
             .fill(columnCount)
             .map((_, i) => (

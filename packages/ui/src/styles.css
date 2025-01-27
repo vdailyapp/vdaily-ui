@@ -5,3 +5,5 @@
 }
 @tailwind components;
 @tailwind utilities;
+
+@import 'react-virtualized/styles.css';

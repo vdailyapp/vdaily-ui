@@ -2,8 +2,6 @@ import * as React from 'react';
 import { ColumnDef, flexRender, getCoreRowModel, Row, useReactTable } from '@tanstack/react-table';
 import { useVirtualizer } from '@tanstack/react-virtual';
 
-// import './index.css';
-
 type Person = {
   firstName: string;
   lastName: string;
@@ -82,9 +80,7 @@ export function Table() {
                   width: `${header.getSize()}px`,
                 }}
               >
-                {header.isPlaceholder
-                  ? null
-                  : flexRender(header.column.columnDef.header, header.getContext())}
+                {header.isPlaceholder ? null : flexRender(header.column.columnDef.header, header.getContext())}
               </th>
             ))}
           </tr>
@@ -144,9 +140,7 @@ export function Table() {
           <tr key={footerGroup.id}>
             {footerGroup.headers.map((header) => (
               <th key={header.id}>
-                {header.isPlaceholder
-                  ? null
-                  : flexRender(header.column.columnDef.footer, header.getContext())}
+                {header.isPlaceholder ? null : flexRender(header.column.columnDef.footer, header.getContext())}
               </th>
             ))}
           </tr>
