@@ -11,12 +11,7 @@ interface DropdownProps {
   className?: string;
 }
 
-export const Dropdown: React.FC<DropdownProps> = ({
-  renderLabel,
-  renderContent,
-  position = 'left',
-  className = '',
-}) => {
+export const Dropdown = ({ renderLabel, renderContent, position = 'left', className = '' }: DropdownProps) => {
   const [isOpen, setIsOpen] = useState(false);
   const [topPosition, setTopPosition] = useState(0);
   const dropdownRef = useRef<HTMLDivElement>(null);
@@ -42,7 +37,7 @@ export const Dropdown: React.FC<DropdownProps> = ({
 
   return (
     <div ref={dropdownRef} className={`relative inline-block ${className}`}>
-      <div ref={labelRef} onClick={() => setIsOpen(!isOpen)}>
+      <div className="cursor-pointer" ref={labelRef} onClick={() => setIsOpen(!isOpen)}>
         {renderLabel()}
       </div>
       <AnimatePresence>
@@ -53,10 +48,7 @@ export const Dropdown: React.FC<DropdownProps> = ({
             exit={{ scale: 0.95, opacity: 0 }}
             transition={{ duration: 0.2 }}
             style={{ top: topPosition }}
-            className={cn(
-              'absolute z-50 min-w-[8rem] whitespace-nowrap',
-              position === 'right' ? 'right-0' : 'left-0',
-            )}
+            className={cn('absolute z-50 min-w-[8rem] whitespace-nowrap', position === 'right' ? 'right-0' : 'left-0')}
           >
             <Card>{renderContent()}</Card>
           </motion.div>
