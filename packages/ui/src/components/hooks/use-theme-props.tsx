@@ -1,18 +1,73 @@
 import { get, merge } from 'lodash';
+import { useMemo } from 'react';
+import { ClassValue } from 'clsx';
 
 import { theme } from '../theme';
+import { cn } from '../utils';
 import { ComponentKeys } from '../types';
 
-export const useThemeProps = ({ name, props }: { name: ComponentKeys; props: any }) => {
-  if (!theme?.[name]) return;
-  const variant = props.variant || 'default';
+interface BaseThemeProps {
+  className?: string;
+  variant?: string;
+}
 
-  const defaultProps = get(theme, `${name}.default`);
+interface ThemeVariantProps extends BaseThemeProps {
+  [key: string]: any;
+}
 
-  if (variant) {
-    const resProps = get(theme, `${name}.variant.${variant}`);
-    return merge({}, defaultProps, resProps, props);
-  }
+interface UseThemePropsOptions<T> {
+  name: ComponentKeys;
+  props: T;
+}
 
-  return merge({}, defaultProps, props);
+function isThemeVariantProps(obj: unknown): obj is ThemeVariantProps {
+  return typeof obj === 'object' && obj !== null;
+}
+
+export const useThemeProps = <T extends BaseThemeProps>({ name, props }: UseThemePropsOptions<T>): T => {
+  return useMemo(() => {
+    try {
+      // If no theme exists for component, return original props
+      if (!theme?.[name]) {
+        if (process.env.NODE_ENV !== 'production') {
+          console.warn(`Theme not found for component: ${name}`);
+        }
+        return props;
+      }
+
+      const variant = props.variant || 'default';
+
+      // Get theme properties with type checking
+      const themeConfig = theme[name];
+      const defaultTheme = themeConfig.default;
+      const variantTheme = variant !== 'default' && themeConfig.variant ? themeConfig.variant[variant] : undefined;
+
+      // Apply type guards
+      const defaultProps = isThemeVariantProps(defaultTheme) ? defaultTheme : {};
+      const variantProps = isThemeVariantProps(variantTheme) ? variantTheme : {};
+
+      // Create props without className to avoid duplication
+      const propsWithoutClassName = {
+        ...props,
+        className: undefined,
+      };
+
+      // Merge all props except className
+      const baseProps = merge({}, defaultProps, variantProps, propsWithoutClassName) as T;
+
+      // Merge classNames separately using cn utility
+      const className = cn(defaultProps.className, variantProps.className, props.className);
+
+      // Return final merged props with className
+      return {
+        ...baseProps,
+        className: className || undefined,
+      };
+    } catch (error) {
+      if (process.env.NODE_ENV !== 'production') {
+        console.error(`Error in useThemeProps for ${name}:`, error);
+      }
+      return props;
+    }
+  }, [name, props]);
 };
