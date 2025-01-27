@@ -1,6 +1,6 @@
 {
   "name": "@vdailyapp/ui",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "description": "Boilerplate for writing React Libraries bundled with Rollup.js to commonJs and ES6 Modules and Storybook",
   "license": "MIT",
   "repository": {
@@ -125,7 +125,7 @@
     "react-virtualized": "^9.22.6",
     "recharts": "^2.15.0",
     "tailwind-merge": "^2.6.0",
-    "uuid": "^11.0.5",
+    "uuid": "^11.0.6",
     "zod": "^3.24.1"
   }
 }
