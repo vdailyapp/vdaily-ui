@@ -39,7 +39,8 @@
     "ci": "pnpm lint && pnpm test --watch=false",
     "test": "vitest --config ./vitest.config.ts",
     "release": "pnpm ci && pnpm build && pnpm publish",
-    "storybook": "pnpm run dev"
+    "storybook": "pnpm run dev",
+    "build:css": "npx @tailwindcss/cli -i ./src/styles/tailwind.css -o ./dist/styles.css"
   },
   "peerDependencies": {
     "clsx": "2.x",

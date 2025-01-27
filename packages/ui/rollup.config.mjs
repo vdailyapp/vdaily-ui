@@ -15,7 +15,7 @@ import autoprefixer from 'autoprefixer';
 
 const packageJson = JSON.parse(readFileSync('./package.json'));
 
-export default defineConfig(
+export default defineConfig([
   {
     input: './src/index.ts',
     output: [
@@ -32,49 +32,32 @@ export default defineConfig(
       commonjs(),
       svgr(),
       url(),
-      postcss({
-        plugins: [
-          tailwindcss(),
-          autoprefixer()
-        ],
-        minimize: true,
-        extract: 'styles.css',
-      }),
       typescript({
         tsconfig: './tsconfig.json',
         typescript: typescriptEngine,
         sourceMap: false,
-        exclude: [
-          'coverage',
-          '.storybook',
-          'storybook-static',
-          'config',
-          'dist',
-          'node_modules/**',
-          '*.cjs',
-          '*.mjs',
-          '**/__snapshots__/*',
-          '**/.storybook/*',
-          '**/__tests__',
-          '**/*.test.js+(|x)',
-          '**/*.test.ts+(|x)',
-          '**/*.mdx',
-          '**/*.story.ts+(|x)',
-          '**/*.story.js+(|x)',
-          '**/*.stories.ts+(|x)',
-          '**/*.stories.js+(|x)',
-          'setupTests.ts',
-          'vite.config.ts',
-          'vitest.config.ts',
-        ],
       }),
       terser(),
     ],
   },
   {
-    input: 'dist/src/index.d.ts',
+    input: './src/global.d.ts',
     output: [{ file: 'dist/index.d.ts', format: 'esm' }],
     external: [/\.(sc|sa|c)ss$/],
     plugins: [dts()],
   },
-);
+  {
+    input: './src/styles.css', // File CSS đầu vào
+    output: {
+      file: './dist/styles.css', // File CSS đầu ra
+    },
+    plugins: [
+      postcss({
+        extract: true, // Xuất file CSS riêng biệt
+        minimize: true, // Tối ưu hóa CSS
+        sourceMap: true, // Tạo source map (tuỳ chọn)
+        plugins: [tailwindcss(), autoprefixer()],
+      }),
+    ],
+  },
+]);
