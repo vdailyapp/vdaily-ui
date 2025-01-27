@@ -118,7 +118,9 @@ export const Button = memo(
         {!loading && startIcon && <span className="mr-2 inline-flex items-center">{startIcon}</span>}
 
         {/* Main Content */}
-        <span className={cn('inline-flex items-center', (startIcon || loading) && 'ml-2', endIcon && 'mr-2')}>
+        <span
+          className={cn('flex items-center justify-center', (startIcon || loading) && 'ml-2', endIcon && 'mr-2')}
+        >
           {content}
         </span>
 

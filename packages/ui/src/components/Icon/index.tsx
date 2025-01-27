@@ -27,6 +27,16 @@ const iconSets = {
 type IconSet = typeof iconSets;
 type IconSetKey = keyof IconSet;
 
+export type IconSetName<T extends keyof typeof iconSets> = keyof (typeof iconSets)[T];
+export type IconName =
+  | `${IconSetName<'lu'>}:lu`
+  | `${IconSetName<'fa6'>}:fa6`
+  | `${IconSetName<'fc'>}:fc`
+  | `${IconSetName<'fa5'>}:fa5`
+  | `${IconSetName<'svg'>}:svg`
+  | `${IconSetName<'io'>}:io`
+  | IconSetName<'default'>;
+
 // Memoized function to get all icon names
 const getAllIconNames = memoize(() =>
   Object.entries(iconSets).flatMap(([set, icons]) => Object.keys(icons).map((icon) => `${icon}:${set}`)),
@@ -36,7 +46,7 @@ export const allIconName = getAllIconNames();
 
 // Type definitions
 type BaseIconProps = {
-  name: string;
+  name: IconName;
   type?: IconSetKey;
   fontSize?: number;
   width?: number;
