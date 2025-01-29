@@ -8,7 +8,6 @@ import terser from '@rollup/plugin-terser';
 import svgr from '@svgr/rollup';
 import external from 'rollup-plugin-peer-deps-external';
 import postcss from 'rollup-plugin-postcss';
-import dts from 'rollup-plugin-dts';
 import typescriptEngine from 'typescript';
 import tailwindcss from 'tailwindcss';
 import autoprefixer from 'autoprefixer';
@@ -40,12 +39,6 @@ export default defineConfig([
       terser(),
     ],
   },
-  // {
-  //   input: './src/global.d.ts',
-  //   output: [{ file: 'dist/index.d.ts', format: 'esm' }],
-  //   external: [/\.(sc|sa|c)ss$/],
-  //   plugins: [dts()],
-  // },
   {
     input: './src/styles.css', // File CSS đầu vào
     output: {
