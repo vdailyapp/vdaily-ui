@@ -4,7 +4,7 @@ export const theme: ThemeProps = {
   Button: {
     default: {
       className:
-        'inline-flex items-center justify-center rounded-2xl font-semibold transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60',
+        'inline-flex items-center justify-center rounded-2xl font-semibold transition-colors duration-200 focus:outline-none disabled:cursor-not-allowed disabled:opacity-60',
     },
     variant: {
       primary: {

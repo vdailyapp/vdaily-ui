@@ -1,5 +1,7 @@
 import React, { forwardRef, useCallback, useEffect, useImperativeHandle, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Modal } from '../Modal';
+import { Button } from '../Button';
 
 type AppAlertType = 'success' | 'error' | 'warning' | 'info';
 
@@ -47,20 +49,16 @@ const AppAlertRoot: React.ForwardRefRenderFunction<AppAlertRef> = (_, ref) => {
   }, [dismiss]);
 
   return (
-    isOpen && (
-      <div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-25">
-        <div className="w-11/12 max-w-md rounded-lg bg-white p-6">
-          <div className="mb-4 text-center">
-            <p className="text-lg font-bold">{message}</p>
-          </div>
-          <div className="flex justify-center">
-            <button onClick={dismiss} className="rounded bg-gray-800 px-4 py-2 font-semibold text-white">
-              ok
-            </button>
-          </div>
+    <Modal isOpen={isOpen} onClose={dismiss} className="">
+      <div className="flex w-full flex-col space-y-4">
+        <div>{message}</div>
+        <div className="w-full flex justify-center items-center">
+          <Button className="w-full max-w-[150px]" onClick={dismiss}>
+            {t('ok')}
+          </Button>
         </div>
       </div>
-    )
+    </Modal>
   );
 };
 
