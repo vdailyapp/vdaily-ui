@@ -47,7 +47,6 @@ export const Form = <T extends FieldValues>({
 
   const { reset, watch } = methods;
 
-  // Add watch effect for onChange
   useEffect(() => {
     if (onChange) {
       const subscription = watch((value) => {
@@ -56,16 +55,6 @@ export const Form = <T extends FieldValues>({
       return () => subscription.unsubscribe();
     }
   }, [watch, onChange, methods]);
-
-  const handleSubmit = () => {
-    methods.handleSubmit((data) => {
-      if (onSubmit) onSubmit(data);
-    })();
-  };
-
-  useImperativeHandle(ref, () => ({
-    handleSubmit,
-  }));
 
   useEffect(() => {
     // Find all labels
@@ -84,8 +73,18 @@ export const Form = <T extends FieldValues>({
     });
   }, []);
 
+  const handleSubmit = () => {
+    methods.handleSubmit((data) => {
+      if (onSubmit) onSubmit(data);
+    })();
+  };
+
+  useImperativeHandle(ref, () => ({
+    handleSubmit,
+  }));
+
   return (
-    <Card>
+    <div className={className}>
       <FormProvider<T> {...methods}>
         {children}
         <SubmitterButton
@@ -99,7 +98,7 @@ export const Form = <T extends FieldValues>({
           }}
         />
       </FormProvider>
-    </Card>
+    </div>
   );
 };
 
