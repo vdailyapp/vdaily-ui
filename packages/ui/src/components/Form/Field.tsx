@@ -70,7 +70,7 @@ export const Field: React.FC<PropsWithChildren<FieldProps>> = ({
 
   return (
     <Controller
-      key={name}
+      name={name}
       control={control}
       rules={rules}
       render={({ field: { onChange, onBlur, value }, fieldState, formState }) => {
@@ -112,7 +112,6 @@ export const Field: React.FC<PropsWithChildren<FieldProps>> = ({
           </div>
         );
       }}
-      name={name}
       {...props}
     />
   );

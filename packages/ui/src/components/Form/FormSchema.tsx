@@ -1,4 +1,4 @@
-import { forwardRef, useMemo } from 'react';
+import { useMemo } from 'react';
 import { FieldValues } from 'react-hook-form';
 import { z } from 'zod';
 
@@ -45,17 +45,13 @@ export const formTypeToComponent = {
 };
 
 export const FormSchema = <T extends FieldValues>({ config, layout, ...props }: FormSchemaProps<T>) => {
-  const schema = useMemo(() => {
-    return z.object(Object.fromEntries(config.map((item) => [item.name, item.schema ?? z.any()])));
-  }, [config]);
-
   const renderInput = (item: FormConfig) => {
     const Component = formTypeToComponent[item.type ?? FormType.Text] || TextInput;
     return <Component {...item.inputProps} />;
   };
 
   return (
-    <Form validationSchema={schema} {...props}>
+    <Form {...props}>
       <div className="w-full space-y-2">
         {config?.map((item) => (
           <Field
