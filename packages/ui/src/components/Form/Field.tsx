@@ -13,7 +13,6 @@ export type FieldProps = Omit<ComponentProps<typeof Controller>, 'render'> & {
   layout?: 'horizontal' | 'vertical';
   onChange?: (value: any, methods?: UseFormReturn) => void;
   depsFields?: string[];
-
   onDepsChange?: (value: any, methods?: UseFormReturn) => void;
 };
 
