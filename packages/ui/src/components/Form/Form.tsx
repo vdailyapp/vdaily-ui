@@ -8,12 +8,15 @@ import {
   useForm,
   useFormContext,
   UseFormProps,
+  UseFormReturn,
 } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 
 import { SubmitterButton } from '../Button';
 
 import { Field } from './Field';
+import { Card } from '../Card';
+import { FormRef } from './Form.types';
 
 export type FormProps<T extends FieldValues> = PropsWithChildren &
   UseFormProps<T> & {
@@ -23,12 +26,8 @@ export type FormProps<T extends FieldValues> = PropsWithChildren &
     ref?: RefObject<FormRef>;
     validationSchema?: any;
     layout?: 'horizontal' | 'vertical';
-    onChange?: (data: T) => void;
+    onChange?: (data: T, form?: UseFormReturn<T>) => void;
   };
-
-export type FormRef = {
-  handleSubmit: () => void;
-};
 
 export const Form = <T extends FieldValues>({
   children,
@@ -52,11 +51,11 @@ export const Form = <T extends FieldValues>({
   useEffect(() => {
     if (onChange) {
       const subscription = watch((value) => {
-        onChange(value as T);
+        onChange(value as T, methods);
       });
       return () => subscription.unsubscribe();
     }
-  }, [watch, onChange]);
+  }, [watch, onChange, methods]);
 
   const handleSubmit = () => {
     methods.handleSubmit((data) => {
@@ -86,19 +85,21 @@ export const Form = <T extends FieldValues>({
   }, []);
 
   return (
-    <FormProvider<T> {...methods}>
-      {children}
-      <SubmitterButton
-        okTitle="Submit"
-        cancelTitle="Clear"
-        onOk={() => {
-          handleSubmit();
-        }}
-        onCancel={() => {
-          reset();
-        }}
-      />
-    </FormProvider>
+    <Card>
+      <FormProvider<T> {...methods}>
+        {children}
+        <SubmitterButton
+          okTitle="Submit"
+          cancelTitle="Clear"
+          onOk={() => {
+            handleSubmit();
+          }}
+          onCancel={() => {
+            reset();
+          }}
+        />
+      </FormProvider>
+    </Card>
   );
 };
 

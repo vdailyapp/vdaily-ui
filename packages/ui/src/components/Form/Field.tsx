@@ -1,5 +1,5 @@
-import React, { ComponentProps, PropsWithChildren, ReactElement } from 'react';
-import { Controller, useFormContext } from 'react-hook-form';
+import React, { ComponentProps, PropsWithChildren, ReactElement, useEffect } from 'react';
+import { Controller, useFormContext, UseFormReturn, useWatch } from 'react-hook-form';
 
 import { cn } from '../utils';
 
@@ -11,6 +11,10 @@ export type FieldProps = Omit<ComponentProps<typeof Controller>, 'render'> & {
   containerProps?: React.HTMLAttributes<HTMLDivElement>;
   inputContainerStyle?: React.CSSProperties;
   layout?: 'horizontal' | 'vertical';
+  onChange?: (value: any, methods?: UseFormReturn) => void;
+  depsFields?: string[];
+
+  onDepsChange?: (value: any, methods?: UseFormReturn) => void;
 };
 
 export const Field: React.FC<PropsWithChildren<FieldProps>> = ({
@@ -23,9 +27,33 @@ export const Field: React.FC<PropsWithChildren<FieldProps>> = ({
   inputContainerStyle,
   renderLabel,
   layout,
+  onChange: _onChange,
+  depsFields,
+  onDepsChange,
   ...props
 }) => {
-  const { control } = useFormContext();
+  const methods = useFormContext();
+
+  const { control, setValue } = methods;
+
+  const watchDeps = useWatch({
+    control: control,
+    name: depsFields ? depsFields : [],
+  });
+
+  useEffect(() => {
+    if (!depsFields || depsFields.length === 0) {
+      return;
+    }
+
+    const deps = watchDeps.reduce((acc, cur, index) => {
+      acc[depsFields[index]] = cur;
+      return acc;
+    }, {});
+
+    const res = onDepsChange?.(deps, methods);
+    setValue(name, res);
+  }, [watchDeps]);
 
   const _renderTitle = () => {
     if (renderLabel) {
@@ -46,8 +74,13 @@ export const Field: React.FC<PropsWithChildren<FieldProps>> = ({
       key={name}
       control={control}
       rules={rules}
-      render={({ field: { onChange, onBlur, value }, fieldState }) => {
+      render={({ field: { onChange, onBlur, value }, fieldState, formState }) => {
         const inputStyle = fieldState.error ? 'border-red-500 border-[1px]' : '';
+
+        const handleOnChange = (value: any) => {
+          onChange(value);
+          _onChange?.(value, methods);
+        };
 
         return (
           <div
@@ -65,7 +98,7 @@ export const Field: React.FC<PropsWithChildren<FieldProps>> = ({
                 {React.Children.map(children, (child) => {
                   if (React.isValidElement(child)) {
                     return React.cloneElement(child as ReactElement, {
-                      onChange,
+                      onChange: handleOnChange,
                       onBlur,
                       value,
                       className: cn(child.props.className, inputStyle),
@@ -75,9 +108,7 @@ export const Field: React.FC<PropsWithChildren<FieldProps>> = ({
                 })}
               </div>
 
-              {fieldState.error && (
-                <div className="text-sm font-semibold text-red-500">{fieldState.error.message}</div>
-              )}
+              {fieldState.error && <div className="text-sm font-semibold text-red-500">{fieldState.error.message}</div>}
             </div>
           </div>
         );

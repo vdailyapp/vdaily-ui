@@ -1,5 +1,5 @@
 import React, { forwardRef, useMemo } from 'react';
-import { ControllerProps, FieldValues } from 'react-hook-form';
+import { ControllerProps, FieldValues, UseFormReturn } from 'react-hook-form';
 import { z, ZodSchema } from 'zod';
 
 import { Codemirror } from '../Input';
@@ -21,20 +21,7 @@ import {
 
 import { Field } from './Field';
 import { Form, FormProps } from './Form';
-import { FormType } from './Form.types';
-
-export type FormConfig = {
-  label?: string;
-  name: string;
-  type?: FormType;
-  defaultValue?: any;
-  rules?: ControllerProps['rules'];
-  inputProps?: any;
-  render?: (item: FormConfig) => React.ReactNode;
-  InputComponent?: React.ElementType;
-  schema?: ZodSchema;
-  layout?: 'horizontal' | 'vertical' | 'inline';
-};
+import { FormConfig, FormRef, FormType } from './Form.types';
 
 export type FormSchemaProps<T extends FieldValues> = FormProps<T> & {
   config: FormConfig[];
@@ -59,7 +46,7 @@ export const formTypeToComponent = {
 
 export const FormSchema = forwardRef(function FormSchema<T extends FieldValues>(
   { config, layout, ...props }: FormSchemaProps<T>,
-  ref,
+  ref: any,
 ) {
   const schema = useMemo(() => {
     return z.object(Object.fromEntries(config.map((item) => [item.name, item.schema ?? z.any()])));
@@ -81,6 +68,9 @@ export const FormSchema = forwardRef(function FormSchema<T extends FieldValues>(
             label={item.label}
             rules={item.rules}
             layout={layout}
+            onChange={item.onChange}
+            depsFields={item.depsFields}
+            onDepsChange={item.onDepsChange}
           >
             {item.render ? item.render(item) : renderInput(item)}
           </Field>

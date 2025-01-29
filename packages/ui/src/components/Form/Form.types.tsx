@@ -1,3 +1,6 @@
+import { ControllerProps, UseFormReturn } from 'react-hook-form';
+import { ZodSchema } from 'zod';
+
 export enum FormType {
   Text = 'Text',
   Number = 'Number',
@@ -14,3 +17,23 @@ export enum FormType {
   Code = 'Code',
   Password = 'Password',
 }
+
+export type FormRef = {
+  handleSubmit: () => void;
+};
+
+export type FormConfig = {
+  label?: string;
+  name: string;
+  type?: FormType;
+  defaultValue?: any;
+  rules?: ControllerProps['rules'];
+  inputProps?: any;
+  render?: (item: FormConfig) => React.ReactNode;
+  onChange?: (value: any, methods?: UseFormReturn) => void;
+  onDepsChange?: (value: any, methods?: UseFormReturn) => void;
+  depsFields?: string[];
+  InputComponent?: React.ElementType;
+  schema?: ZodSchema;
+  layout?: 'horizontal' | 'vertical' | 'inline';
+};
