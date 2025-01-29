@@ -1,8 +1,8 @@
 import _ from 'lodash';
-export function flattenObject(obj) {
-  const result = {};
+export function flattenObject(obj: any): any {
+  const result: any = {};
 
-  function recurse(curr, key) {
+  function recurse(curr: object, key: string) {
     if (_.isObject(curr) && !_.isDate(curr)) {
       if (_.isArray(curr)) {
         if (curr.every((value) => !_.isObject(value))) {

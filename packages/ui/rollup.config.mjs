@@ -23,7 +23,7 @@ export default defineConfig([
         file: packageJson.module,
         format: 'es',
         exports: 'named',
-        sourcemap: false,
+        sourcemap: true,
       },
     ],
     plugins: [
@@ -40,12 +40,12 @@ export default defineConfig([
       terser(),
     ],
   },
-  {
-    input: './src/global.d.ts',
-    output: [{ file: 'dist/index.d.ts', format: 'esm' }],
-    external: [/\.(sc|sa|c)ss$/],
-    plugins: [dts()],
-  },
+  // {
+  //   input: './src/global.d.ts',
+  //   output: [{ file: 'dist/index.d.ts', format: 'esm' }],
+  //   external: [/\.(sc|sa|c)ss$/],
+  //   plugins: [dts()],
+  // },
   {
     input: './src/styles.css', // File CSS đầu vào
     output: {

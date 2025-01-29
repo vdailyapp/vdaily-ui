@@ -1,6 +1,6 @@
-import React, { forwardRef, useMemo } from 'react';
-import { ControllerProps, FieldValues, UseFormReturn } from 'react-hook-form';
-import { z, ZodSchema } from 'zod';
+import { forwardRef, useMemo } from 'react';
+import { FieldValues } from 'react-hook-form';
+import { z } from 'zod';
 
 import { Codemirror } from '../Input';
 
@@ -21,7 +21,7 @@ import {
 
 import { Field } from './Field';
 import { Form, FormProps } from './Form';
-import { FormConfig, FormRef, FormType } from './Form.types';
+import { FormConfig, FormType } from './Form.types';
 
 export type FormSchemaProps<T extends FieldValues> = FormProps<T> & {
   config: FormConfig[];
@@ -44,10 +44,7 @@ export const formTypeToComponent = {
   [FormType.Password]: PasswordInput,
 };
 
-export const FormSchema = forwardRef(function FormSchema<T extends FieldValues>(
-  { config, layout, ...props }: FormSchemaProps<T>,
-  ref: any,
-) {
+export const FormSchema = <T extends FieldValues>({ config, layout, ...props }: FormSchemaProps<T>) => {
   const schema = useMemo(() => {
     return z.object(Object.fromEntries(config.map((item) => [item.name, item.schema ?? z.any()])));
   }, [config]);
@@ -58,7 +55,7 @@ export const FormSchema = forwardRef(function FormSchema<T extends FieldValues>(
   };
 
   return (
-    <Form ref={ref} validationSchema={schema} {...props}>
+    <Form validationSchema={schema} {...props}>
       <div className="w-full space-y-2">
         {config?.map((item) => (
           <Field
@@ -78,4 +75,4 @@ export const FormSchema = forwardRef(function FormSchema<T extends FieldValues>(
       </div>
     </Form>
   );
-});
+};
