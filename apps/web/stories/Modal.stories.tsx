@@ -19,7 +19,7 @@ const Template = (args) => {
   return (
     <div>
       <Button onClick={toggleModal}>Open Modal</Button>
-      <Modal {...args} isOpen={isOpen} onClose={toggleModal}>
+      <Modal {...args} title="Example modal" isOpen={isOpen} onClose={toggleModal}>
         <p>Hello</p>
       </Modal>
     </div>

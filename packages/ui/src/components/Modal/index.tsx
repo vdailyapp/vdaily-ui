@@ -93,6 +93,8 @@ export const Modal: React.FC<ModalProps> = ({
     }
   }, [isOpen]);
 
+  console.log('title', title);
+
   if (!isOpen || !portalElement) return null;
 
   return ReactDOM.createPortal(
@@ -126,7 +128,7 @@ export const Modal: React.FC<ModalProps> = ({
         >
           <div className="relative flex flex-col w-full bg-white border-0 rounded-lg shadow-lg">
             {title && (
-              <h2 id="modal-title" className="sr-only">
+              <h2 id="modal-title" className="px-6 py-3 text-lg font-semibold text-gray-800 rounded-t-lg">
                 {title}
               </h2>
             )}
