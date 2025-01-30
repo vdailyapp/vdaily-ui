@@ -1,5 +1,3 @@
-import _ from 'lodash';
-
 import { FormConfig, FormType } from './Form.types';
 import { flattenObject } from '../utils';
 
