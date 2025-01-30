@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { useDropzone, FileRejection, Accept } from 'react-dropzone';
+import { useDropzone, FileRejection, Accept } from 'react-dropzone-esm';
 import { v4 as uuidv4 } from 'uuid';
 
 import { Icon } from '../../Icon';
