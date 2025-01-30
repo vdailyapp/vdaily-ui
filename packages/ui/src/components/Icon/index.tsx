@@ -5,7 +5,7 @@ import * as fcIcons from 'react-icons/fc';
 import * as ioIcons from 'react-icons/io';
 import * as luIcons from 'react-icons/lu';
 import * as luxIcon from 'lucide-react';
-import { get, memoize, merge } from 'lodash';
+import { get, merge } from 'lodash';
 
 import { cn } from '../utils';
 
@@ -21,7 +21,7 @@ const iconSets = {
   fc: fcIcons,
   fa5: fa5Icons,
   io: ioIcons,
-  svg: luxIcon,
+  svg: {},
 } as const;
 
 type IconSet = typeof iconSets;
@@ -37,10 +37,8 @@ export type IconName =
   | `${IconSetName<'io'>}:io`
   | IconSetName<'default'>;
 
-// Memoized function to get all icon names
-const getAllIconNames = memoize(() =>
-  Object.entries(iconSets).flatMap(([set, icons]) => Object.keys(icons).map((icon) => `${icon}:${set}`)),
-);
+const getAllIconNames = () =>
+  Object.entries(iconSets).flatMap(([set, icons]) => Object.keys(icons).map((icon) => `${icon}:${set}`));
 
 export const allIconName = getAllIconNames();
 
@@ -57,14 +55,10 @@ type BaseIconProps = {
 
 export type IconProps = BaseIconProps & IconBaseProps;
 
-// Memoized function to get icon component
-const getIconComponent = memoize(
-  (name: string, type: IconSetKey): React.ComponentType<IconBaseProps> | undefined => {
-    const iconSet = get(iconSets, type || DEFAULT_ICON_SET);
-    return get(iconSet, name);
-  },
-  (name, type) => `${name}-${type}`,
-);
+const getIconComponent = (name: string, type: IconSetKey): React.ComponentType<IconBaseProps> | undefined => {
+  const iconSet = get(iconSets, type || DEFAULT_ICON_SET);
+  return get(iconSet, name);
+};
 
 export function Icon({
   name,
