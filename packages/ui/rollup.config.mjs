@@ -11,6 +11,8 @@ import postcss from 'rollup-plugin-postcss';
 import typescriptEngine from 'typescript';
 import tailwindcss from 'tailwindcss';
 import autoprefixer from 'autoprefixer';
+import esbuild from 'rollup-plugin-esbuild';
+import { optimizeLodashImports } from '@optimize-lodash/rollup-plugin';
 
 const packageJson = JSON.parse(readFileSync('./package.json'));
 
@@ -19,13 +21,20 @@ export default defineConfig([
     input: './src/index.ts',
     output: [
       {
+        file: packageJson.main,
+        format: 'cjs',
+        exports: 'named',
+        sourcemap: true,
+      },
+      {
         file: packageJson.module,
         format: 'es',
         exports: 'named',
         sourcemap: true,
-      },
+      }
     ],
     plugins: [
+      esbuild({ minify: false, sourceMap: true, target: 'es2015' }),
       external({ includeDependencies: true }),
       resolve(),
       commonjs(),
@@ -34,9 +43,10 @@ export default defineConfig([
       typescript({
         tsconfig: './tsconfig.json',
         typescript: typescriptEngine,
-        sourceMap: false,
+        sourceMap: true,
       }),
       terser(),
+      optimizeLodashImports(),
     ],
   },
   {

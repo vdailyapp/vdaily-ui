@@ -15,7 +15,6 @@ export * from './Icon';
 export * from './Form';
 export * from './Form';
 export * from './Loading';
-export * from './Upload';
 export * from './Tabs';
 export * from './Text';
 export * from './Table';
