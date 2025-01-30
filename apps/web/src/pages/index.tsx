@@ -1,5 +1,4 @@
-'use client';
-import { Button, FormSchema, FormType, generateFormConfig } from '@vdailyapp/ui';
+import { Button, FileInput, FormSchema, FormType, generateFormConfig } from '@vdailyapp/ui';
 
 import { getAppLayout } from '@/components/layouts/AppLayout';
 import { NextPageWithLayout } from '@/types';
@@ -74,6 +73,7 @@ const exampleFormConfig = generateFormConfig(jsonData);
 const Home: NextPageWithLayout = () => {
   return (
     <div className="flex h-full w-full items-center justify-center dark:bg-gray-700 dark:text-gray-100">
+      <FileInput onChange={(files) => console.log('files', files)} clearOnUpload></FileInput>
       <FormSchema
         layout="vertical"
         onSubmit={(data) => {
@@ -120,6 +120,13 @@ const Home: NextPageWithLayout = () => {
           },
         ]}
       ></FormSchema>
+
+      <FileInput
+        onChange={(files) => {
+          console.log('files', files);
+        }}
+        clearOnUpload
+      ></FileInput>
     </div>
   );
 };
