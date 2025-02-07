@@ -128,11 +128,14 @@ export const Modal: React.FC<ModalProps> = ({
         >
           <div className="relative flex flex-col w-full bg-white border-0 rounded-lg shadow-lg">
             {title && (
-              <h2 id="modal-title" className="px-6 py-3 text-lg font-semibold text-gray-800 rounded-t-lg">
+              <h2
+                id="modal-title"
+                className="px-6 py-3 text-lg font-semibold text-gray-800 rounded-t-lg border border-b-[1px]"
+              >
                 {title}
               </h2>
             )}
-            <div className="relative flex-auto p-6">{children}</div>
+            {children}
           </div>
         </motion.div>
       </div>

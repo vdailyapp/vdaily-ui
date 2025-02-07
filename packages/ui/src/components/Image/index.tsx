@@ -5,7 +5,7 @@ export interface ImageProps extends Omit<React.ImgHTMLAttributes<HTMLImageElemen
   /** Alternative text for the image - required for accessibility */
   alt: string;
   /** Whether to enable preview mode on click */
-  preview?: boolean;
+  isPreview?: boolean;
   /** Custom class name for preview modal */
   previewClassName?: string;
   /** Callback when image fails to load */
@@ -18,7 +18,7 @@ export const Image = memo(
   ({
     src,
     alt,
-    preview = true,
+    isPreview,
     previewClassName,
     className,
     onError,
@@ -32,12 +32,12 @@ export const Image = memo(
 
     const handlePreviewOpen = useCallback(
       (e: React.MouseEvent<HTMLImageElement>) => {
-        if (preview) {
+        if (isPreview) {
           setIsPreviewOpen(true);
         }
         onClick?.(e);
       },
-      [preview, onClick],
+      [isPreview, onClick],
     );
 
     const handlePreviewClose = useCallback(() => {
@@ -61,7 +61,7 @@ export const Image = memo(
         <img
           src={src}
           alt={alt}
-          className={`max-w-full h-auto ${preview ? 'cursor-pointer' : ''} ${className || ''}`}
+          className={`max-w-full h-auto ${isPreview ? 'cursor-pointer' : ''} ${className || ''}`}
           onClick={handlePreviewOpen}
           onError={handleError}
           style={{ objectFit: 'contain', ...style }}
@@ -69,7 +69,7 @@ export const Image = memo(
           {...restProps}
         />
 
-        {preview && (
+        {isPreview && (
           <Modal
             isOpen={isPreviewOpen}
             onClose={handlePreviewClose}
