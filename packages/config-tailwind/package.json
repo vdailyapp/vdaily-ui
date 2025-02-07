@@ -1,6 +1,6 @@
 {
   "name": "@vdailyapp/tailwind-config",
-  "version": "1.0.10",
+  "version": "1.0.11",
   "private": true,
   "exports": {
     ".": "./tailwind.config.ts"
