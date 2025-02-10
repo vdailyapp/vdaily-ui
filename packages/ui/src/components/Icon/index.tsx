@@ -50,7 +50,7 @@ type BaseIconProps = {
   width?: number;
   height?: number;
   className?: string;
-  fallback?: React.ReactNode;
+  fallback?: React.ReactElement;
 };
 
 export type IconProps = BaseIconProps & IconBaseProps;
@@ -67,9 +67,9 @@ export function Icon({
   width,
   height,
   className,
-  fallback = null,
+  fallback = <></>,
   ...props
-}: IconProps) {
+}: IconProps): React.ReactElement {
   try {
     const [iconName, iconType = type] = name?.split(':') as [string, IconSetKey];
 
