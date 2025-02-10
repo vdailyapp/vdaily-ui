@@ -19,8 +19,9 @@
     "allowJs": false,
     "resolveJsonModule": true,
     "types": ["jest", "node"],
+    "baseUrl": ".",
     "paths": {
-      "@/": ["./src"],
+      "@/*": ["src/*"],
       "*.svg": ["./src/global.d.ts"]
     }
   },
