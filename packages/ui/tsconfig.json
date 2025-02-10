@@ -23,7 +23,7 @@
     "paths": {
       "@/*": ["src/*"],
       "*.svg": ["./src/global.d.ts"]
-    }
+    },
   },
   "include": ["src"],
   "exclude": [
