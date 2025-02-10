@@ -1,5 +1,5 @@
 {
-  "version": "1.0.11",
+  "version": "1.0.12",
   "scripts": {
     "build": "turbo build",
     "dev": "turbo dev",
@@ -7,7 +7,8 @@
     "storybook": "turbo storybook",
     "type-check": "turbo type-check",
     "clean": "turbo clean",
-    "format": "prettier --write \"**/*.{ts,tsx,md}\""
+    "format": "prettier --write \"**/*.{ts,tsx,md}\"",
+    "build:ui": "turbo build --filter=@vdailyapp/ui --filter=@vdailyapp/utils"
   },
   "devDependencies": {
     "prettier": "^3.4.2",

@@ -26,48 +26,7 @@ cache:
     - pnpm install --no-frozen-lockfile
 
 stages:
-  # - setup
-  # - test
-  # - build
   - publish
-
-# install:
-#   extends: .base_job
-#   stage: setup
-#   script:
-#     - pnpm install --no-frozen-lockfile
-#   artifacts:
-#     paths:
-#       - node_modules
-#       - packages/*/node_modules
-
-# lint:
-#   extends: .base_job
-#   stage: test
-#   script:
-#     - pnpm run lint
-#   dependencies:
-#     - install
-
-# test:
-#   extends: .base_job
-#   stage: test
-#   script:
-#     - pnpm run test
-#   dependencies:
-#     - install
-
-# build:
-# extends: .base_job
-# stage: build
-# script:
-#   - pnpm run build
-# artifacts:
-#   paths:
-#     - packages/ui/dist
-#     - packages/utils/dist
-# dependencies:
-#   - install
 
 publish-ui:
   extends: .base_job
@@ -77,22 +36,6 @@ publish-ui:
     - |
       echo "@vdailyapp:registry=https://${CI_SERVER_HOST}/api/v4/projects/${CI_PROJECT_ID}/packages/npm/" > .npmrc
       echo "//${CI_SERVER_HOST}/api/v4/projects/${CI_PROJECT_ID}/packages/npm/:_authToken=${CI_JOB_TOKEN}" >> .npmrc
-    # - cd packages/ui
+    - cd packages
     - pnpm -r publish --no-git-checks --access public
-  # rules:
-  #   - if: $CI_COMMIT_TAG
-  # dependencies:
-  #   - build
-# publish-utils:
-#   extends: .base_job
-#   stage: publish
-#   script:
-#     - |
-#       echo "@vdaily:registry=https://${CI_SERVER_HOST}/api/v4/projects/${CI_PROJECT_ID}/packages/npm/" > .npmrc
-#       echo "//${CI_SERVER_HOST}/api/v4/projects/${CI_PROJECT_ID}/packages/npm/:_authToken=${CI_JOB_TOKEN}" >> .npmrc
-#     - cd packages/utils
-#     - pnpm publish --no-git-checks
-#   # rules:
-#   #   - if: $CI_COMMIT_TAG
-#   dependencies:
-#     - build
+  
