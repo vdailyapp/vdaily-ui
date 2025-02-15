@@ -2,7 +2,7 @@ import { useMemo } from 'react';
 import { FieldValues } from 'react-hook-form';
 import { z } from 'zod';
 
-import { Codemirror } from '../Input';
+import { AvatarInput, Codemirror } from '../Input';
 
 import {
   CheckBoxInput,
@@ -42,6 +42,7 @@ export const formTypeToComponent = {
   [FormType.DateTime]: DateTimeInput,
   [FormType.Code]: Codemirror,
   [FormType.Password]: PasswordInput,
+  [FormType.Avatar]: AvatarInput,
 };
 
 export const FormSchema = <T extends FieldValues>({ config, layout, ...props }: FormSchemaProps<T>) => {

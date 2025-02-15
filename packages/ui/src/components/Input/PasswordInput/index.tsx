@@ -9,12 +9,7 @@ export type PasswordInputProps = React.DetailedHTMLProps<
 > &
   InputProps<string>;
 
-export const PasswordInput: React.FC<PasswordInputProps> = ({
-  value,
-  onChange,
-  className,
-  ...props
-}) => {
+export const PasswordInput = ({ value, onChange, className, ...props }: PasswordInputProps) => {
   return (
     <input
       value={value ?? ''}

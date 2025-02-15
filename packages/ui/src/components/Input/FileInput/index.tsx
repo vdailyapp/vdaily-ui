@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useDropzone, FileRejection, Accept } from 'react-dropzone-esm';
 import { v4 as uuidv4 } from 'uuid';
 
@@ -8,33 +8,12 @@ import { InputProps } from '../Input.type';
 import { Button } from '../../Button';
 
 export interface FileInputProps extends Omit<InputProps<File | File[] | null>, 'value'> {
-  /**
-   * Current value of the input
-   */
   value?: File | File[] | null;
-  /**
-   * Accepted file types (e.g., { 'image/*': [], 'application/pdf': ['.pdf'] })
-   */
   accept?: Accept;
-  /**
-   * Allow multiple file selection
-   */
   multiple?: boolean;
-  /**
-   * Maximum file size in bytes
-   */
   maxSize?: number;
-  /**
-   * Maximum number of files allowed
-   */
   maxFiles?: number;
-  /**
-   * Clear files after successful upload
-   */
   clearOnUpload?: boolean;
-  /**
-   * Custom error messages
-   */
   errorMessages?: {
     maxSize?: string;
     maxFiles?: string;
@@ -63,7 +42,9 @@ const FileInput = ({
   const [files, setFiles] = useState<FileWithDetails[]>([]);
   const [errors, setErrors] = useState<string[]>([]);
 
-  // Cleanup function for file previews
+  // Use a ref to store the previous valid files so we don't call onChange unnecessarily
+  const prevValidFilesRef = useRef<File[] | File | null>(null);
+
   const cleanupPreviews = useCallback((filesToClean: FileWithDetails[]) => {
     filesToClean.forEach((file) => {
       if (file.preview) {
@@ -72,28 +53,36 @@ const FileInput = ({
     });
   }, []);
 
-  // Handle file changes
+  // Only call onChange when the computed valid files actually change.
   useEffect(() => {
-    const validFiles = files.filter((f) => !f.error).map((file) => file.file);
-    onChange?.(multiple ? validFiles : validFiles[0] || null);
-
-    // Cleanup if clearOnUpload is true and files were successfully processed
-    if (clearOnUpload && validFiles.length > 0) {
-      cleanupPreviews(files);
-      setFiles([]);
+    const validFiles = files.filter((f) => !f.error).map((f) => f.file);
+    const newValue = multiple ? validFiles : validFiles[0] || null;
+    if (JSON.stringify(newValue) !== JSON.stringify(prevValidFilesRef.current)) {
+      prevValidFilesRef.current = newValue;
+      onChange?.(newValue);
     }
-  }, [files, multiple, clearOnUpload, onChange, cleanupPreviews]);
+  }, [files, multiple, onChange]);
 
-  // Cleanup on unmount
+  // Clear files on upload if enabled.
+  useEffect(() => {
+    if (clearOnUpload && files.length > 0) {
+      const validFiles = files.filter((f) => !f.error).map((f) => f.file);
+      if (validFiles.length > 0) {
+        cleanupPreviews(files);
+        setFiles([]);
+      }
+    }
+  }, [clearOnUpload, files, cleanupPreviews]);
+
+  // Cleanup previews on unmount.
   useEffect(() => {
     return () => cleanupPreviews(files);
-  }, [files, cleanupPreviews]);
+  }, [cleanupPreviews, files]);
 
   const onDrop = useCallback(
     (acceptedFiles: File[], rejectedFiles: FileRejection[]) => {
       const newErrors: string[] = [];
 
-      // Handle rejected files
       rejectedFiles.forEach((rejection) => {
         rejection.errors.forEach((error) => {
           switch (error.code) {
@@ -114,7 +103,6 @@ const FileInput = ({
         });
       });
 
-      // Check maxFiles limit
       if (maxFiles && files.length + acceptedFiles.length > maxFiles) {
         newErrors.push(errorMessages?.maxFiles || `Maximum number of files allowed is ${maxFiles}`);
         setErrors(newErrors);
@@ -123,7 +111,6 @@ const FileInput = ({
 
       setErrors(newErrors);
 
-      // Process accepted files
       const newFiles = acceptedFiles.map((file) => ({
         file,
         preview: file.type.startsWith('image/') ? URL.createObjectURL(file) : null,
@@ -131,7 +118,7 @@ const FileInput = ({
       }));
 
       setFiles((prev) => {
-        // Filter out duplicates based on file name and size
+        // Filter out duplicates based on file name and size.
         const uniqueFiles = newFiles.filter(
           (newFile) =>
             !prev.some(
@@ -190,7 +177,6 @@ const FileInput = ({
         </div>
       </div>
 
-      {/* Error messages */}
       {errors.length > 0 && (
         <div className="rounded-md bg-red-50 p-3">
           <ul className="list-inside list-disc space-y-1 text-sm text-red-600">
@@ -201,7 +187,6 @@ const FileInput = ({
         </div>
       )}
 
-      {/* File previews */}
       {files.length > 0 && (
         <div className="space-y-2">
           {files.map((item) => (

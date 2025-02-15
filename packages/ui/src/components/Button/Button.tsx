@@ -1,4 +1,4 @@
-import React, { forwardRef, PropsWithChildren } from 'react';
+import React, { forwardRef, memo, PropsWithChildren } from 'react';
 
 import { useThemeProps } from '../hooks/use-theme-props';
 import { cn } from '../utils';
@@ -7,12 +7,43 @@ export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger' | 'succ
 export type ButtonSize = 'sm' | 'md' | 'lg';
 
 export interface ButtonProps extends PropsWithChildren, Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'size'> {
+  /**
+   * Button variant that determines the visual style
+   * @default 'primary'
+   */
   variant?: ButtonVariant;
+
+  /**
+   * Button size variant
+   * @default 'md'
+   */
   size?: ButtonSize;
+
+  /**
+   * Optional loading state
+   * @default false
+   */
   loading?: boolean;
+
+  /**
+   * Optional icon to display before the button content
+   */
   startIcon?: React.ReactNode;
+
+  /**
+   * Optional icon to display after the button content
+   */
   endIcon?: React.ReactNode;
+
+  /**
+   * Optional title for the button
+   */
   title?: string;
+
+  /**
+   * Full width mode
+   * @default false
+   */
   fullWidth?: boolean;
 }
 
@@ -22,7 +53,7 @@ const sizeStyles: Record<ButtonSize, string> = {
   lg: 'h-12 px-4 text-lg',
 };
 
-export const Button = forwardRef<HTMLButtonElement, ButtonProps>((props, ref) => {
+export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(props, ref) {
   const {
     children,
     disabled,
@@ -45,6 +76,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>((props, ref) =>
     },
   });
 
+  // Prevent button actions when loading
   const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
     if (loading) {
       e.preventDefault();
@@ -60,8 +92,14 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>((props, ref) =>
     <button
       ref={ref}
       className={cn(
+        // 'rounded-2xl',
+        // Size styles
         sizeStyles[size],
+
+        // Width control
         fullWidth && 'w-full',
+
+        // Custom classes
         className,
       )}
       disabled={isDisabled}
@@ -71,6 +109,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>((props, ref) =>
       aria-disabled={isDisabled}
       aria-busy={loading}
     >
+      {/* Loading spinner */}
       {loading && (
         <svg className="mr-2 h-4 w-4 animate-spin" fill="none" viewBox="0 0 24 24">
           <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
@@ -78,12 +117,15 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>((props, ref) =>
         </svg>
       )}
 
+      {/* Start Icon */}
       {!loading && startIcon && <span className="mr-2 inline-flex items-center">{startIcon}</span>}
 
+      {/* Main Content */}
       <span className={cn('flex items-center justify-center', (startIcon || loading) && 'ml-2', endIcon && 'mr-2')}>
         {content}
       </span>
 
+      {/* End Icon */}
       {endIcon && <span className="ml-2 inline-flex items-center">{endIcon}</span>}
     </button>
   );

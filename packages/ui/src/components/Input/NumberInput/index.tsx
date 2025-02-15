@@ -3,13 +3,14 @@ import type { InputNumberProps as AntdInputNumberProps } from 'antd';
 import { InputNumber as AntdInputNumber } from 'antd';
 
 import { InputProps } from '../Input.type';
+import { cn } from '@/lib';
 
 export type NumberInputProps = InputProps<number> & AntdInputNumberProps;
 
-export const NumberInput: React.FC<NumberInputProps> = ({ value, onChange, ...props }) => {
+export const NumberInput: React.FC<NumberInputProps> = ({ value, onChange, className, ...props }) => {
   return (
     <AntdInputNumber
-      className="w-full"
+      className={cn('w-full bg-red-100', className)}
       value={value}
       onChange={(e) => onChange?.(e)}
       {...props}

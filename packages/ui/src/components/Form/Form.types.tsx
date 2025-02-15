@@ -16,6 +16,7 @@ export enum FormType {
   DateTime = 'DateTime',
   Code = 'Code',
   Password = 'Password',
+  Avatar = 'Avatar',
 }
 
 export type FormRef = {

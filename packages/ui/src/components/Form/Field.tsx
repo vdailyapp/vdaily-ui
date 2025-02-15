@@ -92,23 +92,23 @@ export const Field: React.FC<PropsWithChildren<FieldProps>> = ({
           >
             {_renderTitle()}
 
-            <div className={cn('flex flex-1 flex-col')}>
-              <div className={cn(`flex flex-1`, inputContainerStyle)}>
-                {React.Children.map(children, (child) => {
-                  if (React.isValidElement(child)) {
-                    return React.cloneElement(child as ReactElement, {
-                      onChange: handleOnChange,
-                      onBlur,
-                      value,
-                      className: cn(child.props.className, inputStyle),
-                    });
-                  }
-                  return child;
-                })}
-              </div>
-
-              {fieldState.error && <div className="text-sm font-semibold text-red-500">{fieldState.error.message}</div>}
+            <div className={cn(`block flex-1`, inputContainerStyle)}>
+              {React.Children.map(children, (child) => {
+                if (React.isValidElement(child)) {
+                  const { className, ...resProps } = child.props;
+                  return React.cloneElement(child as ReactElement, {
+                    onChange: handleOnChange,
+                    onBlur,
+                    value,
+                    className: cn(child.props.className, inputStyle),
+                    ...resProps,
+                  });
+                }
+                return child;
+              })}
             </div>
+
+            {fieldState.error && <div className="text-sm font-semibold text-red-500">{fieldState.error.message}</div>}
           </div>
         );
       }}

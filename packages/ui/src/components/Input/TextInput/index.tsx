@@ -3,10 +3,7 @@ import React from 'react';
 import { cn } from '../../utils';
 import { InputProps } from '../Input.type';
 
-export type TextInputProps = React.DetailedHTMLProps<
-  React.InputHTMLAttributes<HTMLInputElement>,
-  HTMLInputElement
-> &
+export type TextInputProps = React.DetailedHTMLProps<React.InputHTMLAttributes<HTMLInputElement>, HTMLInputElement> &
   InputProps<string>;
 
 export const TextInput: React.FC<TextInputProps> = ({ value, onChange, className, ...props }) => {
