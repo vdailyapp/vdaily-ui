@@ -1,5 +1,6 @@
 import { ReactElement } from 'react';
 import { Provider } from 'react-redux';
+import { UIProvider } from '@vdailyapp/ui';
 
 import AppContextProvider from '@/contexts/AppContext';
 import { store } from '@/redux';
@@ -12,7 +13,9 @@ const App = ({ Component, pageProps }: AppPropsWithLayout) => {
 
   return (
     <AppContextProvider>
-      <Provider store={store}>{getLayout(<Component {...pageProps} />)}</Provider>
+      <Provider store={store}>
+        <UIProvider>{getLayout(<Component {...pageProps} />)}</UIProvider>
+      </Provider>
     </AppContextProvider>
   );
 };

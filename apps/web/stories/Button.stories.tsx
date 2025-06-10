@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { Button, SubmitterButton } from '@vdailyapp/ui';
+import { AwesomeButton, Button, SubmitterButton } from '@vdailyapp/ui';
 
 const meta: Meta<typeof Button> = {
   title: 'UI/Button',
@@ -143,4 +143,12 @@ export const Disabled: Story = {
 
 export const Submitter: Story = {
   render: () => <SubmitterButton />,
+};
+
+export const AwesomeButtonPage: Story = {
+  render: () => (
+    <div className="flex items-center gap-4">
+      <AwesomeButton>Small</AwesomeButton>
+    </div>
+  ),
 };

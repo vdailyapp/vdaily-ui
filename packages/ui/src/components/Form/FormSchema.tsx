@@ -22,9 +22,11 @@ import {
 import { Field } from './Field';
 import { Form, FormProps } from './Form';
 import { FormConfig, FormType } from './Form.types';
+import { cn } from '../utils';
 
 export type FormSchemaProps<T extends FieldValues> = FormProps<T> & {
   config: FormConfig[];
+  className?: string;
 };
 
 export const formTypeToComponent = {
@@ -45,15 +47,21 @@ export const formTypeToComponent = {
   [FormType.Avatar]: AvatarInput,
 };
 
-export const FormSchema = <T extends FieldValues>({ config, layout, ...props }: FormSchemaProps<T>) => {
+export const FormSchema = <T extends FieldValues>({ config, layout, className, ...props }: FormSchemaProps<T>) => {
   const renderInput = (item: FormConfig) => {
-    const Component = formTypeToComponent[item.type ?? FormType.Text] || TextInput;
+    const Component: any = formTypeToComponent[item.type ?? FormType.Text] || TextInput;
     return <Component {...item.inputProps} />;
   };
 
   return (
     <Form {...props}>
-      <div className="w-full space-y-2">
+      <div
+        className={cn(
+          'w-full grid',
+          layout === 'horizontal' ? 'grid-cols-3 space-x-2' : 'grid-cols-1 space-y-2',
+          className,
+        )}
+      >
         {config?.map((item) => (
           <Field
             defaultValue={item.defaultValue}
