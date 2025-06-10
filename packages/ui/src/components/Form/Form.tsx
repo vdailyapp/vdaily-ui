@@ -55,23 +55,6 @@ export const Form = <T extends FieldValues>({
     }
   }, [watch, onChange, methods]);
 
-  useEffect(() => {
-    // Find all labels
-    const labels = document.querySelectorAll('.form-label');
-    // Get the widest label width
-    let maxWidth = 0;
-    labels.forEach((label) => {
-      const labelWidth = label.offsetWidth;
-      if (labelWidth > maxWidth) {
-        maxWidth = labelWidth;
-      }
-    });
-    // Set all labels to the widest width
-    labels.forEach((label) => {
-      label.style.width = `${maxWidth}px`;
-    });
-  }, []);
-
   const handleSubmit = () => {
     methods.handleSubmit((data) => {
       if (onSubmit) onSubmit(data);
