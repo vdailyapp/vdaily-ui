@@ -39,16 +39,9 @@ export type UIProviderProps = {
 
 export const UIProvider: React.FC<PropsWithChildren> = ({ children }) => {
   return (
-    <>
-      <div
-        onClick={() => {
-          console.log('UIProvider clicked');
-        }}
-      >
-        hello world
-      </div>
+    <ThemeProvider>
       {children}
       <ToastContainer />
-    </>
+    </ThemeProvider>
   );
 };
