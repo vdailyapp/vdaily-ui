@@ -15,6 +15,7 @@ export * from './DateTimeInput';
 export * from './PasswordInput';
 export * from './Codemirror';
 export * from './AvatarInput';
+export * from './CodeInput';
 
 export const Input = ({ ...props }) => {
   return <TextInput {...props} />;
