@@ -1,6 +1,6 @@
 import React, { PropsWithChildren, ReactNode, createContext, useContext, useState, useEffect } from 'react';
 import { ToastContainer, toast } from 'react-toastify';
-
+import '@xyflow/react/dist/style.css';
 type Theme = 'light' | 'dark';
 
 type ThemeContextType = {
