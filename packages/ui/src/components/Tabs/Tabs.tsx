@@ -14,9 +14,10 @@ export type TabsProps = {
   tabs: Tab[];
   className?: string;
   activeTab?: string;
+  onChange: (key: string) => void;
 };
 
-export const Tabs = ({ tabs, className, activeTab: activeTabProp }: TabsProps) => {
+export const Tabs = ({ tabs, className, activeTab: activeTabProp, onChange }: TabsProps) => {
   const [activeTab, setActiveTab] = React.useState(tabs[0].name);
 
   const tabMap = useMemo(() => {
@@ -38,7 +39,10 @@ export const Tabs = ({ tabs, className, activeTab: activeTabProp }: TabsProps) =
               'relative cursor-pointer p-2',
               activeTab === tab.name && 'rounded-t-md bg-gray-200 font-bold text-[#2D3B43]',
             )}
-            onClick={() => setActiveTab(tab.name)}
+            onClick={() => {
+              setActiveTab(tab.name);
+              onChange(tab.name);
+            }}
           >
             {tab.title}
             {activeTab === tab.name && (
@@ -51,7 +55,7 @@ export const Tabs = ({ tabs, className, activeTab: activeTabProp }: TabsProps) =
         ))}
       </div>
       <div className="pt-2" key={activeTab}>
-        {tabMap[activeTab].render()}
+        {tabMap[activeTab] && tabMap[activeTab]?.render()}
       </div>
     </div>
   );
