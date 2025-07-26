@@ -13,7 +13,7 @@ export const LoginForm = ({ onLogin }: LoginFormProps) => {
   return (
     <Card>
       <FormSchema<FormValue>
-        layout="horizontal"
+        layout="vertical"
         onSubmit={async (values) => {
           await onLogin?.(values);
         }}
