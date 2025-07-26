@@ -12,7 +12,7 @@ import {
   UseFormReturn,
 } from 'react-hook-form';
 
-import { SubmitterButton } from '../Button';
+import { SubmitterButton, SubmitterButtonProps } from '../Button';
 
 import { Field } from './Field';
 import { FormRef } from './Form.types';
@@ -26,6 +26,7 @@ export type FormProps<T extends FieldValues> = PropsWithChildren &
     validationSchema?: any;
     layout?: 'horizontal' | 'vertical';
     onChange?: (data: T, form?: UseFormReturn<T>) => void;
+    renderSubmitButton?: (props: SubmitterButtonProps) => React.ReactNode;
   };
 
 export const Form = <T extends FieldValues>({
@@ -36,6 +37,7 @@ export const Form = <T extends FieldValues>({
   ref,
   validationSchema,
   onChange,
+  renderSubmitButton,
   ...config
 }: FormProps<T>) => {
   const methods = useForm<T>({
@@ -69,16 +71,25 @@ export const Form = <T extends FieldValues>({
     <div className={className}>
       <FormProvider<T> {...methods}>
         {children}
-        <SubmitterButton
-          okTitle="Submit"
-          cancelTitle="Clear"
-          onOk={() => {
-            handleSubmit();
-          }}
-          onCancel={() => {
-            reset();
-          }}
-        />
+        {renderSubmitButton ? (
+          renderSubmitButton({
+            okTitle: 'Submit',
+            cancelTitle: 'Clear',
+            onOk: handleSubmit,
+            onCancel: reset,
+          })
+        ) : (
+          <SubmitterButton
+            okTitle="Submit"
+            cancelTitle="Clear"
+            onOk={() => {
+              handleSubmit();
+            }}
+            onCancel={() => {
+              reset();
+            }}
+          />
+        )}
       </FormProvider>
     </div>
   );
