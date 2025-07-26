@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from 'react';
-import dayjs from 'dayjs';
 
 import { cn } from '../../utils';
 import { DateInput } from '../DateInput';
@@ -23,41 +22,31 @@ export const DateRangeInput: React.FC<DateRangeInputProps> = ({
   className,
   dateFormat = 'DD/MM/YYYY',
 }) => {
-  const [value, setValue] = useState<any>(
-    valueProps?.map((date: any) => (date ? dayjs(date, dateFormat) : null)),
-  );
-  useEffect(() => {
-    onChange?.((value || [null, null]).map((date: any) => (date ? date.format(dateFormat) : null)));
-  }, [value]);
+  const fromDate = valueProps?.[0] ? valueProps?.[0] : '';
+  const toDate = valueProps?.[1] ? valueProps[1] : '';
 
   return (
     <div className={cn('flex flex-row items-center space-x-2', className)}>
       <span className="label">Từ</span>
       <DateInput
-        value={value?.[0]}
-        maxDate={value?.[1]}
+        value={fromDate}
+        maxDate={toDate}
         onChange={(date) => {
-          setValue((prev: any) => [date, prev?.[1] ?? null]);
+          onChange?.([date, toDate]);
         }}
         className="date-picker"
         format={dateFormat}
-        style={{
-          width: '100%',
-        }}
         disabled={disableFormDate}
       />
       <span className="label">Đến</span>
       <DateInput
-        value={value?.[1]}
-        minDate={value?.[0]}
+        value={toDate}
+        minDate={fromDate}
         onChange={(date) => {
-          setValue((prev: any) => [prev?.[0] ?? null, date]);
+          onChange?.([fromDate, date]);
         }}
         className="date-picker"
         format={dateFormat}
-        style={{
-          width: '100%',
-        }}
         disabled={disableToDate}
       />
     </div>
