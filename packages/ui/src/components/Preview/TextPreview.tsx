@@ -1,6 +1,6 @@
 import React, { memo, useEffect, useState } from 'react';
 
-import CodeInput from '../Input/CodeInput';
+import { CodeInput } from '../Input';
 import { Modal } from '../Modal';
 
 export type TextPreviewProps = {
