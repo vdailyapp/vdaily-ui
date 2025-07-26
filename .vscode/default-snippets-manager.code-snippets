@@ -1,0 +1,31 @@
+{
+  "Create Storybook Component": {
+    "prefix": "sbc",
+    "body": [
+      "import type { Meta, StoryObj } from '@storybook/react';",
+      "import { ${1:Form} } from '@vdailyapp/ui';",
+      "import { z } from 'zod';",
+      "",
+      "type ${1:Form}Meta = Meta<typeof ${1:Form}>;",
+      "type ${1:Form}Story = StoryObj<typeof ${1:Form}>;",
+      "",
+      "const meta: ${1:Form}Meta = {",
+      "  title: 'components/${1:Form}',",
+      "  component: ${1:Form},",
+      "  tags: ['autodocs'],",
+      "};",
+      "",
+      "export default meta;",
+      "",
+      "export const Default: ${1:Form}Story = {",
+      "  args: {",
+      "    ",
+      "  },",
+      "  render: (args) => (",
+      "    <${1:Form} {...args} />",
+      "  ),",
+      "};"
+    ],
+    "description": "Create a Storybook story for a component from @vdailyapp/ui"
+  }
+}
