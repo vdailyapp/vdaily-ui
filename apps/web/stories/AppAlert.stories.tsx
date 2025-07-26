@@ -1,6 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react';
-
-import { Button, AppAlert } from '@vdailyapp/ui';
+import { AppAlert, Button } from '@vdailyapp/ui';
 
 type ComponentMeta = Meta<typeof AppAlert>;
 type ComponentStory = StoryObj<typeof AppAlert>;

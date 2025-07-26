@@ -16,7 +16,9 @@ import {
   Card,
   SubmitterButton,
   LoginForm,
+  Flow,
 } from "@vdailyapp/ui";
+
 import "@vdailyapp/ui/styles.css";
 
 const sampleMenuItems: MenuItemType[] = [
@@ -74,7 +76,7 @@ function App() {
   return (
     <>
       <UIProvider>
-        <div className="w-screen h-screen">
+        <div className="w-screen">
           <Text
             style={{
               fontFamily: "MyFont",
@@ -154,12 +156,17 @@ function App() {
 
             <SubmitterButton></SubmitterButton>
           </Card>
-            
+
           <LoginForm />
 
+          <div style={{ width: "100%", height: "1000px" }}>
+            <div>
+            dsdfsv
+            </div>
+            <Flow />
+          </div>
         </div>
       </UIProvider>
-
     </>
   );
 }

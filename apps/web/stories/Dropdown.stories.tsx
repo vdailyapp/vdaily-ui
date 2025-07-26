@@ -18,7 +18,7 @@ export default meta;
 const PrimaryTemplate = (args) => {
   const [isOpen, setIsOpen] = useState(false);
   return (
-    <>
+    <div className='w-full h-[500px]'>
       <Dropdown
         {...args}
         renderLabel={() => <Icon name="Menu" />}
@@ -30,7 +30,7 @@ const PrimaryTemplate = (args) => {
           </ul>
         )}
       />
-    </>
+    </div>
   );
 };
 
