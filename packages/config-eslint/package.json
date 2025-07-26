@@ -1,6 +1,6 @@
 {
   "name": "@vdailyapp/eslint-config",
-  "version": "1.0.16",
+  "version": "1.0.17",
   "private": true,
   "devDependencies": {
     "@vercel/style-guide": "^6.0.0",
