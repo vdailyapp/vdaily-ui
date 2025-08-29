@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react';
 
-import { Image } from '.';
+import { Image } from '@vdailyapp/ui';
 
 type ComponentMeta = Meta<typeof Image>;
 type ComponentStory = StoryObj<typeof Image>;

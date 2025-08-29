@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react';
 
-import { Codemirror } from '.';
+import { Codemirror } from '@vdailyapp/ui';
 
 type ComponentMeta = Meta<typeof Codemirror>;
 type ComponentStory = StoryObj<typeof Codemirror>;

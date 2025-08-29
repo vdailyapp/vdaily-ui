@@ -1,48 +1,74 @@
-import React from 'react';
-import { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react';
+
 import { Gradient } from '@vdailyapp/ui';
 
-const meta: Meta<typeof Gradient> = {
-  title: 'Components/Gradient',
+type ComponentMeta = Meta<typeof Gradient>;
+type ComponentStory = StoryObj<typeof Gradient>;
+
+const meta: ComponentMeta = {
+  title: 'UI/Gradient',
   component: Gradient,
-  argTypes: {
-    from: { control: 'color' },
-    to: { control: 'color' },
-    direction: {
-      control: 'text',
-      defaultValue: 'to right',
-      description: 'CSS gradient direction e.g. "to right", "to bottom", "45deg"',
-    },
-    children: { control: 'text' },
-  },
+  tags: ['autodocs'],
 };
+
 export default meta;
 
-type Story = StoryObj<typeof Gradient>;
-
-export const Basic: Story = {
+export const Default: ComponentStory = {
   args: {
-    from: '#ff7e5f',
-    to: '#feb47b',
-    direction: 'to right',
-    children: <div style={{ color: '#fff', padding: 32, fontSize: 24 }}>Gradient Background</div>,
+    from: '#3b82f6',
+    to: '#1d4ed8',
+    children: (
+      <div className="p-8 text-white text-center">
+        <h2 className="text-2xl font-bold">Gradient Background</h2>
+        <p>This content is displayed over a gradient.</p>
+      </div>
+    ),
   },
 };
 
-export const Vertical: Story = {
+export const VerticalGradient: ComponentStory = {
   args: {
-    from: '#43cea2',
-    to: '#185a9d',
+    from: '#f59e0b',
+    to: '#dc2626',
     direction: 'to bottom',
-    children: <div style={{ color: '#fff', padding: 32, fontSize: 24 }}>Vertical Gradient</div>,
+    children: (
+      <div className="p-8 text-white text-center">
+        <h2 className="text-2xl font-bold">Vertical Gradient</h2>
+        <p>From top to bottom gradient.</p>
+      </div>
+    ),
   },
 };
 
-export const Angle: Story = {
+export const DiagonalGradient: ComponentStory = {
   args: {
-    from: '#e96443',
-    to: '#904e95',
-    direction: '135deg',
-    children: <div style={{ color: '#fff', padding: 32, fontSize: 24 }}>135° Angle Gradient</div>,
+    from: '#10b981',
+    to: '#059669',
+    direction: '45deg',
+    children: (
+      <div className="p-8 text-white text-center">
+        <h2 className="text-2xl font-bold">Diagonal Gradient</h2>
+        <p>45-degree angle gradient.</p>
+      </div>
+    ),
   },
+};
+
+export const MultipleGradients: ComponentStory = {
+  render: () => (
+    <div className="grid grid-cols-2 gap-4">
+      <Gradient from="#3b82f6" to="#1d4ed8" className="p-4 text-white text-center">
+        Blue Gradient
+      </Gradient>
+      <Gradient from="#f59e0b" to="#dc2626" className="p-4 text-white text-center">
+        Orange to Red
+      </Gradient>
+      <Gradient from="#10b981" to="#059669" direction="to bottom" className="p-4 text-white text-center">
+        Green Vertical
+      </Gradient>
+      <Gradient from="#8b5cf6" to="#7c3aed" direction="45deg" className="p-4 text-white text-center">
+        Purple Diagonal
+      </Gradient>
+    </div>
+  ),
 };

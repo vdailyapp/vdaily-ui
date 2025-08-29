@@ -1,68 +1,91 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { Form, TextInput } from '@vdailyapp/ui';
 import { z } from 'zod';
 
-type FormMeta = Meta<typeof Form>;
-type FormStory = StoryObj<typeof Form>;
+import { Form, Field } from '@vdailyapp/ui';
+import { TextInput } from '@vdailyapp/ui';
+import { Button } from '@vdailyapp/ui';
 
-const meta: FormMeta = {
-  title: 'UI/Form/Form',
+type ComponentMeta = Meta<typeof Form>;
+type ComponentStory = StoryObj<typeof Form>;
+
+const meta: ComponentMeta = {
+  title: 'UI/Form',
   component: Form,
   tags: ['autodocs'],
 };
 
 export default meta;
 
-export const Default: FormStory = {
-  args: {
-    onSubmit: (data) => console.log('Submit:', data),
-    onError: (errors) => console.log('Error:', errors),
-  },
-  render: (args) => (
-    <Form {...args}>
-      <Form.Item name="username" label="Username">
-        <TextInput />
-      </Form.Item>
-      <Form.Item name="password" label="Password" type="password">
-        <TextInput />
-      </Form.Item>
-    </Form>
-  ),
-};
-
-export const WithCustomSubmit: FormStory = {
-  args: {
-    onSubmit: (data) => console.log('Custom Submit:', data),
-  },
-  render: (args) => (
-    <Form {...args}>
-      <Form.Item name="username" label="Username" />
-      <Form.Item name="password" label="Password" type="password" />
-      <Form.Submit onSubmit={(data) => console.log('Custom Submit:', data)}>
-        Custom Submit Button
-      </Form.Submit>
-    </Form>
-  ),
-};
-
 const schema = z.object({
-  username: z.string().min(3, { message: 'Username must be at least 3 characters long' }),
-  password: z.string().min(6, { message: 'Password must be at least 6 characters long' }),
+  name: z.string().min(2, 'Name must be at least 2 characters'),
+  email: z.string().email('Invalid email address'),
+  age: z.number().min(18, 'Must be at least 18 years old'),
 });
 
-export const FormWithZod: FormStory = {
-  args: {
-    onSubmit: (data) => console.log('Submit:', data),
-    onError: (errors) => console.log('Error:', errors),
-  },
-  render: (args) => (
-    <Form validationSchema={schema}>
-      <Form.Item name="username" label="Username">
-        <TextInput />
-      </Form.Item>
-      <Form.Item name="password" label="Password">
-        <TextInput />
-      </Form.Item>
+type FormData = z.infer<typeof schema>;
+
+export const BasicForm: ComponentStory = {
+  render: () => (
+    <Form<FormData>
+      validationSchema={schema}
+      onSubmit={(data) => console.log('Form submitted:', data)}
+      onError={(errors) => console.log('Form errors:', errors)}
+      className="max-w-md space-y-4"
+    >
+      <Field<FormData>
+        name="name"
+        label="Full Name"
+        render={({ field }) => (
+          <TextInput 
+            {...field} 
+            placeholder="Enter your full name"
+          />
+        )}
+      />
+      <Field<FormData>
+        name="email"
+        label="Email"
+        render={({ field }) => (
+          <TextInput 
+            {...field} 
+            placeholder="Enter your email"
+            type="email"
+          />
+        )}
+      />
+      <Button type="submit">Submit Form</Button>
+    </Form>
+  ),
+};
+
+export const SimpleForm: ComponentStory = {
+  render: () => (
+    <Form
+      onSubmit={(data) => console.log('Simple form submitted:', data)}
+      className="max-w-md space-y-4"
+    >
+      <Field
+        name="username"
+        label="Username"
+        render={({ field }) => (
+          <TextInput 
+            {...field} 
+            placeholder="Enter username"
+          />
+        )}
+      />
+      <Field
+        name="password"
+        label="Password"
+        render={({ field }) => (
+          <TextInput 
+            {...field} 
+            type="password"
+            placeholder="Enter password"
+          />
+        )}
+      />
+      <Button type="submit">Login</Button>
     </Form>
   ),
 };

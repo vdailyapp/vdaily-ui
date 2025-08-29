@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react';
 
-import { PasswordInput } from '.';
+import { PasswordInput } from '@vdailyapp/ui';
 
 type ComponentMeta = Meta<typeof PasswordInput>;
 type ComponentStory = StoryObj<typeof PasswordInput>;

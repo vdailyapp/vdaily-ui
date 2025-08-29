@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { Home, Settings, User, FileText } from 'lucide-react';
 
-import { Menu } from '.';
+import { Menu } from '@vdailyapp/ui';
 
 type ComponentMeta = Meta<typeof Menu>;
 type ComponentStory = StoryObj<typeof Menu>;

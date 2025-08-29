@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react';
 
-import { DateTimeInput } from '.';
+import { DateTimeInput } from '@vdailyapp/ui';
 
 type ComponentMeta = Meta<typeof DateTimeInput>;
 type ComponentStory = StoryObj<typeof DateTimeInput>;

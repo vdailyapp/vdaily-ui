@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react';
 
-import { Divider } from '.';
+import { Divider } from '@vdailyapp/ui';
 
 type ComponentMeta = Meta<typeof Divider>;
 type ComponentStory = StoryObj<typeof Divider>;

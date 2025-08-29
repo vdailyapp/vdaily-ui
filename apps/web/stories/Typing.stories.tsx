@@ -1,48 +1,66 @@
-import React from 'react';
-import { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react';
+
 import { Typing } from '@vdailyapp/ui';
 
-const meta: Meta<typeof Typing> = {
-  title: 'Components/Typing',
+type ComponentMeta = Meta<typeof Typing>;
+type ComponentStory = StoryObj<typeof Typing>;
+
+const meta: ComponentMeta = {
+  title: 'UI/Typing',
   component: Typing,
-  argTypes: {
-    text: { control: 'text' },
-    speed: { control: 'number', defaultValue: 50 },
-    cursor: { control: 'boolean', defaultValue: true },
-  },
+  tags: ['autodocs'],
 };
+
 export default meta;
 
-type Story = StoryObj<typeof Typing>;
-
-export const Basic: Story = {
+export const Default: ComponentStory = {
   args: {
-    text: 'Hello, world! 👋',
-    speed: 70,
-    cursor: true,
+    text: 'Hello, this is a typing animation!',
+    speed: 100,
   },
 };
 
-export const Fast: Story = {
+export const FastTyping: ComponentStory = {
   args: {
-    text: 'Typing fast...',
-    speed: 20,
-    cursor: true,
+    text: 'This types really fast!',
+    speed: 50,
   },
 };
 
-export const NoCursor: Story = {
+export const SlowTyping: ComponentStory = {
   args: {
-    text: 'No blinking cursor here.',
-    speed: 60,
+    text: 'This... types... very... slowly...',
+    speed: 200,
+  },
+};
+
+export const NoCursor: ComponentStory = {
+  args: {
+    text: 'This typing animation has no cursor.',
     cursor: false,
+    speed: 80,
   },
 };
 
-export const LongText: Story = {
+export const MultiLine: ComponentStory = {
   args: {
-    text: 'This is a longer text example to demonstrate the typing effect with Emotion and React.',
-    speed: 40,
-    cursor: true,
+    text: `This is a multi-line typing effect.
+It works with line breaks.
+Pretty cool, right?`,
+    speed: 75,
   },
+};
+
+export const CodeExample: ComponentStory = {
+  render: () => (
+    <div className="bg-gray-900 text-green-400 p-4 rounded font-mono">
+      <Typing
+        text={`function helloWorld() {
+  console.log("Hello, World!");
+  return true;
+}`}
+        speed: 60,
+      />
+    </div>
+  ),
 };

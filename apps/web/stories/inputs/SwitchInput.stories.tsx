@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react';
 
-import { SwitchInput } from '.';
+import { SwitchInput } from '@vdailyapp/ui';
 
 type ComponentMeta = Meta<typeof SwitchInput>;
 type ComponentStory = StoryObj<typeof SwitchInput>;

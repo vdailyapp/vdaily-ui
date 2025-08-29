@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react';
 
-import { Badge } from '.';
+import { Badge } from '@vdailyapp/ui';
 
 type ComponentMeta = Meta<typeof Badge>;
 type ComponentStory = StoryObj<typeof Badge>;

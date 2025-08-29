@@ -1,103 +1,77 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { Chart } from '@vdailyapp/ui'; // Replace with the actual path to your Chart component
 
-// Define the types if necessary
-interface ChartProps {
-  data?: Array<Record<string, number>>; // Assuming data is an array of records, adjust the type accordingly
-  type?: 'line' | 'bar' | 'area';
-  width?: string | number;
-  height?: number;
-  xDataKey?: string;
-  series?: Array<{ dataKey: string; color: string }>;
-  showGrid?: boolean;
-  showLegend?: boolean;
-  showTooltip?: boolean;
-  stackedBars?: boolean;
-}
+import { Chart } from '@vdailyapp/ui';
 
-type ChartMeta = Meta<ChartProps>;
-type ChartStory = StoryObj<ChartProps>;
+type ComponentMeta = Meta<typeof Chart>;
+type ComponentStory = StoryObj<typeof Chart>;
 
-const meta: ChartMeta = {
-  title: 'Charts/Responsive Chart',
+const meta: ComponentMeta = {
+  title: 'UI/Chart',
   component: Chart,
   tags: ['autodocs'],
-  argTypes: {
-    type: {
-      control: { type: 'select' },
-      options: ['line', 'bar', 'area'],
-    },
-    xDataKey: { control: 'text' },
-    series: { control: 'object' },
-    data: { control: 'object' },
-    width: { control: { type: 'number', min: 100, max: 1000 } },
-    height: { control: { type: 'number', min: 100, max: 1000 } },
-    showGrid: { control: 'boolean' },
-    showLegend: { control: 'boolean' },
-    showTooltip: { control: 'boolean' },
-    stackedBars: { control: 'boolean' },
-  },
 };
 
 export default meta;
 
-export const Default: ChartStory = {
+const sampleData = [
+  { name: 'Jan', sales: 4000, revenue: 2400 },
+  { name: 'Feb', sales: 3000, revenue: 1398 },
+  { name: 'Mar', sales: 2000, revenue: 9800 },
+  { name: 'Apr', sales: 2780, revenue: 3908 },
+  { name: 'May', sales: 1890, revenue: 4800 },
+  { name: 'Jun', sales: 2390, revenue: 3800 },
+];
+
+export const LineChart: ComponentStory = {
   args: {
-    data: [
-      { name: 'Page A', value: 400 },
-      { name: 'Page B', value: 300 },
-      { name: 'Page C', value: 200 },
-      { name: 'Page D', value: 278 },
-      { name: 'Page E', value: 189 },
-    ],
+    data: sampleData,
     type: 'line',
-    width: '100%',
-    height: 400,
     xDataKey: 'name',
-    series: [{ dataKey: 'value', color: '#8884d8' }],
-    showGrid: true,
-    showLegend: true,
-    showTooltip: true,
-    stackedBars: false,
+    series: [
+      { dataKey: 'sales', color: '#8884d8' },
+      { dataKey: 'revenue', color: '#82ca9d' },
+    ],
+    height: 300,
   },
 };
 
-export const BarChartExample: ChartStory = {
+export const BarChart: ComponentStory = {
   args: {
-    data: [
-      { name: 'Page A', uv: 4000, pv: 2400, amt: 2400 },
-      { name: 'Page B', uv: 3000, pv: 1398, amt: 2210 },
-      { name: 'Page C', uv: 2000, pv: 9800, amt: 2290 },
-      { name: 'Page D', uv: 2780, pv: 3908, amt: 2000 },
-      { name: 'Page E', uv: 1890, pv: 4800, amt: 2181 },
-    ],
+    data: sampleData,
     type: 'bar',
     xDataKey: 'name',
     series: [
-      { dataKey: 'pv', color: '#8884d8' },
-      { dataKey: 'uv', color: '#82ca9d' },
-      { dataKey: 'amt', color: '#ffc658' },
+      { dataKey: 'sales', color: '#8884d8' },
+      { dataKey: 'revenue', color: '#82ca9d' },
     ],
-    stackedBars: true,
+    height: 300,
   },
 };
 
-export const AreaChartExample: ChartStory = {
+export const AreaChart: ComponentStory = {
   args: {
-    data: [
-      { name: 'Page A', uv: 4000, pv: 2400, amt: 2400 },
-      { name: 'Page B', uv: 3000, pv: 1398, amt: 2210 },
-      { name: 'Page C', uv: 2000, pv: 9800, amt: 2290 },
-      { name: 'Page D', uv: 2780, pv: 3908, amt: 2000 },
-      { name: 'Page E', uv: 1890, pv: 4800, amt: 2181 },
-    ],
+    data: sampleData,
     type: 'area',
     xDataKey: 'name',
     series: [
-      { dataKey: 'pv', color: '#8884d8' },
-      { dataKey: 'uv', color: '#82ca9d' },
-      { dataKey: 'amt', color: '#ffc658' },
+      { dataKey: 'sales', color: '#8884d8' },
+      { dataKey: 'revenue', color: '#82ca9d' },
     ],
-    stackedBars: true,
+    height: 300,
+  },
+};
+
+export const SimpleChart: ComponentStory = {
+  args: {
+    data: [
+      { name: 'A', value: 400 },
+      { name: 'B', value: 300 },
+      { name: 'C', value: 300 },
+      { name: 'D', value: 200 },
+    ],
+    type: 'line',
+    xDataKey: 'name',
+    series: [{ dataKey: 'value', color: '#ff7300' }],
+    height: 250,
   },
 };

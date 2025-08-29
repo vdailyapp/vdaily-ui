@@ -1,5 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { AppAlert, Button } from '@vdailyapp/ui';
+import { useRef } from 'react';
+
+import { AppAlert } from '@vdailyapp/ui';
+import { Button } from '@vdailyapp/ui';
 
 type ComponentMeta = Meta<typeof AppAlert>;
 type ComponentStory = StoryObj<typeof AppAlert>;
@@ -13,21 +16,30 @@ const meta: ComponentMeta = {
 export default meta;
 
 export const Default: ComponentStory = {
-  args: {},
   render: () => {
+    const alertRef = useRef<any>(null);
+
+    const showAlert = (type: 'success' | 'error' | 'warning' | 'info', message: string) => {
+      alertRef.current?.show({ type, message });
+    };
+
     return (
       <div>
-        <AppAlert></AppAlert>
-        <Button
-          variant="primary"
-          onClick={() => {
-            AppAlert.show({
-              message: 'lorem ipsum dolor sit amet consectetur',
-            });
-          }}
-        >
-          Click me
-        </Button>
+        <div className="flex flex-col gap-4">
+          <Button onClick={() => showAlert('success', 'Operation completed successfully!')}>
+            Show Success Alert
+          </Button>
+          <Button onClick={() => showAlert('error', 'An error occurred. Please try again.')}>
+            Show Error Alert
+          </Button>
+          <Button onClick={() => showAlert('warning', 'This action cannot be undone.')}>
+            Show Warning Alert
+          </Button>
+          <Button onClick={() => showAlert('info', 'Here is some information for you.')}>
+            Show Info Alert
+          </Button>
+        </div>
+        <AppAlert ref={alertRef} />
       </div>
     );
   },

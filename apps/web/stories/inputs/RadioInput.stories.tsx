@@ -1,13 +1,13 @@
 import type { Meta, StoryObj } from '@storybook/react';
 
-import { CheckBoxInput } from '.';
+import { RadioInput } from '@vdailyapp/ui';
 
-type ComponentMeta = Meta<typeof CheckBoxInput>;
-type ComponentStory = StoryObj<typeof CheckBoxInput>;
+type ComponentMeta = Meta<typeof RadioInput>;
+type ComponentStory = StoryObj<typeof RadioInput>;
 
 const meta: ComponentMeta = {
-  title: 'UI/Input/CheckBoxInput',
-  component: CheckBoxInput,
+  title: 'UI/Input/RadioInput',
+  component: RadioInput,
   tags: ['autodocs'],
 };
 
@@ -20,18 +20,17 @@ export const Default: ComponentStory = {
       { label: 'Option 2', value: 'option2' },
       { label: 'Option 3', value: 'option3' },
     ],
-    value: [],
+    value: '',
   },
 };
 
-export const WithSelectedValues: ComponentStory = {
+export const WithSelectedValue: ComponentStory = {
   args: {
     options: [
       { label: 'React', value: 'react' },
       { label: 'Vue', value: 'vue' },
       { label: 'Angular', value: 'angular' },
-      { label: 'Svelte', value: 'svelte' },
     ],
-    value: ['react', 'vue'],
+    value: 'react',
   },
 };

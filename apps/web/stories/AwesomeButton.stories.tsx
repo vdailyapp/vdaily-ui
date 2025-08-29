@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react';
 
-import { AwesomeButton } from '.';
+import { AwesomeButton } from '@vdailyapp/ui';
 
 type ComponentMeta = Meta<typeof AwesomeButton>;
 type ComponentStory = StoryObj<typeof AwesomeButton>;

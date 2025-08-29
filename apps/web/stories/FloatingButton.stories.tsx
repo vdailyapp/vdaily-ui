@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { MessageSquare, Edit3, Settings, Plus } from 'lucide-react';
 
-import { FloatingActionButton } from '.';
+import { FloatingActionButton } from '@vdailyapp/ui';
 
 type ComponentMeta = Meta<typeof FloatingActionButton>;
 type ComponentStory = StoryObj<typeof FloatingActionButton>;

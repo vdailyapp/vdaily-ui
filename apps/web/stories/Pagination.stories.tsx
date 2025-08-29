@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react';
 
-import { Pagination } from '.';
+import { Pagination } from '@vdailyapp/ui';
 
 type ComponentMeta = Meta<typeof Pagination>;
 type ComponentStory = StoryObj<typeof Pagination>;

@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { useState } from 'react';
 
-import { Drawer } from '.';
-import { Button } from '../Button';
+import { Drawer } from '@vdailyapp/ui';
+import { Button } from '@vdailyapp/ui';
 
 type ComponentMeta = Meta<typeof Drawer>;
 type ComponentStory = StoryObj<typeof Drawer>;

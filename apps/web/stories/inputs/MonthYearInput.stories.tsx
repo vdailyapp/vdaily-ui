@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react';
 
-import { MonthYearInput } from '.';
+import { MonthYearInput } from '@vdailyapp/ui';
 
 type ComponentMeta = Meta<typeof MonthYearInput>;
 type ComponentStory = StoryObj<typeof MonthYearInput>;
