@@ -1,72 +1,40 @@
-import React from 'react';
-import type { Meta, StoryFn, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react';
+
 import { FileInput } from '@vdailyapp/ui';
 
-// Correctly type the meta object
-const meta: Meta<typeof FileInput> = {
+type ComponentMeta = Meta<typeof FileInput>;
+type ComponentStory = StoryObj<typeof FileInput>;
+
+const meta: ComponentMeta = {
   title: 'UI/Input/FileInput',
   component: FileInput,
   tags: ['autodocs'],
-  parameters: {
-    layout: 'centered',
-  },
 };
 
 export default meta;
 
-// Helper type for our stories
-type Story = StoryObj<typeof FileInput>;
-
-// Wrapper to ensure consistent layout
-const Template: StoryFn<typeof FileInput> = (args) => (
-  <div className="max-w-lg">
-    <FileInput {...args} />
-  </div>
-);
-
-export const Default: Story = {
-  render: Template,
+export const Default: ComponentStory = {
   args: {
     multiple: true,
   },
 };
 
-export const ImagesOnly: Story = {
-  render: Template,
-  args: {
-    accept: {
-      'image/*': [],
-    },
-    multiple: true,
-  },
-};
-
-export const SingleFile: Story = {
-  render: Template,
+export const SingleFile: ComponentStory = {
   args: {
     multiple: false,
-    maxFiles: 1,
   },
 };
 
-export const WithSizeLimit: Story = {
-  render: Template,
+export const ImagesOnly: ComponentStory = {
   args: {
-    maxSize: 1024 * 1024 * 2, // 2MB
-    errorMessages: {
-      maxSize: 'File is too large. Maximum size is 2MB',
-    },
+    accept: { 'image/*': ['.png', '.jpg', '.jpeg', '.gif'] },
+    multiple: true,
   },
 };
 
-// with clear on upload
-
-export const ClearOnUpload: Story = {
-  render: Template,
+export const WithMaxSize: ComponentStory = {
   args: {
-    clearOnUpload: true,
-    onChange: (files) => {
-      console.log('Files:', files);
-    },
+    maxSize: 5 * 1024 * 1024, // 5MB
+    multiple: true,
   },
 };

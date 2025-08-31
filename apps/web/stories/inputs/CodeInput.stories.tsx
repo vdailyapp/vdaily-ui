@@ -1,36 +1,50 @@
 import type { Meta, StoryObj } from '@storybook/react';
+
 import { CodeInput } from '@vdailyapp/ui';
 
-type FormMeta = Meta<typeof CodeInput>;
-type FormStory = StoryObj<typeof CodeInput>;
+type ComponentMeta = Meta<typeof CodeInput>;
+type ComponentStory = StoryObj<typeof CodeInput>;
 
-const meta: FormMeta = {
-  title: 'UI/Form/CodeInput',
+const meta: ComponentMeta = {
+  title: 'UI/Input/CodeInput',
   component: CodeInput,
   tags: ['autodocs'],
-  args: {
-    value: '',
-  },
-  argTypes: {
-    height: { control: 'text' },
-    width: { control: 'text' },
-    defaultLanguage: { control: 'text' },
-    defaultValue: { control: 'text' },
-    theme: { control: { type: 'select', options: ['vs-dark', 'vs-light', 'hc-black'] } },
-    options: { control: 'object' },
-  },
 };
 
 export default meta;
 
-export const Default: FormStory = {
+export const Default: ComponentStory = {
   args: {
-    // onSubmit: (data) => console.log('Submit:', data),
-    // onError: (errors) => console.log('Error:', errors),
+    value: 'console.log("Hello, World!");',
+    onChange: (value) => console.log('Code changed:', value),
+    height: '200px',
   },
-  render: (args) => (
-    <div className="h-12 w-full">
-      <CodeInput {...args}></CodeInput>
-    </div>
-  ),
+};
+
+export const JavaScript: ComponentStory = {
+  args: {
+    value: `function greetUser(name) {
+  return \`Hello, \${name}!\`;
+}
+
+const message = greetUser('John');
+console.log(message);`,
+    onChange: (value) => console.log('JavaScript code changed:', value),
+    language: 'javascript',
+    height: '200px',
+  },
+};
+
+export const JSON: ComponentStory = {
+  args: {
+    value: `{
+  "name": "John Doe",
+  "age": 30,
+  "city": "New York",
+  "isActive": true
+}`,
+    onChange: (value) => console.log('JSON changed:', value),
+    language: 'json',
+    height: '200px',
+  },
 };

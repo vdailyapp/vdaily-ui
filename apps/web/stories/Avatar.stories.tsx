@@ -1,88 +1,90 @@
 import type { Meta, StoryObj } from '@storybook/react';
+
 import { Avatar } from '@vdailyapp/ui';
 
-const meta: Meta<typeof Avatar> = {
+type ComponentMeta = Meta<typeof Avatar>;
+type ComponentStory = StoryObj<typeof Avatar>;
+
+const meta: ComponentMeta = {
   title: 'UI/Avatar',
   component: Avatar,
   tags: ['autodocs'],
-  parameters: {
-    layout: 'centered',
-  },
-  argTypes: {
-    size: {
-      control: { type: 'select' },
-      options: ['xs', 'sm', 'md', 'lg', 'xl'],
-      description: 'Size of the avatar',
-    },
-    src: {
-      control: { type: 'text' },
-      description: 'URL of the avatar image',
-    },
-    title: {
-      control: { type: 'text' },
-      description: 'Alt text for the avatar (also used for fallback initials)',
-    },
-    showBorder: {
-      control: { type: 'boolean' },
-      description: 'Whether to show border around avatar',
-    },
-    status: {
-      control: { type: 'select' },
-      options: [undefined, 'online', 'offline', 'away'],
-      description: 'Status indicator to show on avatar',
-    },
-    enablePreview: {
-      control: { type: 'boolean' },
-      description: 'Enable image preview on click',
-    },
-  },
 };
 
 export default meta;
-type Story = StoryObj<typeof Avatar>;
 
-export const Default: Story = {
+export const Default: ComponentStory = {
   args: {
-    size: 'md',
-    src: 'https://avataaars.io/?avatarStyle=Circle&topType=LongHairStraight&accessoriesType=Blank&hairColor=BrownDark&facialHairType=Blank&clotheType=BlazerShirt&eyeType=Default&eyebrowType=Default&mouthType=Default&skinColor=Light',
+    src: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80',
     title: 'John Doe',
-    showBorder: true,
-    enablePreview: false,
   },
 };
 
-export const WithStatus: Story = {
+export const Sizes: ComponentStory = {
+  render: () => (
+    <div className="flex items-center gap-4">
+      <Avatar
+        src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80"
+        title="John Doe"
+        size="xs"
+      />
+      <Avatar
+        src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80"
+        title="John Doe"
+        size="sm"
+      />
+      <Avatar
+        src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80"
+        title="John Doe"
+        size="md"
+      />
+      <Avatar
+        src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80"
+        title="John Doe"
+        size="lg"
+      />
+      <Avatar
+        src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80"
+        title="John Doe"
+        size="xl"
+      />
+    </div>
+  ),
+};
+
+export const WithStatus: ComponentStory = {
+  render: () => (
+    <div className="flex items-center gap-4">
+      <Avatar
+        src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80"
+        title="John Doe"
+        status="online"
+      />
+      <Avatar
+        src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80"
+        title="Jane Smith"
+        status="away"
+      />
+      <Avatar
+        src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80"
+        title="Bob Wilson"
+        status="offline"
+      />
+    </div>
+  ),
+};
+
+export const WithFallback: ComponentStory = {
   args: {
-    ...Default.args,
-    status: 'online',
+    src: 'invalid-url',
+    title: 'John Doe',
   },
 };
 
-export const WithPreview: Story = {
+export const NoBorder: ComponentStory = {
   args: {
-    ...Default.args,
-    enablePreview: true,
-  },
-};
-
-export const CustomSize: Story = {
-  args: {
-    ...Default.args,
-    size: 80,
-  },
-};
-
-export const WithoutBorder: Story = {
-  args: {
-    ...Default.args,
+    src: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80',
+    title: 'John Doe',
     showBorder: false,
-  },
-};
-
-export const WithFallback: Story = {
-  args: {
-    ...Default.args,
-    src: 'invalid-image-url.jpg',
-    title: 'John Doe',
   },
 };

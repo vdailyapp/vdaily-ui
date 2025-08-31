@@ -1,13 +1,13 @@
 import type { Meta, StoryObj } from '@storybook/react';
 
-import { TextInput } from '.';
+import { NumberInput } from '@vdailyapp/ui';
 
-type ComponentMeta = Meta<typeof TextInput>;
-type ComponentStory = StoryObj<typeof TextInput>;
+type ComponentMeta = Meta<typeof NumberInput>;
+type ComponentStory = StoryObj<typeof NumberInput>;
 
 const meta: ComponentMeta = {
-  title: 'UI/Input/TextInput',
-  component: TextInput,
+  title: 'UI/Input/NumberInput',
+  component: NumberInput,
   tags: ['autodocs'],
 };
 
