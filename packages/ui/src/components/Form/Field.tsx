@@ -4,31 +4,79 @@ import { Controller, useFormContext, UseFormReturn, useWatch } from 'react-hook-
 import { cn } from '../utils';
 
 export type FieldProps = Omit<ComponentProps<typeof Controller>, 'render'> & {
+  /**
+   * Label text for the field
+   */
   label?: string;
+  /**
+   * Description or helper text displayed below the field
+   */
+  description?: string;
+  /**
+   * Custom render function for the label
+   */
   renderLabel?: (props: any) => ReactElement;
+  /**
+   * Custom render function for the field (not currently used, kept for backward compatibility)
+   */
   renderField?: (props: any) => ReactElement;
+  /**
+   * Border radius for the input (deprecated, use containerProps.className instead)
+   * @deprecated
+   */
   rounded?: number;
+  /**
+   * Props passed to the container div element
+   */
   containerProps?: React.HTMLAttributes<HTMLDivElement>;
+  /**
+   * CSS properties for the input container
+   */
   inputContainerStyle?: React.CSSProperties;
+  /**
+   * Layout direction for label and input
+   * @default 'vertical'
+   */
   layout?: 'horizontal' | 'vertical';
+  /**
+   * Callback function called when field value changes
+   */
   onChange?: (value: any, methods?: UseFormReturn) => void;
+  /**
+   * Array of field names that this field depends on
+   */
   depsFields?: string[];
+  /**
+   * Callback function called when dependent fields change
+   */
   onDepsChange?: (value: any, methods?: UseFormReturn) => void;
+  /**
+   * Whether to show an asterisk for required fields
+   * @default true
+   */
+  showRequiredIndicator?: boolean;
+  /**
+   * Tooltip text to show on label hover
+   */
+  tooltip?: string;
 };
 
 export const Field: React.FC<PropsWithChildren<FieldProps>> = ({
   rules,
   name,
   label,
+  description,
   children,
   rounded,
   containerProps,
   inputContainerStyle,
   renderLabel,
-  layout,
+  layout = 'vertical',
   onChange: _onChange,
   depsFields,
   onDepsChange,
+  showRequiredIndicator = true,
+  tooltip,
   ...props
 }) => {
   const methods = useFormContext();
@@ -56,14 +104,24 @@ export const Field: React.FC<PropsWithChildren<FieldProps>> = ({
 
   const _renderTitle = () => {
     if (renderLabel) {
-      return renderLabel({ label, rules });
+      return renderLabel({ label, rules, tooltip, description });
     }
 
+    if (!label) return null;
+
+    const isRequired = rules?.required === true;
+
     return (
-      <div className="flex-0 form-label inline-block w-auto">
-        <span className="text-sm font-semibold leading-4 text-gray-600">
-          {rules?.required === true ? `${label}*` : label}
-        </span>
+      <div className="form-label flex-0 inline-block w-auto">
+        <label htmlFor={name} className="text-sm font-semibold leading-4 text-gray-600">
+          {label}
+          {isRequired && showRequiredIndicator && <span className="ml-1 text-red-500">*</span>}
+        </label>
+        {tooltip && (
+          <span className="ml-1 cursor-help text-xs text-gray-400" title={tooltip}>
+            ⓘ
+          </span>
+        )}
       </div>
     );
   };
@@ -74,7 +132,8 @@ export const Field: React.FC<PropsWithChildren<FieldProps>> = ({
       control={control}
       rules={rules}
       render={({ field: { onChange, onBlur, value }, fieldState, formState }) => {
-        const inputStyle = fieldState.error ? 'border-red-500 border-[1px]' : '';
+        const hasError = !!fieldState.error;
+        const inputStyle = hasError ? 'border-red-500 border-[1px]' : '';
 
         const handleOnChange = (value: any) => {
           onChange(value);
@@ -84,31 +143,48 @@ export const Field: React.FC<PropsWithChildren<FieldProps>> = ({
         return (
           <div
             className={cn(
-              `flex items-center space-x-2`,
-              layout === 'horizontal' ? 'flex-row' : 'flex-col items-stretch space-x-0 space-y-2',
+              'flex',
+              layout === 'horizontal'
+                ? 'flex-row items-start space-x-3'
+                : 'flex-col items-stretch space-y-1.5',
               containerProps?.className,
             )}
             {...containerProps}
           >
-            {_renderTitle()}
+            {label && _renderTitle()}
 
-            <div className={cn(`block flex-1`, inputContainerStyle)}>
-              {React.Children.map(children, (child) => {
-                if (React.isValidElement(child)) {
-                  const { className, ...resProps } = child.props;
-                  return React.cloneElement(child as ReactElement, {
-                    onChange: handleOnChange,
-                    onBlur,
-                    value,
-                    className: cn(child.props.className, inputStyle),
-                    ...resProps,
-                  });
-                }
-                return child;
-              })}
+            <div className={cn('block flex-1', inputContainerStyle)}>
+              <div className="space-y-1">
+                {React.Children.map(children, (child) => {
+                  if (React.isValidElement(child)) {
+                    const { className, ...resProps } = child.props;
+                    return React.cloneElement(child as ReactElement, {
+                      id: name,
+                      onChange: handleOnChange,
+                      onBlur,
+                      value,
+                      className: cn(child.props.className, inputStyle),
+                      'aria-invalid': hasError,
+                      'aria-describedby': hasError ? `${name}-error` : description ? `${name}-description` : undefined,
+                      ...resProps,
+                    });
+                  }
+                  return child;
+                })}
+
+                {description && !hasError && (
+                  <p id={`${name}-description`} className="text-xs text-gray-500">
+                    {description}
+                  </p>
+                )}
+
+                {hasError && fieldState.error && (
+                  <p id={`${name}-error`} className="text-xs font-medium text-red-600" role="alert">
+                    {fieldState.error.message}
+                  </p>
+                )}
+              </div>
             </div>
-
-            {fieldState.error && <div className="text-sm font-semibold text-red-500">{fieldState.error.message}</div>}
           </div>
         );
       }}

@@ -19,9 +19,8 @@ export enum FormType {
   Avatar = 'Avatar',
 }
 
-export type FormRef = {
-  handleSubmit: () => void;
-};
+export type FormRef<T extends import('react-hook-form').FieldValues = any> =
+  import('react-hook-form').UseFormReturn<T>;
 
 export type FormConfig = {
   label?: string;
