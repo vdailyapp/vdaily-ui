@@ -1,10 +1,11 @@
 import React, { forwardRef, memo, PropsWithChildren } from 'react';
+import { Slot } from '@radix-ui/react-slot';
 
 import { useThemeProps } from '../hooks/use-theme-props';
 import { cn } from '../utils';
 
-export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger' | 'success';
-export type ButtonSize = 'sm' | 'md' | 'lg';
+export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger' | 'success' | 'outline' | 'link';
+export type ButtonSize = 'sm' | 'md' | 'lg' | 'icon';
 
 export interface ButtonProps extends PropsWithChildren, Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'size'> {
   /**
@@ -45,12 +46,35 @@ export interface ButtonProps extends PropsWithChildren, Omit<React.ButtonHTMLAtt
    * @default false
    */
   fullWidth?: boolean;
+
+  /**
+   * Border radius style
+   * @default 'lg'
+   */
+  rounded?: 'none' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | 'full';
+
+  /**
+   * Render as child element (composition pattern)
+   * @default false
+   */
+  asChild?: boolean;
 }
 
 const sizeStyles: Record<ButtonSize, string> = {
-  sm: 'h-8 px-2 text-sm',
-  md: 'h-10 px-3',
-  lg: 'h-12 px-4 text-lg',
+  sm: 'h-8 px-3 py-1 text-sm gap-1.5',
+  md: 'h-10 px-4 py-2 text-base gap-2',
+  lg: 'h-12 px-6 py-3 text-lg gap-2.5',
+  icon: 'h-10 w-10 p-0',
+};
+
+const roundedStyles: Record<NonNullable<ButtonProps['rounded']>, string> = {
+  none: 'rounded-none',
+  sm: 'rounded-sm',
+  md: 'rounded-md',
+  lg: 'rounded-lg',
+  xl: 'rounded-xl',
+  '2xl': 'rounded-2xl',
+  full: 'rounded-full',
 };
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(props, ref) {
@@ -65,6 +89,8 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
     startIcon,
     endIcon,
     fullWidth,
+    rounded = '2xl',
+    asChild = false,
     onClick,
     ...rest
   } = useThemeProps({
@@ -73,6 +99,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
       ...props,
       variant: props.variant || 'primary',
       size: props.size || 'md',
+      rounded: props.rounded || '2xl',
     },
   });
 
@@ -87,17 +114,27 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
 
   const content = title || children;
   const isDisabled = disabled || loading;
+  const isIconOnly = size === 'icon';
+  const Comp = asChild ? Slot : 'button';
 
   return (
-    <button
+    <Comp
       ref={ref}
       className={cn(
-        // 'rounded-2xl',
-        // Size styles
+        // Base styles with flexbox for icon support
+        'inline-flex items-center justify-center',
+        
+        // Size styles (includes gap for icon spacing)
         sizeStyles[size],
+
+        // Border radius
+        roundedStyles[rounded],
 
         // Width control
         fullWidth && 'w-full',
+
+        // Focus styles
+        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2',
 
         // Custom classes
         className,
@@ -109,25 +146,39 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
       aria-disabled={isDisabled}
       aria-busy={loading}
     >
-      {/* Loading spinner */}
+      {/* Loading spinner - only show when loading */}
       {loading && (
-        <svg className="mr-2 h-4 w-4 animate-spin" fill="none" viewBox="0 0 24 24">
+        <svg 
+          className={cn(
+            'animate-spin',
+            isIconOnly ? 'h-5 w-5' : 'h-4 w-4'
+          )} 
+          fill="none" 
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+        >
           <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
           <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
         </svg>
       )}
 
-      {/* Start Icon */}
-      {!loading && startIcon && <span className="mr-2 inline-flex items-center">{startIcon}</span>}
+      {/* Start Icon - hide when loading */}
+      {!loading && startIcon && (
+        <span className="inline-flex items-center" aria-hidden="true">
+          {startIcon}
+        </span>
+      )}
 
-      {/* Main Content */}
-      <span className={cn('flex items-center justify-center', (startIcon || loading) && 'ml-2', endIcon && 'mr-2')}>
-        {content}
-      </span>
+      {/* Main Content - hide when loading and iconOnly */}
+      {!loading && !isIconOnly && <span className="inline-flex items-center">{content}</span>}
 
-      {/* End Icon */}
-      {endIcon && <span className="ml-2 inline-flex items-center">{endIcon}</span>}
-    </button>
+      {/* End Icon - hide when loading */}
+      {!loading && endIcon && (
+        <span className="inline-flex items-center" aria-hidden="true">
+          {endIcon}
+        </span>
+      )}
+    </Comp>
   );
 });
 
