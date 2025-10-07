@@ -1,9 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { z } from 'zod';
-
-import { Form, Field } from '@vdailyapp/ui';
+import { Field, Form } from '@vdailyapp/ui';
 import { TextInput } from '@vdailyapp/ui';
 import { Button } from '@vdailyapp/ui';
+import { z } from 'zod';
 
 type ComponentMeta = Meta<typeof Form>;
 type ComponentStory = StoryObj<typeof Form>;
@@ -35,23 +34,12 @@ export const BasicForm: ComponentStory = {
       <Field<FormData>
         name="name"
         label="Full Name"
-        render={({ field }) => (
-          <TextInput 
-            {...field} 
-            placeholder="Enter your full name"
-          />
-        )}
+        render={({ field }) => <TextInput {...field} placeholder="Enter your full name" />}
       />
       <Field<FormData>
         name="email"
         label="Email"
-        render={({ field }) => (
-          <TextInput 
-            {...field} 
-            placeholder="Enter your email"
-            type="email"
-          />
-        )}
+        render={({ field }) => <TextInput {...field} placeholder="Enter your email" type="email" />}
       />
       <Button type="submit">Submit Form</Button>
     </Form>
@@ -67,22 +55,13 @@ export const SimpleForm: ComponentStory = {
       <Field
         name="username"
         label="Username"
-        render={({ field }) => (
-          <TextInput 
-            {...field} 
-            placeholder="Enter username"
-          />
-        )}
+        render={({ field }) => <TextInput {...field} placeholder="Enter username" />}
       />
       <Field
         name="password"
         label="Password"
         render={({ field }) => (
-          <TextInput 
-            {...field} 
-            type="password"
-            placeholder="Enter password"
-          />
+          <TextInput {...field} type="password" placeholder="Enter password" />
         )}
       />
       <Button type="submit">Login</Button>

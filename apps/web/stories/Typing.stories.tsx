@@ -1,5 +1,4 @@
 import type { Meta, StoryObj } from '@storybook/react';
-
 import { Typing } from '@vdailyapp/ui';
 
 type ComponentMeta = Meta<typeof Typing>;
@@ -53,13 +52,13 @@ Pretty cool, right?`,
 
 export const CodeExample: ComponentStory = {
   render: () => (
-    <div className="bg-gray-900 text-green-400 p-4 rounded font-mono">
+    <div className="rounded bg-gray-900 p-4 font-mono text-green-400">
       <Typing
+        speed={60}
         text={`function helloWorld() {
-  console.log("Hello, World!");
-  return true;
-}`}
-        speed: 60,
+          console.log("Hello, World!");
+          return true;
+        }`}
       />
     </div>
   ),

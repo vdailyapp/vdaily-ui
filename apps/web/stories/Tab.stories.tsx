@@ -5,7 +5,7 @@ type TabsMeta = Meta<typeof Tabs>;
 type TabsStory = StoryObj<typeof Tabs>;
 
 const meta: TabsMeta = {
-  title: 'UI/Tabs',
+  title: 'UI/Tab',
   component: Tabs,
   tags: ['autodocs'],
 };

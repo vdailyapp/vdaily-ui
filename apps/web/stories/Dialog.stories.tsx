@@ -1,5 +1,4 @@
 import type { Meta, StoryObj } from '@storybook/react';
-
 import {
   Dialog,
   DialogContent,
@@ -8,7 +7,7 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from '.';
+} from '@vdailyapp/ui';
 
 type ComponentMeta = Meta<typeof Dialog>;
 type ComponentStory = StoryObj<typeof Dialog>;
@@ -25,7 +24,7 @@ export const Default: ComponentStory = {
   render: () => (
     <Dialog>
       <DialogTrigger asChild>
-        <button className="px-4 py-2 bg-blue-500 text-white rounded">Open Dialog</button>
+        <button className="rounded bg-blue-500 px-4 py-2 text-white">Open Dialog</button>
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>
@@ -34,8 +33,8 @@ export const Default: ComponentStory = {
         </DialogHeader>
         <p>This is the dialog content area.</p>
         <DialogFooter>
-          <button className="px-4 py-2 bg-gray-300 text-gray-700 rounded mr-2">Cancel</button>
-          <button className="px-4 py-2 bg-blue-500 text-white rounded">Save</button>
+          <button className="mr-2 rounded bg-gray-300 px-4 py-2 text-gray-700">Cancel</button>
+          <button className="rounded bg-blue-500 px-4 py-2 text-white">Save</button>
         </DialogFooter>
       </DialogContent>
     </Dialog>
@@ -46,7 +45,7 @@ export const WithoutFooter: ComponentStory = {
   render: () => (
     <Dialog>
       <DialogTrigger asChild>
-        <button className="px-4 py-2 bg-green-500 text-white rounded">Open Simple Dialog</button>
+        <button className="rounded bg-green-500 px-4 py-2 text-white">Open Simple Dialog</button>
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>
