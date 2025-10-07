@@ -2,10 +2,7 @@ import React from 'react';
 
 import { InputProps } from '../Input.type';
 
-export type RadioInputProps = React.DetailedHTMLProps<
-  React.InputHTMLAttributes<HTMLInputElement>,
-  HTMLInputElement
-> &
+export type RadioInputProps = React.DetailedHTMLProps<React.InputHTMLAttributes<HTMLInputElement>, HTMLInputElement> &
   InputProps<string> & {
     options: { label: string; value: string }[];
   };

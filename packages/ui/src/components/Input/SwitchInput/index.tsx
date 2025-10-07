@@ -39,9 +39,7 @@ export const SwitchInput: React.FC<SwitchInputProps> = ({ value, onChange, disab
         />
       </button>
       {label && (
-        <span className={cn('text-sm font-medium', disabled ? 'text-gray-400' : 'text-gray-700')}>
-          {label}
-        </span>
+        <span className={cn('text-sm font-medium', disabled ? 'text-gray-400' : 'text-gray-700')}>{label}</span>
       )}
     </div>
   );

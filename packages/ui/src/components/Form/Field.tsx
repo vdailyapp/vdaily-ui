@@ -93,9 +93,7 @@ export const Field: React.FC<PropsWithChildren<FieldProps>> = ({
       control={control}
       rules={rules}
       render={({ field: { onChange, onBlur, value }, fieldState, formState }) => {
-        const inputStyle = fieldState.error
-          ? 'border-red-500 focus:border-red-500 focus:ring-red-500'
-          : '';
+        const inputStyle = fieldState.error ? 'border-red-500 focus:border-red-500 focus:ring-red-500' : '';
 
         const handleOnChange = (value: any) => {
           onChange(value);
@@ -106,9 +104,7 @@ export const Field: React.FC<PropsWithChildren<FieldProps>> = ({
           <div
             className={cn(
               'flex w-full',
-              layout === 'horizontal'
-                ? cn('flex-col sm:flex-row sm:items-center', gap)
-                : cn('flex-col', gap),
+              layout === 'horizontal' ? cn('flex-col sm:flex-row sm:items-center', gap) : cn('flex-col', gap),
               containerProps?.className,
             )}
             {...containerProps}
@@ -140,9 +136,7 @@ export const Field: React.FC<PropsWithChildren<FieldProps>> = ({
             </div>
 
             {fieldState.error && errorPosition === 'inline' && (
-              <div className="flex-shrink-0 text-sm font-medium text-red-600">
-                {fieldState.error.message}
-              </div>
+              <div className="flex-shrink-0 text-sm font-medium text-red-600">{fieldState.error.message}</div>
             )}
           </div>
         );

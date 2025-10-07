@@ -7,13 +7,7 @@ export type SelectInputProps = Omit<ComponentProps<typeof Select>, 'onChange'> &
   onChange?: (value: any) => void;
 };
 
-export const SelectInput: React.FC<SelectInputProps> = ({
-  value,
-  onChange,
-  options,
-  className,
-  ...props
-}) => {
+export const SelectInput: React.FC<SelectInputProps> = ({ value, onChange, options, className, ...props }) => {
   return (
     <Select
       allowClear

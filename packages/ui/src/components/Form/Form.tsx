@@ -77,9 +77,7 @@ export const Form = <T extends FieldValues>({
   return (
     <FormProvider<T> {...methods}>
       <div className={className}>
-        <div className={`flex flex-col ${gap} ${containerClassName || ''}`}>
-          {children}
-        </div>
+        <div className={`flex flex-col ${gap} ${containerClassName || ''}`}>{children}</div>
         {(renderSubmitButton || showSubmitButton) && (
           <div className={`mt-6 flex flex-col sm:flex-row ${gap} justify-end`}>
             {renderSubmitButton ? (

@@ -165,11 +165,7 @@ const FileInput = ({
       <div className={dropzoneClassName} {...getRootProps()}>
         <input {...(getInputProps() as React.InputHTMLAttributes<HTMLInputElement>)} />
         <div className="flex flex-col items-center justify-center gap-3 text-center">
-          <div
-            className={`rounded-full p-3 transition-colors ${
-              isDragActive ? 'bg-blue-100' : 'bg-gray-100'
-            }`}
-          >
+          <div className={`rounded-full p-3 transition-colors ${isDragActive ? 'bg-blue-100' : 'bg-gray-100'}`}>
             <Icon
               name="FaUpload:fa6"
               className={`h-6 w-6 transition-colors ${isDragActive ? 'text-blue-600' : 'text-gray-500'}`}
@@ -208,9 +204,7 @@ const FileInput = ({
 
       {files.length > 0 && (
         <div className="space-y-2">
-          <p className="text-xs font-medium text-gray-600 uppercase tracking-wide">
-            Uploaded Files ({files.length})
-          </p>
+          <p className="text-xs font-medium text-gray-600 uppercase tracking-wide">Uploaded Files ({files.length})</p>
           <div className="grid grid-cols-1 gap-2 sm:gap-3">
             {files.map((item) => (
               <div

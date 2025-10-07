@@ -38,9 +38,7 @@ export const CheckBoxInput: React.FC<CheckBoxInputProps> = ({ value = [], onChan
           onChange={handleCheckAll}
           className="h-4 w-4 cursor-pointer rounded border-gray-300 text-blue-600 transition-colors focus:ring-2 focus:ring-blue-500/20"
         />
-        <span className="text-sm font-medium text-gray-700">
-          {allChecked ? 'Uncheck All' : 'Check All'}
-        </span>
+        <span className="text-sm font-medium text-gray-700">{allChecked ? 'Uncheck All' : 'Check All'}</span>
       </label>
       <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
         {options.map((option) => (
