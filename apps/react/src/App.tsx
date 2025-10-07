@@ -16,7 +16,6 @@ import {
   Card,
   SubmitterButton,
   LoginForm,
-  Flow,
 } from "@vdailyapp/ui";
 
 import "@vdailyapp/ui/styles.css";
@@ -158,13 +157,6 @@ function App() {
           </Card>
 
           <LoginForm />
-
-          <div style={{ width: "100%", height: "1000px" }}>
-            <div>
-            dsdfsv
-            </div>
-            <Flow />
-          </div>
         </div>
       </UIProvider>
     </>
