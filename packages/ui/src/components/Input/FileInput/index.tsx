@@ -152,34 +152,53 @@ const FileInput = ({
 
   const dropzoneClassName = useMemo(
     () =>
-      `rounded-lg border-2 border-dashed p-4 transition-colors ${
-        isDragActive ? 'border-blue-500 bg-blue-50' : 'border-gray-300 bg-gray-50 hover:border-gray-400'
+      `rounded-xl border-2 border-dashed p-6 sm:p-8 transition-all duration-200 cursor-pointer ${
+        isDragActive
+          ? 'border-blue-500 bg-blue-50 scale-[1.02]'
+          : 'border-gray-300 bg-gray-50 hover:border-blue-400 hover:bg-blue-50/50'
       }`,
     [isDragActive],
   );
 
   return (
-    <div className="space-y-4">
+    <div className="w-full space-y-4">
       <div className={dropzoneClassName} {...getRootProps()}>
         <input {...(getInputProps() as React.InputHTMLAttributes<HTMLInputElement>)} />
-        <div className="flex flex-col items-center justify-center gap-2 text-center">
-          <Icon name="FaUpload:fa6" className={`h-8 w-8 ${isDragActive ? 'text-blue-500' : 'text-gray-400'}`} />
-          <div className="text-sm text-gray-600">
-            {isDragActive ? (
-              <p>Drop the files here</p>
-            ) : (
-              <p>
-                Drag & drop files here, or <span className="text-blue-500 hover:text-blue-700">browse</span>
+        <div className="flex flex-col items-center justify-center gap-3 text-center">
+          <div
+            className={`rounded-full p-3 transition-colors ${
+              isDragActive ? 'bg-blue-100' : 'bg-gray-100'
+            }`}
+          >
+            <Icon
+              name="FaUpload:fa6"
+              className={`h-6 w-6 transition-colors ${isDragActive ? 'text-blue-600' : 'text-gray-500'}`}
+            />
+          </div>
+          <div className="space-y-1">
+            <p className="text-sm font-medium text-gray-700">
+              {isDragActive ? (
+                'Drop the files here'
+              ) : (
+                <>
+                  Drag & drop files here, or{' '}
+                  <span className="text-blue-600 hover:text-blue-700 font-semibold">browse</span>
+                </>
+              )}
+            </p>
+            {maxSize && (
+              <p className="text-xs text-gray-500">
+                Max file size: {Math.round(maxSize / 1024 / 1024)}MB
+                {maxFiles && ` • Max files: ${maxFiles}`}
               </p>
             )}
           </div>
-          {maxSize && <p className="text-xs text-gray-500">Max file size: {Math.round(maxSize / 1024 / 1024)}MB</p>}
         </div>
       </div>
 
       {errors.length > 0 && (
-        <div className="rounded-md bg-red-50 p-3">
-          <ul className="list-inside list-disc space-y-1 text-sm text-red-600">
+        <div className="rounded-lg bg-red-50 border border-red-200 p-3 sm:p-4 shadow-sm">
+          <ul className="list-inside list-disc space-y-1 text-sm text-red-700">
             {errors.map((error, index) => (
               <li key={index}>{error}</li>
             ))}
@@ -189,25 +208,35 @@ const FileInput = ({
 
       {files.length > 0 && (
         <div className="space-y-2">
-          {files.map((item) => (
-            <div key={item.id} className="group relative flex flex-row space-x-2 items-center">
-              <Preview
-                file={item.file}
-                onChange={(file) => {
-                  setFiles((prev) => prev.map((f) => (f.id === item.id ? { ...f, file, preview: f.preview } : f)));
-                }}
-              />
-              <Button
-                type="button"
-                variant="ghost"
-                onClick={() => removeFile(item.id)}
-                className="inline-block rounded-full text-red-600 items-center justify-center"
-                aria-label="Remove file"
+          <p className="text-xs font-medium text-gray-600 uppercase tracking-wide">
+            Uploaded Files ({files.length})
+          </p>
+          <div className="grid grid-cols-1 gap-2 sm:gap-3">
+            {files.map((item) => (
+              <div
+                key={item.id}
+                className="group relative flex flex-row items-center gap-3 rounded-lg border border-gray-200 bg-white p-2 sm:p-3 shadow-sm transition-all hover:border-gray-300 hover:shadow"
               >
-                <Icon name="Trash" className="h-4 w-4" />
-              </Button>
-            </div>
-          ))}
+                <div className="flex-1">
+                  <Preview
+                    file={item.file}
+                    onChange={(file) => {
+                      setFiles((prev) => prev.map((f) => (f.id === item.id ? { ...f, file, preview: f.preview } : f)));
+                    }}
+                  />
+                </div>
+                <Button
+                  type="button"
+                  variant="ghost"
+                  onClick={() => removeFile(item.id)}
+                  className="flex-shrink-0 rounded-full p-2 text-red-600 transition-all hover:bg-red-50 hover:text-red-700"
+                  aria-label="Remove file"
+                >
+                  <Icon name="Trash" className="h-4 w-4" />
+                </Button>
+              </div>
+            ))}
+          </div>
         </div>
       )}
     </div>

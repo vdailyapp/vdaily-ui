@@ -15,11 +15,13 @@ export const DateInput: React.FC<DateInputProps> = ({
   dateFormat = 'DD/MM/YYYY',
   maxDate,
   minDate,
+  className,
   ...props
 }) => {
   return (
     <DatePicker
       size="large"
+      className={className}
       value={value ? dayjs(value, dateFormat) : null}
       onChange={(value) => {
         onChange?.(dayjs(value).format(dateFormat));

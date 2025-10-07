@@ -28,6 +28,8 @@ export type FormProps<T extends FieldValues> = PropsWithChildren &
     onChange?: (data: T, form?: UseFormReturn<T>) => void;
     renderSubmitButton?: (props: SubmitterButtonProps) => React.ReactNode;
     showSubmitButton?: boolean;
+    gap?: string;
+    containerClassName?: string;
   };
 
 export const Form = <T extends FieldValues>({
@@ -40,6 +42,9 @@ export const Form = <T extends FieldValues>({
   onChange,
   renderSubmitButton,
   showSubmitButton,
+  gap = 'gap-4',
+  containerClassName,
+  layout = 'vertical',
   ...config
 }: FormProps<T>) => {
   const methods = useForm<T>({
@@ -72,27 +77,31 @@ export const Form = <T extends FieldValues>({
   return (
     <FormProvider<T> {...methods}>
       <div className={className}>
-        {children}
-        {renderSubmitButton ? (
-          renderSubmitButton({
-            okTitle: 'Submit',
-            cancelTitle: 'Clear',
-            onOk: handleSubmit,
-            onCancel: reset,
-          })
-        ) : showSubmitButton ? (
-          <SubmitterButton
-            okTitle="Submit"
-            cancelTitle="Clear"
-            onOk={() => {
-              handleSubmit();
-            }}
-            onCancel={() => {
-              reset();
-            }}
-          />
-        ) : (
-          <></>
+        <div className={`flex flex-col ${gap} ${containerClassName || ''}`}>
+          {children}
+        </div>
+        {(renderSubmitButton || showSubmitButton) && (
+          <div className={`mt-6 flex flex-col sm:flex-row ${gap} justify-end`}>
+            {renderSubmitButton ? (
+              renderSubmitButton({
+                okTitle: 'Submit',
+                cancelTitle: 'Clear',
+                onOk: handleSubmit,
+                onCancel: reset,
+              })
+            ) : showSubmitButton ? (
+              <SubmitterButton
+                okTitle="Submit"
+                cancelTitle="Clear"
+                onOk={() => {
+                  handleSubmit();
+                }}
+                onCancel={() => {
+                  reset();
+                }}
+              />
+            ) : null}
+          </div>
         )}
       </div>
     </FormProvider>

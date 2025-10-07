@@ -11,12 +11,7 @@ export type CheckBoxInputProps = InputProps<string[]> & {
   options: CheckBoxOption[];
 };
 
-export const CheckBoxInput: React.FC<CheckBoxInputProps> = ({
-  value = [],
-  onChange,
-  options,
-  ...props
-}) => {
+export const CheckBoxInput: React.FC<CheckBoxInputProps> = ({ value = [], onChange, options, ...props }) => {
   const [allChecked, setAllChecked] = useState(false);
 
   useEffect(() => {
@@ -30,28 +25,39 @@ export const CheckBoxInput: React.FC<CheckBoxInputProps> = ({
   };
 
   const handleOptionChange = (optionValue: string) => {
-    const newValue = value.includes(optionValue)
-      ? value.filter((v) => v !== optionValue)
-      : [...value, optionValue];
+    const newValue = value.includes(optionValue) ? value.filter((v) => v !== optionValue) : [...value, optionValue];
     onChange?.(newValue);
   };
 
   return (
-    <div className="items-center space-x-2" {...props}>
-      <label>
-        <input type="checkbox" checked={allChecked} onChange={handleCheckAll} />
-        {allChecked ? 'Uncheck All' : 'Check All'}
+    <div className="space-y-3" {...props}>
+      <label className="flex cursor-pointer items-center gap-2 rounded-lg border border-gray-300 bg-gray-50 px-3 py-2 transition-colors hover:bg-gray-100">
+        <input
+          type="checkbox"
+          checked={allChecked}
+          onChange={handleCheckAll}
+          className="h-4 w-4 cursor-pointer rounded border-gray-300 text-blue-600 transition-colors focus:ring-2 focus:ring-blue-500/20"
+        />
+        <span className="text-sm font-medium text-gray-700">
+          {allChecked ? 'Uncheck All' : 'Check All'}
+        </span>
       </label>
-      {options.map((option) => (
-        <label key={option.value} className="space-x-[1px]">
-          <input
-            type="checkbox"
-            checked={value.includes(option.value)}
-            onChange={() => handleOptionChange(option.value)}
-          />
-          <span>{option.label}</span>
-        </label>
-      ))}
+      <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+        {options.map((option) => (
+          <label
+            key={option.value}
+            className="flex cursor-pointer items-center gap-2 rounded-lg border border-gray-200 bg-white px-3 py-2.5 transition-all hover:border-gray-300 hover:bg-gray-50"
+          >
+            <input
+              type="checkbox"
+              checked={value.includes(option.value)}
+              onChange={() => handleOptionChange(option.value)}
+              className="h-4 w-4 cursor-pointer rounded border-gray-300 text-blue-600 transition-colors focus:ring-2 focus:ring-blue-500/20"
+            />
+            <span className="text-sm text-gray-700">{option.label}</span>
+          </label>
+        ))}
+      </div>
     </div>
   );
 };

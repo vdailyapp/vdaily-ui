@@ -17,7 +17,7 @@ export const Card = forwardRef(function Card(
     <div
       ref={ref}
       className={cn(
-        'relative flex flex-col space-y-2 rounded-2xl border px-3 py-2 shadow-sm transition-shadow hover:shadow-md',
+        'relative flex flex-col space-y-2 rounded-sm border px-3 py-2 shadow-sm transition-shadow hover:shadow-md',
         {
           'bg-white': color === 'white',
           'bg-sky-50': color === 'sky',
