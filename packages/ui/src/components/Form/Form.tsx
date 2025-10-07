@@ -27,6 +27,7 @@ export type FormProps<T extends FieldValues> = PropsWithChildren &
     layout?: 'horizontal' | 'vertical';
     onChange?: (data: T, form?: UseFormReturn<T>) => void;
     renderSubmitButton?: (props: SubmitterButtonProps) => React.ReactNode;
+    showSubmitButton?: boolean;
   };
 
 export const Form = <T extends FieldValues>({
@@ -38,6 +39,7 @@ export const Form = <T extends FieldValues>({
   validationSchema,
   onChange,
   renderSubmitButton,
+  showSubmitButton,
   ...config
 }: FormProps<T>) => {
   const methods = useForm<T>({
@@ -68,8 +70,8 @@ export const Form = <T extends FieldValues>({
   }));
 
   return (
-    <div className={className}>
-      <FormProvider<T> {...methods}>
+    <FormProvider<T> {...methods}>
+      <div className={className}>
         {children}
         {renderSubmitButton ? (
           renderSubmitButton({
@@ -78,7 +80,7 @@ export const Form = <T extends FieldValues>({
             onOk: handleSubmit,
             onCancel: reset,
           })
-        ) : (
+        ) : showSubmitButton ? (
           <SubmitterButton
             okTitle="Submit"
             cancelTitle="Clear"
@@ -89,9 +91,11 @@ export const Form = <T extends FieldValues>({
               reset();
             }}
           />
+        ) : (
+          <></>
         )}
-      </FormProvider>
-    </div>
+      </div>
+    </FormProvider>
   );
 };
 

@@ -23,6 +23,7 @@ import { Field } from './Field';
 import { Form, FormProps } from './Form';
 import { FormConfig, FormType } from './Form.types';
 import { cn } from '../utils';
+import { makeSchema } from './utils';
 
 export type FormSchemaProps<T extends FieldValues> = FormProps<T> & {
   config: FormConfig[];
@@ -48,13 +49,17 @@ export const formTypeToComponent = {
 };
 
 export const FormSchema = <T extends FieldValues>({ config, layout, className, ...props }: FormSchemaProps<T>) => {
+  const schema = useMemo(() => {
+    return makeSchema(config);
+  }, [config]);
+
   const renderInput = (item: FormConfig) => {
     const Component: any = formTypeToComponent[item.type ?? FormType.Text] || TextInput;
     return <Component {...item.inputProps} />;
   };
 
   return (
-    <Form {...props}>
+    <Form validationSchema={schema} showSubmitButton {...props}>
       <div
         className={cn(
           'w-full grid',

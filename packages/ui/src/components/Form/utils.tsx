@@ -1,5 +1,6 @@
 import { FormConfig, FormType } from './Form.types';
 import { flattenObject } from '../utils';
+import z from 'zod';
 
 export function generateFormConfig(init: Record<string, any>, prefix?: string): FormConfig[] {
   const jsonData = flattenObject(init);
@@ -36,3 +37,25 @@ export function generateFormConfig(init: Record<string, any>, prefix?: string): 
 
   return formConfig;
 }
+
+type Field = { name: string; schema?: z.ZodTypeAny };
+
+export const makeSchema = (config: Field[]) => {
+  const shape: Record<string, any> = {};
+
+  for (const { name, schema } of config) {
+    _.set(shape, name, schema ?? z.any());
+  }
+
+  const convertToZod = (obj: any): z.ZodTypeAny => {
+    if (obj instanceof z.ZodType) return obj;
+
+    const inner: Record<string, z.ZodTypeAny> = {};
+    for (const [k, v] of Object.entries(obj)) {
+      inner[k] = convertToZod(v);
+    }
+    return z.object(inner);
+  };
+
+  return convertToZod(shape);
+};
