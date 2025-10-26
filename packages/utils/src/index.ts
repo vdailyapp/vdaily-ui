@@ -1,12 +1,19 @@
 /**
  * Safely access nested object properties
  */
-export function get<T>(obj: any, path: string, defaultValue?: T): T | undefined {
+export function get<T>(
+  obj: any,
+  path: string,
+  defaultValue?: T
+): T | undefined {
   const travel = (regexp: RegExp) =>
     String.prototype.split
       .call(path, regexp)
       .filter(Boolean)
-      .reduce((res, key) => (res !== null && res !== undefined ? res[key] : res), obj);
+      .reduce(
+        (res, key) => (res !== null && res !== undefined ? res[key] : res),
+        obj
+      );
   const result = travel(/[,[\]]+?/) || travel(/[,[\].]+?/);
   return result === undefined || result === obj ? defaultValue : result;
 }
@@ -32,10 +39,26 @@ export const delay = (ms: number): Promise<void> =>
  * Generate a random string of specified length
  */
 export function randomString(length: number): string {
-  const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+  const chars =
+    "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
   let result = "";
   for (let i = 0; i < length; i++) {
     result += chars.charAt(Math.floor(Math.random() * chars.length));
   }
   return result;
+}
+
+export function dataURLtoFile(dataURL: string, filename: string) {
+  const arr = dataURL.split(",");
+  const match = arr[0].match(/:(.*?);/);
+  const mime = match ? match[1] : "";
+  const bstr = atob(arr[1]);
+  let n = bstr.length;
+  const u8arr = new Uint8Array(n);
+
+  while (n--) {
+    u8arr[n] = bstr.charCodeAt(n);
+  }
+
+  return new File([u8arr], filename, { type: mime });
 }
