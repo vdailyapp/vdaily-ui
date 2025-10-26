@@ -28,7 +28,7 @@ export const AllIcon = (args: any) => {
     return (
       <div className="flex flex-col items-center">
         <Icon className="text-2xl" name={item} />
-        <Text>{item}</Text>
+        <Text copyable>{item}</Text>
       </div>
     );
   }, []);
@@ -47,12 +47,12 @@ export const AllIcon = (args: any) => {
   }, [value]);
 
   return (
-    <div className="grid w-screen">
-      <div className="sticky top-0 col-span-12 bg-white px-5 py-5">
+    <div className="flex h-screen w-screen flex-1 flex-col">
+      <div className="sticky top-0 bg-white px-5 py-5">
         <TextInput value={value} onChange={(value) => setValue(value)} />
       </div>
 
-      <div className="h-[800px] w-screen">
+      <div className="w-screen flex-1">
         <FlatList
           data={searchResult}
           rowHeight={80}
