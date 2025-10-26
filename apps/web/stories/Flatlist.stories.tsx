@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/nextjs';
 import { FlatList, FlatListProps } from '@vdailyapp/ui';
 
 type ComponentMeta = Meta<FlatListProps>;

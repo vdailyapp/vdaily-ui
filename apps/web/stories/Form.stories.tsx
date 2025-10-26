@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/nextjs';
 import { Field, Form } from '@vdailyapp/ui';
 import { TextInput } from '@vdailyapp/ui';
 import { Button } from '@vdailyapp/ui';

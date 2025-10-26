@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/nextjs';
 import { FormSchema, FormType, TextInput } from '@vdailyapp/ui';
 import { z } from 'zod';
 
