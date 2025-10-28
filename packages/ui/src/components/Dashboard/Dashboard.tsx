@@ -33,7 +33,7 @@ export type DashboardProps = {
 
 /**
  * Dashboard component built on react-grid-layout for creating draggable and resizable grid layouts.
- * 
+ *
  * @example
  * ```tsx
  * const layout = [
@@ -41,7 +41,7 @@ export type DashboardProps = {
  *   { i: 'b', x: 1, y: 0, w: 3, h: 2 },
  *   { i: 'c', x: 4, y: 0, w: 1, h: 2 }
  * ];
- * 
+ *
  * <Dashboard layout={layout} cols={12} rowHeight={30}>
  *   <div key="a">Widget A</div>
  *   <div key="b">Widget B</div>
