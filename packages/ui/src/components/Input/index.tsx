@@ -2,6 +2,7 @@ import { TextInput } from './TextInput';
 
 export * from './Input.type';
 export * from './TextInput';
+export * from './TextAreaInput';
 export * from './NumberInput';
 export * from './SelectInput';
 export * from './CheckBoxInput';

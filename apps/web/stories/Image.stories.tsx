@@ -39,7 +39,7 @@ export const WithFallback: ComponentStory = {
     width: 300,
     height: 200,
     fallback: (
-      <div className="w-full h-full flex items-center justify-center bg-gray-200 text-gray-600">
+      <div className="flex h-full w-full items-center justify-center bg-gray-200 text-gray-600">
         Failed to load image
       </div>
     ),
@@ -48,22 +48,22 @@ export const WithFallback: ComponentStory = {
 
 export const ResponsiveImages: ComponentStory = {
   render: () => (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+    <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
       <Image
         src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=60"
         alt="Image 1"
-        className="w-full h-48 object-cover rounded"
+        className="h-48 w-full rounded object-cover"
       />
       <Image
         src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=60"
         alt="Image 2"
-        className="w-full h-48 object-cover rounded"
+        className="h-48 w-full rounded object-cover"
         isPreview
       />
       <Image
         src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=60"
         alt="Image 3"
-        className="w-full h-48 object-cover rounded"
+        className="h-48 w-full rounded object-cover"
       />
     </div>
   ),

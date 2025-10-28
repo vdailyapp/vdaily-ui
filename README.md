@@ -70,12 +70,14 @@ The GitLab CI pipeline will automatically publish packages to the GitLab Package
 To consume packages from GitLab Package Registry:
 
 1. Add authentication to your .npmrc:
+
 ```
 @vdaily:registry=https://gitlab.com/api/v4/projects/${PROJECT_ID}/packages/npm/
 //gitlab.com/api/v4/projects/${PROJECT_ID}/packages/npm/:_authToken=${CI_JOB_TOKEN}
 ```
 
 2. Install the package:
+
 ```bash
 pnpm add @vdaily/ui @vdaily/utils
 ```
@@ -87,12 +89,14 @@ The GitHub Actions workflow will publish packages to GitHub Packages when a new 
 To consume packages from GitHub Packages:
 
 1. Add authentication to your .npmrc:
+
 ```
 @vdaily:registry=https://npm.pkg.github.com
 //npm.pkg.github.com/:_authToken=${GITHUB_TOKEN}
 ```
 
 2. Install the package:
+
 ```bash
 pnpm add @vdaily/ui @vdaily/utils
 ```
@@ -101,12 +105,14 @@ pnpm add @vdaily/ui @vdaily/utils
 
 1. Update package versions in the respective package.json files
 2. Create and push a new tag:
+
 ```bash
 git tag v1.0.0
 git push origin v1.0.0
 ```
 
 This will trigger both CI pipelines to:
+
 1. Run tests
 2. Build packages
 3. Publish to respective registries
@@ -114,6 +120,7 @@ This will trigger both CI pipelines to:
 ### CI/CD Pipeline Structure
 
 Both pipelines include:
+
 - Dependency installation with pnpm
 - Linting checks
 - Unit tests
@@ -122,5 +129,6 @@ Both pipelines include:
 - Caching for faster builds
 
 The full configurations can be found in:
+
 - `.gitlab-ci.yml` - GitLab CI configuration
 - `.github/workflows/publish.yml` - GitHub Actions configuration

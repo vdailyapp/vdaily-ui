@@ -22,11 +22,7 @@ export const Default: ComponentStory = {
     return (
       <div>
         <Button onClick={() => setIsOpen(true)}>Open Modal</Button>
-        <Modal
-          isOpen={isOpen}
-          onClose={() => setIsOpen(false)}
-          title="Modal Title"
-        >
+        <Modal isOpen={isOpen} onClose={() => setIsOpen(false)} title="Modal Title">
           <div className="p-4">
             <p>This is the modal content. You can put any content here.</p>
             <p>The modal is scrollable if the content is too long.</p>
@@ -44,15 +40,11 @@ export const WithLongContent: ComponentStory = {
     return (
       <div>
         <Button onClick={() => setIsOpen(true)}>Open Modal with Long Content</Button>
-        <Modal
-          isOpen={isOpen}
-          onClose={() => setIsOpen(false)}
-          title="Long Content Modal"
-        >
+        <Modal isOpen={isOpen} onClose={() => setIsOpen(false)} title="Long Content Modal">
           <div className="p-4">
             {Array.from({ length: 20 }, (_, i) => (
               <p key={i} className="mb-4">
-                This is paragraph {i + 1}. Lorem ipsum dolor sit amet, consectetur adipiscing elit. 
+                This is paragraph {i + 1}. Lorem ipsum dolor sit amet, consectetur adipiscing elit.
                 Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
               </p>
             ))}

@@ -18,11 +18,11 @@ export const Default: ComponentStory = {
   args: {
     renderLabel: () => <Button>Open Dropdown</Button>,
     renderContent: () => (
-      <div className="p-4 min-w-[200px]">
+      <div className="min-w-[200px] p-4">
         <div className="flex flex-col gap-2">
-          <button className="text-left p-2 hover:bg-gray-100 rounded">Option 1</button>
-          <button className="text-left p-2 hover:bg-gray-100 rounded">Option 2</button>
-          <button className="text-left p-2 hover:bg-gray-100 rounded">Option 3</button>
+          <button className="rounded p-2 text-left hover:bg-gray-100">Option 1</button>
+          <button className="rounded p-2 text-left hover:bg-gray-100">Option 2</button>
+          <button className="rounded p-2 text-left hover:bg-gray-100">Option 3</button>
         </div>
       </div>
     ),
@@ -34,11 +34,11 @@ export const RightAligned: ComponentStory = {
     position: 'right',
     renderLabel: () => <Button>Right Aligned</Button>,
     renderContent: () => (
-      <div className="p-4 min-w-[200px]">
+      <div className="min-w-[200px] p-4">
         <div className="flex flex-col gap-2">
-          <button className="text-left p-2 hover:bg-gray-100 rounded">Profile</button>
-          <button className="text-left p-2 hover:bg-gray-100 rounded">Settings</button>
-          <button className="text-left p-2 hover:bg-gray-100 rounded">Logout</button>
+          <button className="rounded p-2 text-left hover:bg-gray-100">Profile</button>
+          <button className="rounded p-2 text-left hover:bg-gray-100">Settings</button>
+          <button className="rounded p-2 text-left hover:bg-gray-100">Logout</button>
         </div>
       </div>
     ),
@@ -47,23 +47,21 @@ export const RightAligned: ComponentStory = {
 
 export const WithComplexContent: ComponentStory = {
   args: {
-    renderLabel: () => <div className="p-2 bg-gray-200 rounded cursor-pointer">Complex Menu</div>,
+    renderLabel: () => <div className="cursor-pointer rounded bg-gray-200 p-2">Complex Menu</div>,
     renderContent: () => (
-      <div className="p-4 min-w-[250px]">
-        <h3 className="font-bold mb-2">Menu Title</h3>
+      <div className="min-w-[250px] p-4">
+        <h3 className="mb-2 font-bold">Menu Title</h3>
         <div className="flex flex-col gap-2">
-          <div className="p-2 hover:bg-gray-100 rounded">
+          <div className="rounded p-2 hover:bg-gray-100">
             <strong>Item 1</strong>
             <p className="text-sm text-gray-600">Description for item 1</p>
           </div>
-          <div className="p-2 hover:bg-gray-100 rounded">
+          <div className="rounded p-2 hover:bg-gray-100">
             <strong>Item 2</strong>
             <p className="text-sm text-gray-600">Description for item 2</p>
           </div>
           <hr />
-          <button className="text-left p-2 hover:bg-gray-100 rounded text-red-600">
-            Delete
-          </button>
+          <button className="rounded p-2 text-left text-red-600 hover:bg-gray-100">Delete</button>
         </div>
       </div>
     ),

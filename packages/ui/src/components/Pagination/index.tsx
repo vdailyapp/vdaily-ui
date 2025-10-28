@@ -7,4 +7,3 @@ export type PaginationProps = React.ComponentProps<typeof AntdPagination>;
 export const Pagination = ({ className, ...props }: PaginationProps) => {
   return <AntdPagination className={cn(className)} {...props}></AntdPagination>;
 };
-

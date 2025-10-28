@@ -4,7 +4,7 @@
 export function get<T>(
   obj: any,
   path: string,
-  defaultValue?: T
+  defaultValue?: T,
 ): T | undefined {
   const travel = (regexp: RegExp) =>
     String.prototype.split
@@ -12,7 +12,7 @@ export function get<T>(
       .filter(Boolean)
       .reduce(
         (res, key) => (res !== null && res !== undefined ? res[key] : res),
-        obj
+        obj,
       );
   const result = travel(/[,[\]]+?/) || travel(/[,[\].]+?/);
   return result === undefined || result === obj ? defaultValue : result;

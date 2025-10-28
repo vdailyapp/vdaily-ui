@@ -16,12 +16,7 @@ export const Text = ({ children, copyable = false, ...props }: TextProps) => {
   const [copied, setCopied] = useState(false);
 
   const copyConfig = typeof copyable === 'object' ? copyable : {};
-  const {
-    text: copyText,
-    tooltipText = 'Click to copy',
-    copiedTooltipText = 'Copied!',
-    onCopy,
-  } = copyConfig;
+  const { text: copyText, tooltipText = 'Click to copy', copiedTooltipText = 'Copied!', onCopy } = copyConfig;
 
   const handleCopy = (e: React.MouseEvent) => {
     e.stopPropagation();
