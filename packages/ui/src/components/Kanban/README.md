@@ -14,10 +14,10 @@ A dynamic, draggable Kanban board component with smooth animations built with Re
 
 ## Installation
 
-The component is part of the `@vdailyapp/ui` package with the following peer dependencies:
+The component is part of the `@vdailyapp/ui` package. The required drag-and-drop libraries are already included as dependencies.
 
 ```bash
-# Install the UI package
+# Install the UI package (includes all dependencies)
 pnpm add @vdailyapp/ui
 
 # Peer dependencies (usually already installed)
@@ -302,9 +302,9 @@ The component includes:
 
 ## Performance Tips
 
-1. **Memoize Handlers**: Use `useCallback` for event handlers to prevent unnecessary re-renders
+1. **Memoize Custom Renderers**: Use `useCallback` for custom `renderCard` and `renderColumnHeader` functions to prevent unnecessary re-renders
 2. **Virtual Lists**: For columns with many cards (>100), consider implementing virtual scrolling
-3. **Optimize Custom Renderers**: Keep custom render functions lightweight
+3. **Optimize Card Data**: Keep card data structures lightweight and avoid deeply nested objects
 
 ## Examples
 
