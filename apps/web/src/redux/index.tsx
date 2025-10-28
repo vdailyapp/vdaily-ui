@@ -3,9 +3,7 @@ import { configureStore } from '@reduxjs/toolkit';
 
 import settingReducer from './features/settings';
 
-export enum ReducerName {
-  Settings = 'settings',
-}
+export enum ReducerName
 
 export const store = configureStore({
   reducer: {

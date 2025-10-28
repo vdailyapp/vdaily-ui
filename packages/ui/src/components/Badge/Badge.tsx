@@ -18,11 +18,7 @@ export const Badge = (props: BadgeProps) => {
   };
 
   return (
-    <div
-      className={`${
-        color[props.color]
-      } inline-flex rounded-full px-2.5 py-1 text-center text-xs font-medium`}
-    >
+    <div className={`${color[props.color]} inline-flex rounded-full px-2.5 py-1 text-center text-xs font-medium`}>
       {props.children}
     </div>
   );

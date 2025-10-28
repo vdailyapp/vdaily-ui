@@ -22,11 +22,7 @@ export const Default: ComponentStory = {
     return (
       <div>
         <Button onClick={() => setIsOpen(true)}>Open Drawer</Button>
-        <Drawer
-          isOpen={isOpen}
-          onClose={() => setIsOpen(false)}
-          title="Basic Drawer"
-        >
+        <Drawer isOpen={isOpen} onClose={() => setIsOpen(false)} title="Basic Drawer">
           <div className="space-y-4">
             <p>This is the drawer content.</p>
             <p>You can put any content here.</p>
@@ -66,12 +62,7 @@ export const LargeDrawer: ComponentStory = {
     return (
       <div>
         <Button onClick={() => setIsOpen(true)}>Open Large Drawer</Button>
-        <Drawer
-          isOpen={isOpen}
-          onClose={() => setIsOpen(false)}
-          title="Large Drawer"
-          width={800}
-        >
+        <Drawer isOpen={isOpen} onClose={() => setIsOpen(false)} title="Large Drawer" width={800}>
           <div className="space-y-4">
             <p>This is a larger drawer with more content space.</p>
             {Array.from({ length: 10 }, (_, i) => (

@@ -54,7 +54,7 @@ export const SettingsButton: ComponentStory = {
 
 export const MultipleButtons: ComponentStory = {
   render: () => (
-    <div className="flex flex-col gap-4 items-end">
+    <div className="flex flex-col items-end gap-4">
       <FloatingActionButton
         icon={<Plus size={20} />}
         onClick={() => console.log('Add clicked!')}

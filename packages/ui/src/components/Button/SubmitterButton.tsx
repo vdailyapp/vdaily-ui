@@ -27,7 +27,7 @@ export const SubmitterButton: React.FC<SubmitterButtonProps> = ({
         </Button>
       )}
       {!!okTitle && (
-        <Button variant="primary" className="flex-1" type='submit' onClick={onOk}>
+        <Button variant="primary" className="flex-1" type="submit" onClick={onOk}>
           {okTitle}
         </Button>
       )}

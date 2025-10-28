@@ -40,11 +40,7 @@ const DynamicWidthProvider = ({ children }: { children: React.ReactNode }) => {
     }
   }, [maxWidth]);
 
-  return (
-    <DynamicWidthContext.Provider value={{ maxWidth, labelsRef }}>
-      {children}
-    </DynamicWidthContext.Provider>
-  );
+  return <DynamicWidthContext.Provider value={{ maxWidth, labelsRef }}>{children}</DynamicWidthContext.Provider>;
 };
 
 const DynamicWidthItem = ({ children }: { children: React.ReactNode }) => {
@@ -73,9 +69,7 @@ export const withDynamicWidth = (Component: React.ComponentType<any>) => {
     </DynamicWidth>
   );
 
-  WrappedComponent.displayName = `withDynamicWidth(${
-    Component.displayName || Component.name || 'Component'
-  })`;
+  WrappedComponent.displayName = `withDynamicWidth(${Component.displayName || Component.name || 'Component'})`;
 
   return WrappedComponent;
 };

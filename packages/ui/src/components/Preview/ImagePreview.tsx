@@ -33,7 +33,7 @@ const ImagePreview: React.FC<ImagePreviewProps> = ({ isOpen, onClose, value, onS
     const source = new Blob([value], { type: value.type });
     const _url = URL.createObjectURL(source);
     setUrl(_url);
-    
+
     const img = new Image();
     img.src = _url;
     img.onload = () => {
@@ -56,7 +56,7 @@ const ImagePreview: React.FC<ImagePreviewProps> = ({ isOpen, onClose, value, onS
 
     // Draw existing boxes
     ctx.fillStyle = 'rgba(0, 0, 255, 0.5)';
-    boxes.forEach(box => {
+    boxes.forEach((box) => {
       ctx.fillRect(box.x, box.y, box.w, box.h);
     });
   };
@@ -129,10 +129,7 @@ const ImagePreview: React.FC<ImagePreviewProps> = ({ isOpen, onClose, value, onS
       onClose={onClose}
       footer={
         <div className="flex justify-end">
-          <button
-            className="rounded-md bg-blue-600 px-4 py-2 text-white hover:bg-blue-700"
-            onClick={handleSave}
-          >
+          <button className="rounded-md bg-blue-600 px-4 py-2 text-white hover:bg-blue-700" onClick={handleSave}>
             Save Changes
           </button>
         </div>
