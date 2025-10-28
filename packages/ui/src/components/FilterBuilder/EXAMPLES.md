@@ -25,9 +25,11 @@ function UserSearchForm() {
     { name: 'age', label: 'Age', type: 'number' },
   ];
 
-  const [query, setQuery] = useState();
+  const [query, setQuery] = useState<FilterQuery | undefined>();
 
   const handleSearch = () => {
+    if (!query) return;
+    
     const exportedQuery = exportFilterQuery(query);
     console.log('Search with query:', exportedQuery);
     // Send to API or use for local filtering
@@ -66,8 +68,8 @@ function AnalyticsDashboard() {
     },
   ];
 
-  const [filters, setFilters] = useState<FilterQuery>();
-  const [data, setData] = useState([]);
+  const [filters, setFilters] = useState<FilterQuery | undefined>();
+  const [data, setData] = useState<any[]>([]);
 
   useEffect(() => {
     if (filters) {
@@ -90,7 +92,7 @@ function AnalyticsDashboard() {
 ```tsx
 import { FilterBuilder, FilterField } from '@vdailyapp/ui';
 
-function ProductFilter({ onFilterChange }) {
+function ProductFilter({ onFilterChange }: { onFilterChange: (query: FilterQuery | undefined) => void }) {
   const productFields: FilterField[] = [
     { name: 'name', label: 'Product Name', type: 'string' },
     { name: 'price', label: 'Price', type: 'number' },
@@ -161,8 +163,8 @@ function DataTable() {
     },
   ];
 
-  const [filterQuery, setFilterQuery] = useState();
-  const [filteredData, setFilteredData] = useState([]);
+  const [filterQuery, setFilterQuery] = useState<FilterQuery | undefined>();
+  const [filteredData, setFilteredData] = useState<any[]>([]);
 
   const applyFilters = () => {
     if (!filterQuery || !validateFilterQuery(filterQuery, tableFields)) {
@@ -202,7 +204,7 @@ function DataTable() {
 import { FilterBuilder, FilterQuery } from '@vdailyapp/ui';
 import { useState, useEffect } from 'react';
 
-function SaveableFilterBuilder({ fields }) {
+function SaveableFilterBuilder({ fields }: { fields: FilterField[] }) {
   const [query, setQuery] = useState<FilterQuery>();
 
   // Load saved filter on mount
