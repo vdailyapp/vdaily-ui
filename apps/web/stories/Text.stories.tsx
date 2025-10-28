@@ -1,5 +1,4 @@
 import type { Meta, StoryObj } from '@storybook/nextjs';
-
 import { Text } from '@vdailyapp/ui';
 
 type ComponentMeta = Meta<typeof Text>;

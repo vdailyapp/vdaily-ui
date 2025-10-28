@@ -1,12 +1,9 @@
-import type { Meta, StoryObj } from '@storybook/react';
-import { z } from 'zod';
 import { useState } from 'react';
-
-import { Form, Field } from '@vdailyapp/ui';
+import type { Meta, StoryObj } from '@storybook/nextjs';
+import { Field, Form } from '@vdailyapp/ui';
 import { TextInput } from '@vdailyapp/ui';
 import { Button } from '@vdailyapp/ui';
 import { z } from 'zod';
-
 type ComponentMeta = Meta<typeof Form>;
 type ComponentStory = StoryObj<typeof Form>;
 
@@ -54,11 +51,7 @@ export const EnhancedForm: ComponentStory = {
         <TextInput type="email" placeholder="john.doe@example.com" />
       </Field>
 
-      <Field<FormData>
-        name="age"
-        label="Age"
-        description="You must be at least 18 years old"
-      >
+      <Field<FormData> name="age" label="Age" description="You must be at least 18 years old">
         <TextInput type="number" placeholder="25" />
       </Field>
     </Form>
@@ -182,7 +175,9 @@ export const SimpleForm: ComponentStory = {
       <Field
         name="password"
         label="Password"
-        render={({ field }) => <TextInput {...field} type="password" placeholder="Enter password" />}
+        render={({ field }) => (
+          <TextInput {...field} type="password" placeholder="Enter password" />
+        )}
       />
       <Button type="submit">Login</Button>
     </Form>
