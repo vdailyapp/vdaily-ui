@@ -1,4 +1,4 @@
-import React, { JSX, useEffect, useMemo } from 'react';
+import React, { useEffect, useMemo } from 'react';
 import { keyBy } from 'lodash';
 import { motion } from 'motion/react';
 
@@ -25,7 +25,7 @@ export type TabsProps = {
 };
 
 export const Tabs = ({ tabs = [], className, activeTab: activeTabProp, onChange, variant = 'underline' }: TabsProps) => {
-  const [activeTab, setActiveTab] = React.useState(tabs[0].name);
+  const [activeTab, setActiveTab] = React.useState(tabs[0]?.name);
 
   const tabMap = useMemo(() => {
     return keyBy(tabs, 'name');
@@ -97,7 +97,7 @@ export const Tabs = ({ tabs = [], className, activeTab: activeTabProp, onChange,
         ))}
       </div>
       <div className="pt-2" key={activeTab}>
-        {tabMap[activeTab] && tabMap[activeTab]?.render()}
+        {tabMap[activeTab]?.render()}
       </div>
     </div>
   );
