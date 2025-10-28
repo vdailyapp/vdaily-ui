@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/nextjs';
 import { Field, Form } from '@vdailyapp/ui';
-import { TextInput } from '@vdailyapp/ui';
+import { TextInput, TextAreaInput } from '@vdailyapp/ui';
 import { Button } from '@vdailyapp/ui';
 import { z } from 'zod';
 
@@ -65,6 +65,34 @@ export const SimpleForm: ComponentStory = {
         )}
       />
       <Button type="submit">Login</Button>
+    </Form>
+  ),
+};
+
+export const FormWithTextArea: ComponentStory = {
+  render: () => (
+    <Form
+      onSubmit={(data) => console.log('Form with textarea submitted:', data)}
+      className="max-w-md space-y-4"
+    >
+      <Field
+        name="title"
+        label="Title"
+        render={({ field }) => <TextInput {...field} placeholder="Enter title" />}
+      />
+      <Field
+        name="description"
+        label="Description"
+        render={({ field }) => (
+          <TextAreaInput {...field} placeholder="Enter description" rows={5} />
+        )}
+      />
+      <Field
+        name="notes"
+        label="Notes (Auto-resize)"
+        render={({ field }) => <TextAreaInput {...field} placeholder="Enter notes" autoResize />}
+      />
+      <Button type="submit">Submit</Button>
     </Form>
   ),
 };
