@@ -132,7 +132,7 @@ Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor i
 
 \`\`\`typescript
 function example${i + 1}() {
-  console.log("Section ${i + 1}");
+  console.log('Section ${i + 1}');
 }
 \`\`\`
 `).join('\n')}`,
