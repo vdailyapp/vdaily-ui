@@ -23,6 +23,7 @@ export * from './Dialog';
 export * from './FlatList';
 export * from './ResizableBox';
 export * from './Chart';
+export * from './EChart';
 export * from './Dropdown';
 export * from './DynamicWidth';
 export * from './FloatableResizableBox';

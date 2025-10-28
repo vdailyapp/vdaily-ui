@@ -158,6 +158,8 @@
     "cmdk": "^1.0.0",
     "date-fns": "^3.6.0",
     "dayjs": "^1.11.13",
+    "echarts": "^6.0.0",
+    "echarts-for-react": "^3.0.2",
     "embla-carousel-react": "^8.5.2",
     "eslint": "8.49.0",
     "eslint-config-next": "13.5.1",
