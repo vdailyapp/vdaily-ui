@@ -32,3 +32,4 @@ export * from './Toast';
 export * from './Menu';
 export * from './Gradient';
 export * from './Typing';
+export * from './Kanban';
