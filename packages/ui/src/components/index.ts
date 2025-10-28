@@ -35,3 +35,4 @@ export * from './Typing';
 export * from './Dashboard';
 export * from './Kanban';
 export * from './MarkdownPreview';
+export * from './FilterBuilder';
