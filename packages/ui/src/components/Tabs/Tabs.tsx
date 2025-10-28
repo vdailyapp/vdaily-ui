@@ -11,13 +11,13 @@ export type Tab = {
 };
 
 export type TabsProps = {
-  tabs: Tab[];
+  tabs?: Tab[];
   className?: string;
   activeTab?: string;
-  onChange: (key: string) => void;
+  onChange?: (key: string) => void;
 };
 
-export const Tabs = ({ tabs, className, activeTab: activeTabProp, onChange }: TabsProps) => {
+export const Tabs = ({ tabs = [], className, activeTab: activeTabProp, onChange }: TabsProps) => {
   const [activeTab, setActiveTab] = React.useState(tabs[0].name);
 
   const tabMap = useMemo(() => {
@@ -41,7 +41,7 @@ export const Tabs = ({ tabs, className, activeTab: activeTabProp, onChange }: Ta
             )}
             onClick={() => {
               setActiveTab(tab.name);
-              onChange(tab.name);
+              onChange?.(tab.name);
             }}
           >
             {tab.title}

@@ -14,7 +14,7 @@ import {
   Area,
 } from 'recharts';
 
-export const Chart = ({
+export const Chart: React.FC<any> = ({
   data = [],
   type = 'line',
   width = '100%',
@@ -25,7 +25,7 @@ export const Chart = ({
   showLegend = true,
   showTooltip = true,
   stackedBars = false,
-}) => {
+}: any) => {
   const renderChart = () => {
     const commonProps = {
       width: '100%',
@@ -44,13 +44,7 @@ export const Chart = ({
             {showTooltip && <Tooltip />}
             {showLegend && <Legend />}
             {series.map((item, index) => (
-              <Line
-                key={index}
-                type="monotone"
-                dataKey={item.dataKey}
-                stroke={item.color}
-                activeDot={{ r: 8 }}
-              />
+              <Line key={index} type="monotone" dataKey={item.dataKey} stroke={item.color} activeDot={{ r: 8 }} />
             ))}
           </LineChart>
         );
@@ -64,12 +58,7 @@ export const Chart = ({
             {showTooltip && <Tooltip />}
             {showLegend && <Legend />}
             {series.map((item, index) => (
-              <Bar
-                key={index}
-                dataKey={item.dataKey}
-                fill={item.color}
-                stackId={stackedBars ? 'stack' : undefined}
-              />
+              <Bar key={index} dataKey={item.dataKey} fill={item.color} stackId={stackedBars ? 'stack' : undefined} />
             ))}
           </BarChart>
         );
@@ -108,4 +97,3 @@ export const Chart = ({
     </div>
   );
 };
-

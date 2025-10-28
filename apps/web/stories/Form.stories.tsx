@@ -5,6 +5,7 @@ import { useState } from 'react';
 import { Form, Field } from '@vdailyapp/ui';
 import { TextInput } from '@vdailyapp/ui';
 import { Button } from '@vdailyapp/ui';
+import { z } from 'zod';
 
 type ComponentMeta = Meta<typeof Form>;
 type ComponentStory = StoryObj<typeof Form>;

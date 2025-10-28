@@ -1,10 +1,11 @@
 {
-  "version": "1.0.17",
+  "version": "1.0.18",
   "scripts": {
     "build": "turbo build",
     "dev": "turbo dev",
     "lint": "turbo lint",
     "storybook": "turbo storybook",
+    "build-storybook": "turbo build-storybook",
     "type-check": "turbo type-check",
     "clean": "turbo clean",
     "format": "prettier --write \"**/*.{ts,tsx,md}\"",

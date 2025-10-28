@@ -1,4 +1,8 @@
+import { createRequire } from 'node:module';
+import { dirname, join } from 'node:path';
 import type { StorybookConfig } from '@storybook/nextjs';
+
+const require = createRequire(import.meta.url);
 
 const config: StorybookConfig = {
   stories: [
@@ -6,29 +10,31 @@ const config: StorybookConfig = {
     '../src/**/*.stories.@(js|jsx|mjs|ts|tsx)',
     '../stories/**/*.stories.@(js|jsx|ts|tsx)',
   ],
+
   addons: [
-    '@storybook/addon-links',
-    '@storybook/addon-essentials',
-    '@storybook/addon-onboarding',
-    '@storybook/addon-interactions',
-    {
-      name: '@storybook/addon-styling',
-      options: {
-        sass: {
-          implementation: require('sass'),
-        },
-        postCss: {
-          implementation: require.resolve('postcss'),
-        },
-      },
-    },
+    // getAbsolutePath('@storybook/addon-links'),
+    // getAbsolutePath('@storybook/addon-onboarding'),
+    // {
+    //   name: getAbsolutePath('@storybook/addon-styling'),
+    //   options: {
+    //     sass: {
+    //       implementation: require('sass'),
+    //     },
+    //     postCss: {
+    //       implementation: require.resolve('postcss'),
+    //     },
+    //   },
+    // },
+    getAbsolutePath('@storybook/addon-docs'),
   ],
+
   framework: {
-    name: '@storybook/nextjs',
+    name: getAbsolutePath('@storybook/nextjs'),
     options: {},
-  },
-  docs: {
-    autodocs: 'tag',
   },
 };
 export default config;
+
+function getAbsolutePath(value: string): any {
+  return dirname(require.resolve(join(value, 'package.json')));
+}

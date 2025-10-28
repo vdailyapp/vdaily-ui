@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/nextjs';
 import { MessageSquare, Edit3, Settings, Plus } from 'lucide-react';
 
 import { FloatingActionButton } from '@vdailyapp/ui';

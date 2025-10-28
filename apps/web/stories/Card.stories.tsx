@@ -1,5 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
-
+import type { Meta, StoryObj } from '@storybook/nextjs';
 import { Card } from '@vdailyapp/ui';
 
 type ComponentMeta = Meta<typeof Card>;
@@ -32,7 +31,7 @@ export const WithFooter: ComponentStory = {
     children: 'This is the card content.',
     renderFooter: () => (
       <div className="flex justify-end">
-        <button className="px-4 py-2 bg-blue-500 text-white rounded">Action</button>
+        <button className="rounded bg-blue-500 px-4 py-2 text-white">Action</button>
       </div>
     ),
   },

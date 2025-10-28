@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/nextjs';
 import { FormSchema, FormType, TextInput } from '@vdailyapp/ui';
 import { z } from 'zod';
 
@@ -86,7 +86,20 @@ export const WithZod: FormSchemaStory = {
       {
         label: 'Password',
         name: 'password',
-        type: FormType.Text,
+        type: FormType.Password,
+        schema: z.string().min(6),
+      },
+      {
+        label: 'Password',
+        name: 'password',
+        type: FormType.Select,
+        inputProps: {
+          options: [
+            { label: 'Option 1', value: 'option1' },
+            { label: 'Option 2', value: 'option2' },
+            { label: 'Option 3', value: 'option3' },
+          ],
+        },
         schema: z.string().min(6),
       },
     ],
@@ -110,6 +123,7 @@ export const WithAllInput: FormSchemaStory = {
         options,
       },
     })),
+    layout: 'horizontal',
   },
   render: (args) => <FormSchema {...args} />,
 };
