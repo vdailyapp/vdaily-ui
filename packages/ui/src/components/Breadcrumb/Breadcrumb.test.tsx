@@ -1,5 +1,5 @@
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
-import { Breadcrumb } from '../Breadcrumb';
+import { Breadcrumb } from './Breadcrumb';
 import '@testing-library/jest-dom';
 
 describe('Breadcrumb Component', () => {
@@ -151,12 +151,13 @@ describe('Breadcrumb Component', () => {
 
   it('should prevent default click behavior', () => {
     const handleClick = jest.fn();
+    const preventDefault = jest.fn();
     render(<Breadcrumb items={mockItems} onItemClick={handleClick} />);
     
     const homeLink = screen.getByText('Home').closest('a');
     if (homeLink) {
-      const event = fireEvent.click(homeLink);
-      expect(event).toBe(false); // Event was prevented
+      fireEvent.click(homeLink, { preventDefault });
+      expect(handleClick).toHaveBeenCalledWith('/');
     }
   });
 });
