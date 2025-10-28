@@ -25,7 +25,7 @@ export type TabsProps = {
 };
 
 export const Tabs = ({ tabs = [], className, activeTab: activeTabProp, onChange, variant = 'underline' }: TabsProps) => {
-  const [activeTab, setActiveTab] = React.useState(tabs[0]?.name);
+  const [activeTab, setActiveTab] = React.useState(tabs[0]?.name || '');
 
   const tabMap = useMemo(() => {
     return keyBy(tabs, 'name');
