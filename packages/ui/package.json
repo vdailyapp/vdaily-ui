@@ -179,6 +179,7 @@
     "react-toastify": "^11.0.5",
     "react-virtualized": "^9.22.6",
     "recharts": "^2.15.1",
+    "rehype-sanitize": "^6.0.0",
     "remark-gfm": "^4.0.1",
     "sonner": "^1.7.4",
     "tailwind-merge": "^2.6.0",
