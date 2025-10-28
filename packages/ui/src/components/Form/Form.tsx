@@ -1,5 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { PropsWithChildren, RefObject, useEffect, useImperativeHandle } from 'react';
+import { FormHTMLAttributes, PropsWithChildren, RefObject, useEffect, useImperativeHandle } from 'react';
 import {
   FieldErrors,
   FieldValues,
@@ -11,6 +11,7 @@ import {
   UseFormProps,
   UseFormReturn,
 } from 'react-hook-form';
+import { ZodSchema } from 'zod';
 
 import { SubmitterButton, SubmitterButtonProps } from '../Button';
 
@@ -18,18 +19,56 @@ import { Field } from './Field';
 import { FormRef } from './Form.types';
 
 export type FormProps<T extends FieldValues> = PropsWithChildren &
+  Omit<FormHTMLAttributes<HTMLFormElement>, 'onSubmit' | 'onChange'> &
   UseFormProps<T> & {
+    /**
+     * Additional CSS classes for the form wrapper
+     */
     className?: string;
+    /**
+     * Callback function called when form is submitted successfully
+     */
     onSubmit?: (data: T) => void;
+    /**
+     * Callback function called when form validation fails
+     */
     onError?: (errors: FieldErrors<T>) => void;
+    /**
+     * Reference to access form methods imperatively
+     */
     ref?: RefObject<FormRef>;
-    validationSchema?: any;
+    /**
+     * Zod validation schema for form validation
+     */
+    validationSchema?: ZodSchema<T>;
+    /**
+     * Layout direction for form fields
+     * @default 'vertical'
+     */
     layout?: 'horizontal' | 'vertical';
+    /**
+     * Callback function called when any form field value changes
+     */
     onChange?: (data: T, form?: UseFormReturn<T>) => void;
+    /**
+     * Custom render function for submit button
+     */
     renderSubmitButton?: (props: SubmitterButtonProps) => React.ReactNode;
-    showSubmitButton?: boolean;
-    gap?: string;
-    containerClassName?: string;
+    /**
+     * Whether to show default submit and clear buttons
+     * @default true
+     */
+    showDefaultButtons?: boolean;
+    /**
+     * Whether the form is in loading state
+     * @default false
+     */
+    loading?: boolean;
+    /**
+     * Whether the form is disabled
+     * @default false
+     */
+    disabled?: boolean;
   };
 
 export const Form = <T extends FieldValues>({
@@ -41,10 +80,9 @@ export const Form = <T extends FieldValues>({
   validationSchema,
   onChange,
   renderSubmitButton,
-  showSubmitButton,
-  gap = 'gap-4',
-  containerClassName,
-  layout = 'vertical',
+  showDefaultButtons = true,
+  loading = false,
+  disabled = false,
   ...config
 }: FormProps<T>) => {
   const methods = useForm<T>({
@@ -65,31 +103,44 @@ export const Form = <T extends FieldValues>({
   }, [watch, onChange, methods]);
 
   const handleSubmit = () => {
-    methods.handleSubmit((data) => {
-      if (onSubmit) onSubmit(data);
-    })();
+    methods.handleSubmit(
+      (data) => {
+        if (onSubmit) onSubmit(data);
+      },
+      (errors) => {
+        if (onError) onError(errors);
+      },
+    )();
   };
 
-  useImperativeHandle(ref, () => ({
-    handleSubmit,
-  }));
+  useImperativeHandle(ref, () => methods);
+
+  const onFormSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    handleSubmit();
+  };
 
   return (
     <FormProvider<T> {...methods}>
-      <div className={className}>
-        <div className={`flex flex-col ${gap} ${containerClassName || ''}`}>{children}</div>
-        {(renderSubmitButton || showSubmitButton) && (
-          <div className={`mt-6 flex flex-col sm:flex-row ${gap} justify-end`}>
-            {renderSubmitButton ? (
+      <form
+        className={className}
+        onSubmit={onFormSubmit}
+        noValidate
+        {...(config as any)}
+      >
+        <fieldset disabled={disabled || loading} className="space-y-4">
+          {children}
+          {showDefaultButtons &&
+            (renderSubmitButton ? (
               renderSubmitButton({
-                okTitle: 'Submit',
+                okTitle: loading ? 'Submitting...' : 'Submit',
                 cancelTitle: 'Clear',
                 onOk: handleSubmit,
                 onCancel: reset,
               })
-            ) : showSubmitButton ? (
+            ) : (
               <SubmitterButton
-                okTitle="Submit"
+                okTitle={loading ? 'Submitting...' : 'Submit'}
                 cancelTitle="Clear"
                 onOk={() => {
                   handleSubmit();
@@ -98,10 +149,9 @@ export const Form = <T extends FieldValues>({
                   reset();
                 }}
               />
-            ) : null}
-          </div>
-        )}
-      </div>
+            ))}
+        </fieldset>
+      </form>
     </FormProvider>
   );
 };
