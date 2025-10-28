@@ -3,6 +3,7 @@ export * from './Avatar';
 export * from './Image';
 export * from './Input'
 export * from './Badge';
+export * from './Breadcrumb';
 export * from './Button';
 export * from './utils';
 export * from './Card';
