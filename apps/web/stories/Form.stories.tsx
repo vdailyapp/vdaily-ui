@@ -75,23 +75,15 @@ export const FormWithTextArea: ComponentStory = {
       onSubmit={(data) => console.log('Form with textarea submitted:', data)}
       className="max-w-md space-y-4"
     >
-      <Field
-        name="title"
-        label="Title"
-        render={({ field }) => <TextInput {...field} placeholder="Enter title" />}
-      />
-      <Field
-        name="description"
-        label="Description"
-        render={({ field }) => (
-          <TextAreaInput {...field} placeholder="Enter description" rows={5} />
-        )}
-      />
-      <Field
-        name="notes"
-        label="Notes (Auto-resize)"
-        render={({ field }) => <TextAreaInput {...field} placeholder="Enter notes" autoResize />}
-      />
+      <Form.Item name="title" label="Title">
+        <TextInput placeholder="Enter title" />
+      </Form.Item>
+      <Form.Item name="description" label="Description">
+        <TextAreaInput placeholder="Enter description" rows={5} />
+      </Form.Item>
+      <Form.Item name="notes" label="Notes (Auto-resize)">
+        <TextAreaInput placeholder="Enter notes" autoResize />
+      </Form.Item>
       <Button type="submit">Submit</Button>
     </Form>
   ),
