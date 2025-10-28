@@ -9,6 +9,10 @@ import { Home, FileText, Settings, Search } from "lucide-react";
 
 import "@vdailyapp/ui/styles.css";
 
+const SAMPLE_MARKDOWN = `# Sample Markdown
+
+This is sample content loaded from the command palette!`;
+
 function App() {
   const { open, setOpen } = useCommandPalette();
   const [markdown, setMarkdown] = useState(`# Welcome to Markdown Editor
@@ -130,8 +134,7 @@ function hello() {
               {
                 id: "sample",
                 label: "Load Sample Content",
-                onSelect: () =>
-                  setMarkdown(`# Sample Markdown\n\nThis is sample content loaded from the command palette!`),
+                onSelect: () => setMarkdown(SAMPLE_MARKDOWN),
               },
             ],
           },
