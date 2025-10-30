@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/nextjs';
-import { VideoPlayer } from '@vdailyapp/ui';
+import { VideoPlayer, VideoPlayerRef } from '@vdailyapp/ui';
 import { useRef } from 'react';
 
 type ComponentMeta = Meta<typeof VideoPlayer>;
@@ -97,7 +97,7 @@ export const WithPoster: ComponentStory = {
     src: sampleVideoUrl,
     width: '100%',
     height: 480,
-    poster: 'https://peach.blender.org/wp-content/uploads/title_anouncement.jpg?x11217',
+    poster: 'https://peach.blender.org/wp-content/uploads/title_announcement.jpg?x11217',
   },
 };
 
@@ -158,7 +158,7 @@ export const WithCallbacks: ComponentStory = {
 // Programmatic control example
 export const ProgrammaticControl: ComponentStory = {
   render: () => {
-    const playerRef = useRef<any>(null);
+    const playerRef = useRef<VideoPlayerRef>(null);
 
     return (
       <div className="space-y-4">
