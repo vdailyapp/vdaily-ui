@@ -39,3 +39,4 @@ export * from './Kanban';
 export * from './MarkdownPreview';
 export * from './FilterBuilder';
 export * from './CommandPalette';
+export * from './VideoPlayer';
