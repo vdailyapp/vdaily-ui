@@ -1,0 +1,226 @@
+# VDaily UI - Project Memory
+
+> This file tracks important decisions, recurring issues, and lessons learned during development.
+> AI assistants should read this file before major changes and update it when discovering important patterns.
+
+---
+
+## Architecture Decisions
+
+### Monorepo Structure Choice
+
+**Date**: 2024  
+**Context**: Chose Turborepo + pnpm for managing component library with multiple demo apps  
+**Solution**: Organized as `/packages/ui` (library) + `/apps/web` (Next.js) + `/apps/react` (Vite)  
+**Rationale**:
+
+- Turborepo provides efficient caching and parallelization
+- pnpm workspace protocol enables symlinked local development
+- Separate apps allow testing components in different frameworks
+  **References**: `turbo.json`, `pnpm-workspace.yaml`
+
+---
+
+## Build & Bundling Issues
+
+### Rollup Dual Output (CJS + ESM)
+
+**Date**: 2024  
+**Context**: Need to support both CommonJS and ESM consumers  
+**Solution**: Rollup config outputs both formats, package.json has `main` (CJS) and `module` (ESM) fields  
+**Rationale**: Maximum compatibility with different bundlers and environments  
+**References**: `packages/ui/rollup.config.mjs`
+
+### Separate Tailwind CSS Build
+
+**Date**: 2024  
+**Context**: CSS must be built separately from JS bundles  
+**Solution**: Dedicated build step outputs `dist/styles.css` that apps import  
+**Rationale**: Allows tree-shaking and prevents style conflicts  
+**References**: `packages/ui/package.json` build scripts
+
+---
+
+## Component Patterns
+
+### Compound Component Pattern for Complex Components
+
+**Date**: 2024  
+**Context**: Need consistent API for components with sub-components (Kanban, Form, etc.)  
+**Solution**: Export namespace object (e.g., `Kanban.Board`, `Kanban.Column`, `Kanban.Card`)  
+**Rationale**:
+
+- Better IntelliSense/autocomplete
+- Clear hierarchical relationship
+- Prevents naming conflicts
+  **Examples**: `Kanban`, `Form.Field`  
+  **Anti-pattern**: Exporting flat components with prefixes (`KanbanBoard`, `KanbanColumn`)
+
+---
+
+## React Hook Form Issues
+
+### Infinite Re-render in FileInput
+
+**Date**: 2024  
+**Context**: FileInput with react-hook-form caused infinite render loops  
+**Solution**: Separate `useEffect` hooks for different concerns:
+
+```tsx
+// Effect 1: Handle onChange callback
+useEffect(() => {
+  onChange?.(multiple ? validFiles : validFiles[0] || null);
+}, [files, multiple, onChange]);
+
+// Effect 2: Handle clearOnUpload
+useEffect(() => {
+  if (clearOnUpload && files.length > 0) {
+    // cleanup
+  }
+}, [clearOnUpload, files, cleanupPreviews]);
+
+// Effect 3: Cleanup preview URLs
+useEffect(() => {
+  return () => {
+    previewUrls.forEach((url) => URL.revokeObjectURL(url));
+  };
+}, [previewUrls]);
+```
+
+**Rationale**: Mixing concerns in one effect caused cascading updates  
+**References**: `packages/ui/src/components/Input/FileInput.tsx`
+
+### Form onError Not Firing
+
+**Date**: 2024  
+**Context**: Custom Form wrapper wasn't passing `onError` to `handleSubmit`  
+**Solution**: Ensure `onError` prop is passed: `handleSubmit(onSubmit, onError)`  
+**Rationale**: React Hook Form requires explicit error handler in submit  
+**References**: `packages/ui/src/components/Form/`
+
+---
+
+## TypeScript Patterns
+
+### Generic Type Constraints for Form Fields
+
+**Date**: 2024  
+**Context**: Need type-safe field names in Form and Field components  
+**Solution**: Use `<T extends FieldValues>` and `Path<T>` from react-hook-form  
+**Example**:
+
+```tsx
+interface FieldProps<T extends FieldValues> {
+  name: Path<T>;
+  // ...
+}
+```
+
+**Rationale**: Provides autocomplete for field names and prevents typos  
+**References**: `packages/ui/src/components/Form/Field.tsx`
+
+---
+
+## Common Pitfalls & Solutions
+
+### New Components Not Appearing in Build
+
+**Date**: 2024  
+**Problem**: Created new component but consumers can't import it  
+**Solution**: MUST export from `packages/ui/src/components/index.ts`  
+**Rationale**: Index file is the public API surface for the library  
+**Prevention**: Run `pnpm sync:shadcn` after adding components
+
+### Tailwind Styles Not Working in Next.js App
+
+**Date**: 2024  
+**Problem**: Tailwind classes from `@vdailyapp/ui` not applying in Next.js  
+**Solution**: Add to `next.config.js`:
+
+```js
+transpilePackages: ["@vdailyapp/ui"];
+```
+
+**Rationale**: Next.js doesn't transpile node_modules by default  
+**References**: `apps/web/next.config.js`
+
+### Memory Leaks in Components with useEffect
+
+**Date**: 2024  
+**Problem**: Preview URLs, timers, or subscriptions not cleaned up  
+**Solution**: Always return cleanup function:
+
+```tsx
+useEffect(() => {
+  // Setup code
+  return () => {
+    // Cleanup code
+  };
+}, [deps]);
+```
+
+**Common cases**:
+
+- `URL.revokeObjectURL()` for file previews
+- `clearTimeout()` / `clearInterval()` for timers
+- `.unsubscribe()` for subscriptions
+
+---
+
+## Version Management
+
+### Atomic Version Updates Across Packages
+
+**Date**: 2024  
+**Context**: Monorepo has multiple packages that should share version numbers  
+**Solution**: `./update_version.sh X.Y.Z` script updates all package.json files  
+**Rationale**: Prevents version drift between packages  
+**Usage**: `./update_version.sh 1.0.20` before publishing
+
+---
+
+## Testing & CI/CD
+
+### Minimal Test Coverage (Current State)
+
+**Date**: 2024  
+**Context**: Test infrastructure set up but few tests written  
+**Current**: Vitest + @testing-library/react configured  
+**Action Item**: Increase test coverage for critical components  
+**Priority**: Form, FileInput, FilterBuilder, Kanban
+
+---
+
+## Future Improvements
+
+### Items to Track
+
+- [ ] Add comprehensive tests for all form components
+- [ ] Document all Storybook stories
+- [ ] Create migration guides for breaking changes
+- [ ] Performance benchmarks for drag-and-drop components
+- [ ] Accessibility audit for all components
+
+---
+
+## Quick Reference
+
+### Critical Files
+
+- `packages/ui/src/components/index.ts` - Component exports (public API)
+- `packages/ui/rollup.config.mjs` - Build configuration
+- `turbo.json` - Task pipeline and caching
+- `pnpm-workspace.yaml` - Workspace definition
+
+### Critical Commands
+
+```bash
+pnpm build:ui           # Build library only
+pnpm check-types        # TypeScript validation
+./update_version.sh     # Sync versions
+pnpm sync:shadcn        # Update component exports
+```
+
+---
+
+_Last Updated: 2025-10-30_

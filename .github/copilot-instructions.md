@@ -1,4 +1,51 @@
+````instructions
 # VDaily UI Component Library - AI Coding Instructions
+
+## Memory & Context Management
+
+**IMPORTANT**: This project uses a memory system to track important decisions, patterns, and lessons learned.
+
+### Memory Files
+- **Location**: `.github/memory/memory.md`
+- **Purpose**: Persistent storage of project-specific rules, decisions, and frequently encountered issues
+- **Usage**:
+  - **READ** memory.md at the start of complex tasks to understand project history
+  - **UPDATE** memory.md when:
+    - Solving a recurring bug or issue
+    - Making architectural decisions
+    - Discovering important patterns or anti-patterns
+    - Implementing workarounds for library limitations
+    - Learning project-specific conventions
+
+### When to Update Memory
+
+✅ **DO update memory when**:
+- Fixing a bug that took significant debugging time
+- Discovering a library quirk or limitation
+- Making decisions about component architecture
+- Finding solutions to TypeScript type issues
+- Documenting performance optimizations
+- Recording breaking changes or migration steps
+
+❌ **DON'T update memory for**:
+- Simple typo fixes
+- Routine component additions that follow existing patterns
+- Standard dependency updates
+- Minor documentation changes
+
+### Memory Update Pattern
+
+When adding to memory, use this format:
+```markdown
+## [Category]
+
+### [Issue/Decision Title]
+**Date**: YYYY-MM-DD
+**Context**: Brief description of the situation
+**Solution**: What was done
+**Rationale**: Why this approach was chosen
+**References**: Relevant files, PRs, or commits
+```
 
 ## Monorepo Architecture
 
@@ -246,3 +293,4 @@ const meta: Meta<typeof Component> = {
 3. **Tailwind not working**: Apps must use `transpilePackages: ['@vdailyapp/ui']` in next.config.js
 4. **Type errors**: Run `pnpm check-types` in packages/ui before committing
 5. **Memory leaks**: Always cleanup in `useEffect` return (URLs, timers, subscriptions)
+````
