@@ -1,103 +1,248 @@
 # VDaily UI Component Library - AI Coding Instructions
 
-## Architecture Overview
+## Monorepo Architecture
 
-This is a React TypeScript component library (`vdaily-ui`) with a monorepo structure under `/packages/ui/src/components/`. Components follow a compound pattern with sub-components attached to main exports (e.g., `Form.Item`, `Form.Submit`).
+This is a **Turborepo + pnpm** monorepo containing a React TypeScript component library and demo apps:
 
-## Key Patterns & Conventions
+```
+/packages/ui/         # @vdailyapp/ui - Main component library
+/packages/utils/      # @vdailyapp/utils - Utility functions
+/packages/config-*/   # Shared configs (eslint, prettier, tailwind, typescript)
+/apps/web/           # Next.js demo app with Storybook
+/apps/react/         # Vite demo app
+```
 
-### Component Structure
+**Key dependency pattern**: Apps consume packages via `workspace:*` in package.json
 
-- Use compound components: Attach related sub-components as static properties (`Form.Item = Field`)
-- Export both named exports and attach to main component: `export { Form }; Form.useForm = useForm`
-- Place components in folders with `index.tsx` as main export
-- Use TypeScript interfaces extending base props when needed
+## Build System & Commands
 
-### Form Architecture
+### Critical Build Details
 
-- Built on `react-hook-form` with `zod` validation via `@hookform/resolvers/zod`
-- Forms use `FormProvider` context for nested field access
-- FileInput integrates with dropzone and includes preview functionality with cleanup
-- Handle side effects (like `clearOnUpload`) in separate `useEffect` hooks to prevent infinite loops
+- **Bundler**: Rollup with dual output (CJS + ESM) configured in `packages/ui/rollup.config.mjs`
+- **CSS**: Separate Tailwind build step outputs `dist/styles.css` consumed by apps
+- **Package manager**: pnpm 8.15.6 (use `pnpm` not npm/yarn)
+- **Node version**: >=18 required
 
-### File Input Patterns
+### Essential Commands
+
+```bash
+# Root level (runs across all packages via Turbo)
+pnpm build              # Build all packages
+pnpm build:ui           # Build only @vdailyapp/ui and utils
+pnpm dev                # Start all dev servers
+pnpm storybook          # Run Storybook (in apps/web)
+
+# In packages/ui/
+pnpm build              # Production build (rimraf dist && rollup)
+pnpm dev                # Watch mode with rollup
+pnpm check-types        # TypeScript check without emit
+pnpm test               # Run Vitest
+pnpm sync:shadcn        # Sync component exports in index.ts
+
+# Version management
+./update_version.sh 1.0.19   # Updates ALL package.json versions
+```
+
+## Component Patterns
+
+### 1. Compound Component Pattern (Primary)
+
+Components with sub-components expose a namespace object. **This is the preferred pattern** for complex components:
 
 ```tsx
-// Separate onChange and cleanup effects to prevent infinite updates
+// In Kanban/index.ts
+export const Kanban = {
+  Board: KanbanBoard,
+  Column: KanbanColumn,
+  Card: KanbanCard,
+};
+
+// Usage
+import { Kanban } from "@vdailyapp/ui";
+<Kanban.Board columns={data} />;
+```
+
+**Examples**: `Kanban`, `Form.Field`, `Button.Submit`
+
+### 2. Export All Pattern
+
+Simpler components export everything from index:
+
+```tsx
+// In Input/index.tsx
+export * from "./TextInput";
+export * from "./FileInput";
+// ... etc
+```
+
+### 3. Component File Structure
+
+```
+ComponentName/
+├── ComponentName.tsx         # Main implementation
+├── ComponentName.types.ts    # TypeScript definitions
+├── SubComponent.tsx          # Related sub-components
+├── utils.ts                  # Component-specific utilities
+├── README.md                 # Documentation & examples
+├── index.ts                  # Public API surface
+```
+
+**Always** export from `packages/ui/src/components/index.ts` to make components public.
+
+## Form Architecture (react-hook-form + zod)
+
+### Critical Implementation Details
+
+```tsx
+// Form component setup
+<Form<FormData>
+  validationSchema={zodSchema} // Use zodResolver internally
+  onSubmit={(data) => {}}
+  onError={(errors) => {}} // IMPORTANT: Properly passed to handleSubmit
+  showDefaultButtons={false} // Hide default submit/clear buttons
+  loading={isSubmitting} // Disables form with visual feedback
+  disabled={!canEdit}
+>
+  <Field<FormData>
+    name="email"
+    label="Email"
+    description="Helper text below input"
+    tooltip="Shown on label hover"
+    rules={{ required: true }} // Shows * indicator
+  >
+    <TextInput />
+  </Field>
+</Form>
+```
+
+### Key Patterns
+
+- **Context**: `FormProvider` wraps all fields for nested access via `useFormContext()`
+- **Validation**: Always use `zod` with `zodResolver(schema)`, NOT plain validation
+- **Generic types**: `<T extends FieldValues>` for type-safe field names
+- **Ref exposure**: Forms expose `UseFormReturn` via `useImperativeHandle`
+- **Accessibility**: Uses semantic `<form>`, `<label htmlFor>`, `aria-invalid`, `aria-describedby`
+
+### FileInput Special Case
+
+```tsx
+// CRITICAL: Separate effects to prevent infinite loops
 useEffect(() => {
   onChange?.(multiple ? validFiles : validFiles[0] || null);
 }, [files, multiple, onChange]);
 
 useEffect(() => {
   if (clearOnUpload && files.length > 0) {
-    // cleanup logic
+    // Cleanup logic
   }
 }, [clearOnUpload, files, cleanupPreviews]);
+
+// ALWAYS cleanup preview URLs
+useEffect(() => {
+  return () => {
+    previewUrls.forEach((url) => URL.revokeObjectURL(url));
+  };
+}, [previewUrls]);
 ```
 
-### Component Props Patterns
+## Advanced Components
 
-- Extend base interfaces: `extends Omit<InputProps<File>, 'value'>`
-- Use generic types for form components: `<T extends FieldValues>`
-- Include comprehensive prop documentation with JSDoc comments
-- Provide sensible defaults and optional configuration
+### Drag & Drop (dnd-kit)
 
-### Styling & UI
+**Kanban** and **Dashboard** use `@dnd-kit/core` with sensors pattern:
 
-- Uses Tailwind CSS classes with conditional styling based on state
-- Responsive design with flex layouts
-- Consistent spacing with `space-y-*` and `gap-*` utilities
-- State-based styling (hover, active, error states)
+```tsx
+const sensors = useSensors(useSensor(PointerSensor), useSensor(TouchSensor));
 
-## Integration Points
-
-### External Dependencies
-
-- `react-dropzone-esm` for file handling
-- `react-hook-form` for form state management
-- `uuid` for unique identifiers
-- Custom `Icon`, `Preview`, `Button` components from sibling directories
-
-### Cross-Component Communication
-
-- Use React Context (`FormProvider`) for form field communication
-- Event-driven updates via callbacks (`onChange`, `onSubmit`, `onError`)
-- Ref forwarding with `useImperativeHandle` for external control
-
-## Development Workflow
-
-### File Organization
-
-```
-/packages/ui/src/components/
-├── Form/
-│   ├── Form.tsx          # Main form component
-│   ├── Field.tsx         # Form field wrapper
-│   └── Form.types.ts     # Type definitions
-├── Input/
-│   └── FileInput/
-│       └── index.tsx     # File upload component
-└── [ComponentName]/
-    └── index.tsx         # Standard structure
+<DndContext sensors={sensors} onDragEnd={handleDragEnd}>
+  {/* Draggable content */}
+</DndContext>;
 ```
 
-### Error Prevention
+### Grid Layouts (react-grid-layout)
 
-- Always cleanup file URLs in FileInput components using `URL.revokeObjectURL()`
-- Separate effects for different concerns to prevent dependency loops
-- Use proper dependency arrays in `useEffect` hooks
-- Handle async operations and cleanup in `useEffect` return functions
+**Dashboard** wraps `react-grid-layout` with WidthProvider:
 
-### Testing & Debugging
+```tsx
+const ReactGridLayout = WidthProvider(RGL);
+<ReactGridLayout layout={layout} onLayoutChange={onChange} />;
+```
 
-- Components should handle edge cases (empty files, validation errors)
-- Provide meaningful error messages with customization options
-- Include accessibility attributes (`aria-label`, proper semantic HTML)
+### FilterBuilder
 
-## Quick Reference
+Complex query builder with nested groups. See `FILTERBUILDER_IMPLEMENTATION.md` for full details.
 
-- Form validation: Use `zodResolver(validationSchema)`
-- File handling: Always cleanup preview URLs on unmount/remove
-- Component exports: Use compound pattern for related functionality
-- State management: Prefer controlled components with callback props
-- Styling: Tailwind utility classes with conditional logic
+- Supports 10+ operators (equals, contains, between, in, etc.)
+- Recursive group nesting with `maxDepth` control
+- Exports to clean JSON for API consumption
+
+## Styling & UI Guidelines
+
+- **Framework**: Tailwind CSS 3.x with custom config in `packages/config-tailwind`
+- **Class utility**: Use `cn()` from `packages/ui/src/components/utils` (tailwind-merge wrapper)
+- **Responsive**: Mobile-first with `sm:`, `md:`, `lg:` breakpoints
+- **Spacing**: Consistent with `space-y-*`, `gap-*`, `p-*`, `m-*`
+- **State variants**: `hover:`, `focus:`, `disabled:`, `aria-invalid:`
+
+### Component Prop Conventions
+
+```tsx
+interface ComponentProps {
+  className?: string; // Additional Tailwind classes
+  disabled?: boolean; // Disable entire component
+  loading?: boolean; // Show loading state
+  children?: React.ReactNode;
+}
+
+// Extend base HTML props, omit conflicting ones
+interface InputProps extends Omit<HTMLInputElement, "value" | "onChange"> {
+  value?: CustomType;
+  onChange?: (val: CustomType) => void;
+}
+```
+
+## TypeScript Conventions
+
+- **Strict mode**: All packages use strict TypeScript
+- **Generics**: Use descriptive names like `<T extends FieldValues>` not `<T>`
+- **JSDoc**: Document all public props, especially complex patterns
+- **Types file**: Complex types in `ComponentName.types.ts`
+- **No `any`**: Use `unknown` or proper types (e.g., `ZodSchema<T>` not `any`)
+
+## Testing Strategy
+
+- **Test runner**: Vitest configured in `packages/ui/vitest.config.ts`
+- **Testing library**: `@testing-library/react` with `@testing-library/jest-dom`
+- **Current state**: Minimal tests (see `apps/web/tests/utils/add.test.ts` for example)
+- **Run tests**: `pnpm test` in packages/ui
+
+## Storybook Integration
+
+- **Location**: `apps/web/stories/`
+- **Pattern**: One story file per component (e.g., `Form.stories.tsx`)
+- **Meta structure**:
+
+```tsx
+const meta: Meta<typeof Component> = {
+  title: "UI/ComponentName",
+  component: Component,
+  tags: ["autodocs"],
+};
+```
+
+- **Run**: `pnpm storybook` from root or `apps/web`
+
+## Publishing & Versioning
+
+- **Registry**: Dual publish to GitLab Package Registry + GitHub Packages
+- **CI/CD**: Triggered on git tags (e.g., `git tag v1.0.19 && git push --tags`)
+- **Version sync**: Use `./update_version.sh X.Y.Z` to update all packages atomically
+- **Current version**: Check root `package.json` (currently 1.0.18)
+
+## Common Pitfalls & Solutions
+
+1. **Infinite re-renders**: Separate `useEffect` hooks by concern, check dependency arrays
+2. **Missing in build**: New components MUST be exported in `packages/ui/src/components/index.ts`
+3. **Tailwind not working**: Apps must use `transpilePackages: ['@vdailyapp/ui']` in next.config.js
+4. **Type errors**: Run `pnpm check-types` in packages/ui before committing
+5. **Memory leaks**: Always cleanup in `useEffect` return (URLs, timers, subscriptions)
