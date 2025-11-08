@@ -239,6 +239,25 @@ useEffect(() => {
 
 ---
 
+## Component-Specific Notes
+
+### Flow Component (@xyflow/react)
+
+**Date**: 2025-10-30  
+**Context**: Added Flow component using @xyflow/react library for interactive diagrams  
+**Solution**: Created compound component (Flow.Canvas, Flow.Node, Flow.Edge) following Kanban pattern  
+**Type Workarounds**:
+- Background `variant` prop requires `as any` cast due to type mismatch between our types and ReactFlow's
+- `nodeTypes` and `edgeTypes` require `as any` cast for component type compatibility
+- `getStraightPath` doesn't accept `sourcePosition` and `targetPosition` parameters in newer versions
+
+**Rationale**: @xyflow/react was already in dependencies, providing a robust foundation for flow diagrams  
+**References**: 
+- `packages/ui/src/components/Flow/`
+- `apps/web/stories/Flow.stories.tsx`
+
+---
+
 ## Quick Reference
 
 ### Critical Files
