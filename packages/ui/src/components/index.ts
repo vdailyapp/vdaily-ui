@@ -41,5 +41,6 @@ export * from './MarkdownPreview';
 export * from './FilterBuilder';
 export * from './CommandPalette';
 export * from './VideoPlayer';
+export * from './Chat';
 export * from './Flow';
 export * from './Scene3D';
