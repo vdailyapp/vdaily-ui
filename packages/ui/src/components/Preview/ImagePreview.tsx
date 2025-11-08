@@ -1,13 +1,12 @@
 import React, { memo, useEffect, useRef, useState } from 'react';
+
 import { Modal } from '../Modal';
 import { dataURLtoFile } from '../utils';
 
-export type ImagePreviewProps = {
-  isOpen: boolean;
-  onClose: () => void;
-  value: File;
-  onSave: (file: File) => void;
-};
+import type { ModalPreviewProps } from './Preview.types';
+import { getPreviewUrl } from './Preview.types';
+
+export type ImagePreviewProps = ModalPreviewProps;
 
 type Box = {
   x: number;
@@ -30,10 +29,9 @@ const ImagePreview: React.FC<ImagePreviewProps> = ({ isOpen, onClose, value, onS
   const imageRef = useRef<HTMLImageElement>(new Image());
 
   useEffect(() => {
-    const source = new Blob([value], { type: value.type });
-    const _url = URL.createObjectURL(source);
+    const _url = getPreviewUrl(value);
     setUrl(_url);
-    
+
     const img = new Image();
     img.src = _url;
     img.onload = () => {
@@ -42,7 +40,12 @@ const ImagePreview: React.FC<ImagePreviewProps> = ({ isOpen, onClose, value, onS
       drawCanvas();
     };
 
-    return () => URL.revokeObjectURL(_url);
+    return () => {
+      // Only revoke if it was created from a File
+      if (value instanceof File) {
+        URL.revokeObjectURL(_url);
+      }
+    };
   }, [value]);
 
   const drawCanvas = () => {
@@ -117,7 +120,8 @@ const ImagePreview: React.FC<ImagePreviewProps> = ({ isOpen, onClose, value, onS
     const canvas = canvasRef.current;
     if (canvas) {
       const dataURL = canvas.toDataURL('image/png', 1.0);
-      const newFile = dataURLtoFile(dataURL, value.name);
+      const fileName = value instanceof File ? value.name : 'edited-image.png';
+      const newFile = dataURLtoFile(dataURL, fileName);
       onSave?.(newFile);
       onClose();
     }
