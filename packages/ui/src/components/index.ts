@@ -1,6 +1,7 @@
 export * from './AppAlert';
 export * from './Avatar';
 export * from './Image';
+export * from './ImageGallery';
 export * from './Input'
 export * from './Badge';
 export * from './Breadcrumb';
