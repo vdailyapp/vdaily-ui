@@ -61,6 +61,28 @@ export interface EChartProps {
   onEvents?: Record<string, (params: any) => void>;
 }
 
+/**
+ * A React wrapper component for ECharts, providing a simple interface to render
+ * interactive charts using Apache ECharts.
+ * https://echarts.apache.org/examples
+ *
+ * @param props - The props for the EChart component
+ * @param ref - Forwarded ref to the underlying ReactECharts instance
+ * @returns A React element containing the ECharts chart
+ *
+ * @example
+ * ```tsx
+ * const option = {
+ *   title: { text: 'Sample Chart' },
+ *   xAxis: { type: 'category', data: ['A', 'B', 'C'] },
+ *   yAxis: { type: 'value' },
+ *   series: [{ data: [120, 200, 150], type: 'bar' }]
+ * };
+ *
+ * <EChart option={option} height="400px" />
+ * ```
+ */
+
 export const EChart = forwardRef(function EChart(
   {
     option,

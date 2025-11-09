@@ -1,17 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/nextjs';
 
-import { Chart } from '@vdailyapp/ui';
-
-type ComponentMeta = Meta<typeof Chart>;
-type ComponentStory = StoryObj<typeof Chart>;
-
-const meta: ComponentMeta = {
-  title: 'UI/Chart',
-  component: Chart,
-  tags: ['autodocs'],
-};
-
-export default meta;
+import { Chart, LineChartComponent, BarChartComponent, AreaChartComponent } from '@vdailyapp/ui';
 
 const sampleData = [
   { name: 'Jan', sales: 4000, revenue: 2400 },
@@ -22,7 +11,25 @@ const sampleData = [
   { name: 'Jun', sales: 2390, revenue: 3800 },
 ];
 
-export const LineChart: ComponentStory = {
+const simpleData = [
+  { name: 'A', value: 400 },
+  { name: 'B', value: 300 },
+  { name: 'C', value: 300 },
+  { name: 'D', value: 200 },
+];
+
+// Main Chart Component Stories
+type ChartMeta = Meta<typeof Chart>;
+type ChartStory = StoryObj<typeof Chart>;
+
+const chartMeta: ChartMeta = {
+  title: 'Chart/Chart',
+  component: Chart,
+  tags: ['autodocs'],
+};
+
+export const LineChart: ChartStory = {
+  ...chartMeta,
   args: {
     data: sampleData,
     type: 'line',
@@ -35,7 +42,8 @@ export const LineChart: ComponentStory = {
   },
 };
 
-export const BarChart: ComponentStory = {
+export const BarChart: ChartStory = {
+  ...chartMeta,
   args: {
     data: sampleData,
     type: 'bar',
@@ -48,7 +56,8 @@ export const BarChart: ComponentStory = {
   },
 };
 
-export const AreaChart: ComponentStory = {
+export const AreaChart: ChartStory = {
+  ...chartMeta,
   args: {
     data: sampleData,
     type: 'area',
@@ -61,17 +70,127 @@ export const AreaChart: ComponentStory = {
   },
 };
 
-export const SimpleChart: ComponentStory = {
+export const SimpleChart: ChartStory = {
+  ...chartMeta,
   args: {
-    data: [
-      { name: 'A', value: 400 },
-      { name: 'B', value: 300 },
-      { name: 'C', value: 300 },
-      { name: 'D', value: 200 },
-    ],
+    data: simpleData,
     type: 'line',
     xDataKey: 'name',
     series: [{ dataKey: 'value', color: '#ff7300' }],
     height: 250,
   },
 };
+
+// Individual Chart Component Stories
+type LineChartMeta = Meta<typeof LineChartComponent>;
+type LineChartStory = StoryObj<typeof LineChartComponent>;
+
+const lineChartMeta: LineChartMeta = {
+  title: 'Chart/LineChart',
+  component: LineChartComponent,
+  tags: ['autodocs'],
+};
+
+export const LineChartComponentStory: LineChartStory = {
+  ...lineChartMeta,
+  args: {
+    data: sampleData,
+    height: 300,
+    xDataKey: 'name',
+    series: [
+      { dataKey: 'sales', color: '#8884d8' },
+      { dataKey: 'revenue', color: '#82ca9d' },
+    ],
+    showGrid: true,
+    showTooltip: true,
+    showLegend: true,
+  },
+};
+
+type BarChartMeta = Meta<typeof BarChartComponent>;
+type BarChartStory = StoryObj<typeof BarChartComponent>;
+
+const barChartMeta: BarChartMeta = {
+  title: 'Chart/BarChart',
+  component: BarChartComponent,
+  tags: ['autodocs'],
+};
+
+export const BarChartComponentStory: BarChartStory = {
+  ...barChartMeta,
+  args: {
+    data: sampleData,
+    height: 300,
+    xDataKey: 'name',
+    series: [
+      { dataKey: 'sales', color: '#8884d8' },
+      { dataKey: 'revenue', color: '#82ca9d' },
+    ],
+    showGrid: true,
+    showTooltip: true,
+    showLegend: true,
+    stackedBars: false,
+  },
+};
+
+export const StackedBarChart: BarChartStory = {
+  ...barChartMeta,
+  args: {
+    data: sampleData,
+    height: 300,
+    xDataKey: 'name',
+    series: [
+      { dataKey: 'sales', color: '#8884d8' },
+      { dataKey: 'revenue', color: '#82ca9d' },
+    ],
+    showGrid: true,
+    showTooltip: true,
+    showLegend: true,
+    stackedBars: true,
+  },
+};
+
+type AreaChartMeta = Meta<typeof AreaChartComponent>;
+type AreaChartStory = StoryObj<typeof AreaChartComponent>;
+
+const areaChartMeta: AreaChartMeta = {
+  title: 'Chart/AreaChart',
+  component: AreaChartComponent,
+  tags: ['autodocs'],
+};
+
+export const AreaChartComponentStory: AreaChartStory = {
+  ...areaChartMeta,
+  args: {
+    data: sampleData,
+    height: 300,
+    xDataKey: 'name',
+    series: [
+      { dataKey: 'sales', color: '#8884d8' },
+      { dataKey: 'revenue', color: '#82ca9d' },
+    ],
+    showGrid: true,
+    showTooltip: true,
+    showLegend: true,
+    stackedBars: false,
+  },
+};
+
+export const StackedAreaChart: AreaChartStory = {
+  ...areaChartMeta,
+  args: {
+    data: sampleData,
+    height: 300,
+    xDataKey: 'name',
+    series: [
+      { dataKey: 'sales', color: '#8884d8' },
+      { dataKey: 'revenue', color: '#82ca9d' },
+    ],
+    showGrid: true,
+    showTooltip: true,
+    showLegend: true,
+    stackedBars: true,
+  },
+};
+
+export default chartMeta;

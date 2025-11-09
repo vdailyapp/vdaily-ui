@@ -17,10 +17,8 @@ export default meta;
 
 export const Default: ComponentStory = {
   render: () => {
-    const alertRef = useRef<any>(null);
-
     const showAlert = (type: 'success' | 'error' | 'warning' | 'info', message: string) => {
-      alertRef.current?.show({ type, message });
+      AppAlert?.show({ type, message });
     };
 
     return (
@@ -39,7 +37,7 @@ export const Default: ComponentStory = {
             Show Info Alert
           </Button>
         </div>
-        <AppAlert ref={alertRef} />
+        <AppAlert />
       </div>
     );
   },

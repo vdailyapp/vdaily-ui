@@ -4,18 +4,34 @@ import { motion } from 'motion/react';
 
 import { cn } from '../utils';
 
+/**
+ * Represents a single tab in the Tabs component.
+ */
 export type Tab = {
+  /** Unique identifier for the tab */
   name: string;
+  /** Display title for the tab */
   title: string;
+  /** Function that renders the content of the tab */
   render: () => React.ReactNode;
 };
 
+/**
+ * Available visual variants for the Tabs component.
+ */
 export type TabVariant = 'underline' | 'pills' | 'enclosed';
 
+/**
+ * Props for the Tabs component.
+ */
 export type TabsProps = {
+  /** Array of tabs to display */
   tabs?: Tab[];
+  /** Additional CSS classes for the container */
   className?: string;
+  /** Name of the currently active tab */
   activeTab?: string;
+  /** Callback fired when the active tab changes */
   onChange?: (key: string) => void;
   /**
    * Visual variant of the tabs
@@ -24,7 +40,26 @@ export type TabsProps = {
   variant?: TabVariant;
 };
 
-export const Tabs = ({ tabs = [], className, activeTab: activeTabProp, onChange, variant = 'underline' }: TabsProps) => {
+/**
+ * A flexible Tabs component with multiple visual variants and smooth animations.
+ *
+ * @example
+ * ```tsx
+ * const tabs = [
+ *   { name: 'tab1', title: 'Tab 1', render: () => <div>Content 1</div> },
+ *   { name: 'tab2', title: 'Tab 2', render: () => <div>Content 2</div> },
+ * ];
+ *
+ * <Tabs tabs={tabs} variant="pills" onChange={(key) => console.log(key)} />
+ * ```
+ */
+export const Tabs = ({
+  tabs = [],
+  className,
+  activeTab: activeTabProp,
+  onChange,
+  variant = 'underline',
+}: TabsProps) => {
   const [activeTab, setActiveTab] = React.useState(tabs[0]?.name || '');
 
   const tabMap = useMemo(() => {
@@ -40,12 +75,12 @@ export const Tabs = ({ tabs = [], className, activeTab: activeTabProp, onChange,
   const getContainerStyles = () => {
     switch (variant) {
       case 'pills':
-        return 'flex flex-row space-x-2 p-1 bg-gray-100 rounded-lg w-fit';
+        return 'flex flex-row space-x-1 p-1 bg-slate-100 rounded-lg w-fit shadow-sm';
       case 'enclosed':
-        return 'flex flex-row border-b-[1px] border-gray-200';
+        return 'flex flex-row border-b border-slate-200';
       case 'underline':
       default:
-        return 'flex flex-row space-x-2 border-b-[1px] border-gray-200';
+        return 'flex flex-row space-x-2 border-b border-slate-200';
     }
   };
 
@@ -53,21 +88,23 @@ export const Tabs = ({ tabs = [], className, activeTab: activeTabProp, onChange,
     switch (variant) {
       case 'pills':
         return cn(
-          'relative cursor-pointer px-4 py-2 rounded-md transition-colors duration-200',
-          isActive ? 'bg-white font-semibold text-[#2D3B43] shadow-sm' : 'text-gray-600 hover:text-gray-900',
+          'relative cursor-pointer px-4 py-2 rounded-md transition-all duration-200',
+          isActive
+            ? 'bg-white font-semibold text-slate-900 shadow-sm'
+            : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200',
         );
       case 'enclosed':
         return cn(
-          'relative cursor-pointer px-4 py-2 border-t-[1px] border-l-[1px] border-r-[1px] border-gray-200 transition-colors duration-200',
+          'relative cursor-pointer px-4 py-2 border-t border-l border-r border-slate-200 transition-all duration-200',
           isActive
-            ? 'bg-white font-semibold text-[#2D3B43] border-b-[1px] border-b-white -mb-[1px] rounded-t-md'
-            : 'bg-gray-50 text-gray-600 hover:bg-gray-100 rounded-t-md',
+            ? 'bg-white font-semibold text-slate-900 border-b border-b-white -mb-px rounded-t-md'
+            : 'bg-slate-50 text-slate-600 hover:bg-slate-100 rounded-t-md',
         );
       case 'underline':
       default:
         return cn(
-          'relative cursor-pointer p-2',
-          isActive && 'rounded-t-md bg-gray-200 font-bold text-[#2D3B43]',
+          'relative cursor-pointer px-3 py-2 rounded-t-md transition-all duration-200',
+          isActive ? 'bg-slate-200 font-bold text-slate-900' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100',
         );
     }
   };
@@ -76,27 +113,35 @@ export const Tabs = ({ tabs = [], className, activeTab: activeTabProp, onChange,
 
   return (
     <div className={className}>
-      <div className={getContainerStyles()}>
-        {tabs.map((tab) => (
-          <motion.div
-            key={tab.name}
-            className={getTabStyles(activeTab === tab.name)}
-            onClick={() => {
-              setActiveTab(tab.name);
-              onChange?.(tab.name);
-            }}
-          >
-            {tab.title}
-            {activeTab === tab.name && showUnderline && (
-              <motion.div
-                layoutId="underline"
-                className={cn('absolute bottom-0 left-0 right-0 h-[2px] bg-[#2D3B43]')}
-              />
-            )}
-          </motion.div>
-        ))}
+      <div className={getContainerStyles()} role="tablist">
+        {tabs.map((tab) => {
+          const isActive = activeTab === tab.name;
+          return (
+            <motion.div
+              key={tab.name}
+              className={getTabStyles(isActive)}
+              onClick={() => {
+                setActiveTab(tab.name);
+                onChange?.(tab.name);
+              }}
+              role="tab"
+              aria-selected={isActive}
+              tabIndex={isActive ? 0 : -1}
+              id={`tab-${tab.name}`}
+            >
+              {tab.title}
+              {isActive && showUnderline && (
+                <motion.div
+                  layoutId="underline"
+                  className={cn('absolute bottom-0 left-0 right-0 h-0.5 bg-slate-900')}
+                  transition={{ type: 'spring', bounce: 0.2, duration: 0.6 }}
+                />
+              )}
+            </motion.div>
+          );
+        })}
       </div>
-      <div className="pt-2" key={activeTab}>
+      <div className="pt-4" key={activeTab} role="tabpanel" aria-labelledby={`tab-${activeTab}`}>
         {tabMap[activeTab]?.render()}
       </div>
     </div>

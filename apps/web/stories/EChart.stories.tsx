@@ -6,7 +6,7 @@ type ComponentMeta = Meta<typeof EChart>;
 type ComponentStory = StoryObj<typeof EChart>;
 
 const meta: ComponentMeta = {
-  title: 'UI/EChart',
+  title: 'Chart/EChart',
   component: EChart,
   tags: ['autodocs'],
 };
@@ -221,5 +221,28 @@ export const WithLoading: ComponentStory = {
     },
     showLoading: true,
     height: 400,
+  },
+};
+
+
+export const CandleStickChart: ComponentStory = {
+  args: {
+    option: {
+      xAxis: {
+        data: ['2017-10-24', '2017-10-25', '2017-10-26', '2017-10-27'],
+      },
+      yAxis: {},
+      series: [
+        {
+          type: 'candlestick',
+          data: [
+            [20, 34, 10, 38],
+            [40, 35, 30, 50],
+            [31, 38, 33, 44],
+            [38, 15, 5, 42],
+          ],
+        },
+      ],
+    },
   },
 };
