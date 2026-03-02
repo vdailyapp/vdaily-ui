@@ -199,12 +199,14 @@ useEffect(() => {
 **Context**: Added 3D visualization support using Three.js and React Three Fiber  
 **Solution**: Created Scene3D compound component with Canvas, Box, Sphere, and Light sub-components  
 **Dependencies Added**:
+
 - `three@0.180.0` - Core 3D library
 - `@react-three/fiber@9.4.0` - React renderer for Three.js
 - `@react-three/drei@10.7.6` - Useful helpers for React Three Fiber
 - `@types/three@0.180.0` (dev) - TypeScript definitions
 
 **Key Implementation Details**:
+
 - Uses compound component pattern: `Scene3D.Canvas`, `Scene3D.Box`, `Scene3D.Sphere`, `Scene3D.Light`
 - Built-in orbit controls for camera navigation
 - Interactive objects with hover and click events
@@ -212,12 +214,14 @@ useEffect(() => {
 - TypeScript type declarations in `three-jsx.d.ts` to extend JSX.IntrinsicElements
 
 **Testing Considerations**:
+
 - Full 3D rendering tests require WebGL context not available in jsdom
 - Tests validate module structure and exports only
 - Manual browser testing recommended for visual/interactive validation
 
 **Rationale**: Provides modern, declarative API for 3D scenes following React patterns  
-**References**: 
+**References**:
+
 - `packages/ui/src/components/Scene3D/`
 - `packages/ui/src/components/Scene3D/README.md`
 - [Three.js Documentation](https://threejs.org/)
@@ -247,12 +251,14 @@ useEffect(() => {
 **Context**: Added Flow component using @xyflow/react library for interactive diagrams  
 **Solution**: Created compound component (Flow.Canvas, Flow.Node, Flow.Edge) following Kanban pattern  
 **Type Workarounds**:
+
 - Background `variant` prop requires `as any` cast due to type mismatch between our types and ReactFlow's
 - `nodeTypes` and `edgeTypes` require `as any` cast for component type compatibility
 - `getStraightPath` doesn't accept `sourcePosition` and `targetPosition` parameters in newer versions
 
 **Rationale**: @xyflow/react was already in dependencies, providing a robust foundation for flow diagrams  
-**References**: 
+**References**:
+
 - `packages/ui/src/components/Flow/`
 - `apps/web/stories/Flow.stories.tsx`
 
@@ -278,4 +284,28 @@ pnpm sync:shadcn        # Update component exports
 
 ---
 
-_Last Updated: 2025-10-30_
+## AI Kit Components
+
+### AI Conversational Kit Enhancement
+
+**Date**: 2026-03-02
+**Context**: Added specialized AI features to the existing Chat component library.
+**Solution**:
+
+- Enhanced `Chat.Input` with slash command support using `cmdk`.
+- Added `isStreaming` state to `Chat.Message` with a pulsing cursor animation.
+- Improved `Chat.Typing` with a dedicated "AI thinking" state (`isAI` prop).
+- Upgraded `MarkdownPreview` with "Copy" and "Apply code" functionality for code blocks.
+- Created `AIKit.stories.tsx` to demonstrate AI-specific UX patterns.
+
+**Rationale**: Provides a professional, developer-friendly interface for AI-powered features within the existing UI library.
+
+**References**:
+
+- `packages/ui/src/components/Chat/`
+- `packages/ui/src/components/MarkdownPreview/MarkdownPreview.tsx`
+- `apps/web/stories/AIKit.stories.tsx`
+
+---
+
+_Last Updated: 2026-03-02_

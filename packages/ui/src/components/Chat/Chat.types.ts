@@ -26,6 +26,8 @@ export interface ChatMessage {
   };
   timestamp: Date | string;
   isCurrentUser?: boolean;
+  /** Whether the message is currently being streamed/typed by AI */
+  isStreaming?: boolean;
   attachments?: ChatAttachment[];
   reactions?: ChatReaction[];
   replyTo?: {
@@ -33,6 +35,12 @@ export interface ChatMessage {
     content: string;
     senderName: string;
   };
+}
+
+export interface ChatCommand {
+  command: string;
+  description: string;
+  icon?: ReactNode;
 }
 
 export interface ChatContainerProps extends HTMLAttributes<HTMLDivElement> {
@@ -54,6 +62,8 @@ export interface ChatContainerProps extends HTMLAttributes<HTMLDivElement> {
   onReactionClick?: (messageId: string, emoji: string) => void;
   /** Callback when reply is clicked */
   onReplyClick?: (message: ChatMessage) => void;
+  /** Callback when "Apply Code" is clicked in a code block */
+  onApplyCode?: (code: string, language?: string) => void;
   /** Show reactions on messages */
   showReactions?: boolean;
   /** Show reply button on messages */
@@ -81,13 +91,16 @@ export interface ChatMessageProps extends HTMLAttributes<HTMLDivElement> {
   onReactionClick?: (messageId: string, emoji: string) => void;
   /** Callback when reply is clicked */
   onReplyClick?: (message: ChatMessage) => void;
+  /** Callback when "Apply Code" is clicked in a code block */
+  onApplyCode?: (code: string, language?: string) => void;
   /** Show reactions */
   showReactions?: boolean;
   /** Show reply button */
   showReplyButton?: boolean;
 }
 
-export interface ChatInputProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onChange'> {
+export interface ChatInputProps
+  extends Omit<HTMLAttributes<HTMLDivElement>, 'onChange'> {
   /** Placeholder text for input */
   placeholder?: string;
   /** Value of the input (controlled) */
@@ -96,6 +109,10 @@ export interface ChatInputProps extends Omit<HTMLAttributes<HTMLDivElement>, 'on
   onChange?: (value: string) => void;
   /** Callback when message is sent */
   onSend?: (message: string, attachments?: ChatAttachment[]) => void;
+  /** List of available slash commands */
+  commands?: ChatCommand[];
+  /** Callback when a command is selected */
+  onCommandSelect?: (command: string) => void;
   /** Custom className for the input container */
   className?: string;
   /** Disable the input */
@@ -127,6 +144,8 @@ export interface ChatInputProps extends Omit<HTMLAttributes<HTMLDivElement>, 'on
 export interface ChatTypingProps extends HTMLAttributes<HTMLDivElement> {
   /** Names of users currently typing */
   users?: string[];
+  /** Whether the typing indicator is for an AI */
+  isAI?: boolean;
   /** Custom className for typing indicator */
   className?: string;
   /** Custom render function for typing indicator */

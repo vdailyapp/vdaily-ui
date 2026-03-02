@@ -7,7 +7,7 @@ import { ChatContainerProps } from './Chat.types';
 
 /**
  * Main Chat Container component
- * 
+ *
  * @example
  * ```tsx
  * <Chat.Container messages={messages} height="500px">
@@ -26,6 +26,7 @@ export const ChatContainer = forwardRef<HTMLDivElement, ChatContainerProps>(func
     autoScroll = true,
     onReactionClick,
     onReplyClick,
+    onApplyCode,
     showReactions = true,
     showReplyButton = true,
     ...props
@@ -52,10 +53,7 @@ export const ChatContainer = forwardRef<HTMLDivElement, ChatContainerProps>(func
       {...props}
     >
       {/* Messages Area */}
-      <div
-        ref={containerRef}
-        className="flex-1 space-y-4 overflow-y-auto p-4"
-      >
+      <div ref={containerRef} className="flex-1 space-y-4 overflow-y-auto p-4">
         {messages.map((message) => (
           <ChatMessageComponent
             key={message.id}
@@ -65,27 +63,20 @@ export const ChatContainer = forwardRef<HTMLDivElement, ChatContainerProps>(func
             showTimestamp
             onReactionClick={onReactionClick}
             onReplyClick={onReplyClick}
+            onApplyCode={onApplyCode}
             showReactions={showReactions}
             showReplyButton={showReplyButton}
           />
         ))}
-        
-        {showTyping && typingIndicator && (
-          <div className="flex items-center space-x-2">
-            {typingIndicator}
-          </div>
-        )}
-        
+
+        {showTyping && typingIndicator && <div className="flex items-center space-x-2">{typingIndicator}</div>}
+
         {/* Auto-scroll anchor */}
         <div ref={messagesEndRef} />
       </div>
 
       {/* Input Area or Custom Children */}
-      {children && (
-        <div className="border-t bg-gray-50 p-4">
-          {children}
-        </div>
-      )}
+      {children && <div className="border-t bg-gray-50 p-4">{children}</div>}
     </div>
   );
 });

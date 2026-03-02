@@ -1,17 +1,19 @@
-import React, { forwardRef, useState, KeyboardEvent, FormEvent, useRef, ClipboardEvent } from 'react';
+import React, { forwardRef, useState, KeyboardEvent, FormEvent, useRef, ClipboardEvent, useEffect } from 'react';
 
 import { cn } from '../utils';
 import { Button } from '../Button';
+import { Command, CommandGroup, CommandItem, CommandList } from '../../shadcn/command';
 
 import { ChatInputProps, ChatAttachment } from './Chat.types';
 
 /**
- * Chat Input component with send button
- * 
+ * Chat Input component with send button and slash command support
+ *
  * @example
  * ```tsx
  * <Chat.Input
  *   placeholder="Type a message..."
+ *   commands={[{ command: '/help', description: 'Show help' }]}
  *   onSend={(message) => console.log(message)}
  * />
  * ```
@@ -22,6 +24,8 @@ export const ChatInput = forwardRef<HTMLDivElement, ChatInputProps>(function Cha
     value: controlledValue,
     onChange,
     onSend,
+    commands = [],
+    onCommandSelect,
     className,
     disabled = false,
     maxLength = 1000,
@@ -41,9 +45,20 @@ export const ChatInput = forwardRef<HTMLDivElement, ChatInputProps>(function Cha
 ) {
   const [internalValue, setInternalValue] = useState('');
   const [attachments, setAttachments] = useState<ChatAttachment[]>([]);
+  const [showCommands, setShowCommands] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const inputRef = useRef<HTMLInputElement | HTMLTextAreaElement>(null);
   const isControlled = controlledValue !== undefined;
   const value = isControlled ? controlledValue : internalValue;
+
+  useEffect(() => {
+    // Show commands if the message starts with / and we have commands
+    if (value.startsWith('/') && commands.length > 0 && !value.includes(' ')) {
+      setShowCommands(true);
+    } else {
+      setShowCommands(false);
+    }
+  }, [value, commands]);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const newValue = e.target.value;
@@ -118,11 +133,11 @@ export const ChatInput = forwardRef<HTMLDivElement, ChatInputProps>(function Cha
   };
 
   const removeAttachment = (id: string) => {
-    const attachment = attachments.find(a => a.id === id);
+    const attachment = attachments.find((a) => a.id === id);
     if (attachment?.url) {
       URL.revokeObjectURL(attachment.url);
     }
-    const updatedAttachments = attachments.filter(a => a.id !== id);
+    const updatedAttachments = attachments.filter((a) => a.id !== id);
     setAttachments(updatedAttachments);
     onAttachmentsChange?.(updatedAttachments);
   };
@@ -136,10 +151,44 @@ export const ChatInput = forwardRef<HTMLDivElement, ChatInputProps>(function Cha
       onChange?.('');
       setAttachments([]);
       onAttachmentsChange?.([]);
+      setShowCommands(false);
     }
   };
 
+  const handleCommandSelect = (cmd: string) => {
+    const newValue = cmd + ' ';
+    if (!isControlled) {
+      setInternalValue(newValue);
+    }
+    onChange?.(newValue);
+    onCommandSelect?.(cmd);
+    setShowCommands(false);
+    // Focus back to input
+    setTimeout(() => inputRef.current?.focus(), 0);
+  };
+
   const handleKeyDown = (e: KeyboardEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    if (showCommands) {
+      if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+        e.preventDefault();
+        return;
+      }
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        // The first command will be selected by cmdk default if we use it correctly
+        // but since we want to handle it ourselves for better control:
+        const matchingCommand = commands.find((c) => c.command.toLowerCase().startsWith(value.toLowerCase()));
+        if (matchingCommand) {
+          handleCommandSelect(matchingCommand.command);
+        }
+        return;
+      }
+      if (e.key === 'Escape') {
+        setShowCommands(false);
+        return;
+      }
+    }
+
     if (e.key === 'Enter' && !e.shiftKey && !multiline) {
       e.preventDefault();
       handleSend();
@@ -164,15 +213,37 @@ export const ChatInput = forwardRef<HTMLDivElement, ChatInputProps>(function Cha
     const k = 1024;
     const sizes = ['Bytes', 'KB', 'MB'];
     const i = Math.floor(Math.log(bytes) / Math.log(k));
-    return Math.round(bytes / Math.pow(k, i) * 100) / 100 + ' ' + sizes[i];
+    return Math.round((bytes / Math.pow(k, i)) * 100) / 100 + ' ' + sizes[i];
   };
 
   return (
-    <div
-      ref={ref}
-      className={cn('flex flex-col gap-2', className)}
-      {...props}
-    >
+    <div ref={ref} className={cn('relative flex flex-col gap-2', className)} {...props}>
+      {/* Slash Commands Suggestions */}
+      {showCommands && (
+        <div className="absolute bottom-full left-0 mb-2 w-full max-w-sm overflow-hidden rounded-lg border border-gray-200 bg-white shadow-xl z-50">
+          <Command className="w-full">
+            <CommandList className="max-h-64 overflow-y-auto">
+              <CommandGroup heading="Available Commands">
+                {commands.map((cmd) => (
+                  <CommandItem
+                    key={cmd.command}
+                    value={cmd.command}
+                    onSelect={() => handleCommandSelect(cmd.command)}
+                    className="flex items-center gap-2 px-3 py-2 cursor-pointer hover:bg-gray-100 aria-selected:bg-gray-100"
+                  >
+                    {cmd.icon && <span className="flex-shrink-0 text-gray-500">{cmd.icon}</span>}
+                    <div className="flex flex-col min-w-0">
+                      <span className="font-semibold text-sm text-gray-900 truncate">{cmd.command}</span>
+                      <span className="text-xs text-gray-500 truncate">{cmd.description}</span>
+                    </div>
+                  </CommandItem>
+                ))}
+              </CommandGroup>
+            </CommandList>
+          </Command>
+        </div>
+      )}
+
       {/* Reply Indicator */}
       {replyingTo && (
         <div className="flex items-center justify-between bg-gray-100 rounded-lg px-3 py-2 text-sm">
@@ -181,11 +252,7 @@ export const ChatInput = forwardRef<HTMLDivElement, ChatInputProps>(function Cha
             <div className="text-gray-600 truncate">{replyingTo.content}</div>
           </div>
           {onCancelReply && (
-            <button
-              onClick={onCancelReply}
-              className="ml-2 p-1 hover:bg-gray-200 rounded"
-              aria-label="Cancel reply"
-            >
+            <button onClick={onCancelReply} className="ml-2 p-1 hover:bg-gray-200 rounded" aria-label="Cancel reply">
               ✕
             </button>
           )}
@@ -201,11 +268,7 @@ export const ChatInput = forwardRef<HTMLDivElement, ChatInputProps>(function Cha
               className="relative group flex items-center gap-2 bg-gray-100 rounded-lg p-2 max-w-xs"
             >
               {attachment.type.startsWith('image/') && attachment.url ? (
-                <img
-                  src={attachment.url}
-                  alt={attachment.name}
-                  className="h-20 w-20 object-cover rounded"
-                />
+                <img src={attachment.url} alt={attachment.name} className="h-20 w-20 object-cover rounded" />
               ) : (
                 <div className="flex items-center gap-2">
                   <span className="text-2xl">📎</span>
@@ -256,6 +319,7 @@ export const ChatInput = forwardRef<HTMLDivElement, ChatInputProps>(function Cha
 
         {multiline ? (
           <textarea
+            ref={inputRef as React.RefObject<HTMLTextAreaElement>}
             value={value}
             onChange={handleChange}
             onKeyDown={handleKeyDown}
@@ -273,6 +337,7 @@ export const ChatInput = forwardRef<HTMLDivElement, ChatInputProps>(function Cha
           />
         ) : (
           <input
+            ref={inputRef as React.RefObject<HTMLInputElement>}
             type="text"
             value={value}
             onChange={handleChange}
