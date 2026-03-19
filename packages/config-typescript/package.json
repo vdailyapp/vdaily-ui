@@ -1,6 +1,6 @@
 {
   "name": "@vdailyapp/typescript-config",
-  "version": "1.0.19",
+  "version": "1.0.20",
   "private": true,
   "license": "MIT",
   "publishConfig": {
