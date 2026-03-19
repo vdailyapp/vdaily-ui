@@ -308,4 +308,41 @@ pnpm sync:shadcn        # Update component exports
 
 ---
 
+## Component Implementation
+
+### Multi-View Calendar Component
+
+**Date**: 2026-03-02
+**Context**: Implemented a comprehensive Calendar component with multiple views (Month, Week, Day, Agenda).
+**Solution**:
+
+- Created `Calendar` compound component managing state (view, current date).
+- Implemented `CalendarHeader` for navigation and view switching.
+- Implemented `MonthView`, `WeekView`, `DayView`, and `AgendaView` sub-components.
+- Used `date-fns` for robust date logic and Tailwind CSS for styling.
+- Followed the project's established pattern for components (types, implementation, sub-components, index).
+
+**Rationale**: Provides a versatile calendar interface for scheduling and event management, designed to integrate with future drag-and-drop and Kanban features.
+
+**References**:
+
+- `packages/ui/src/components/Calendar/`
+- `.opencode/plans/calendar-implementation.md`
+
+### Calendar DndContext Flexibility
+
+**Date**: 2026-03-02
+**Context**: Support cross-component dragging between Calendar and other components (like Kanban).
+**Solution**:
+
+- Added `useInternalDndContext` prop to `CalendarProps` (defaulting to `true`).
+- Conditionally wrap `Calendar` content with `DndContext` based on `useInternalDndContext`.
+- Introduced `CalendarDndMonitor` using `useDndMonitor` to handle drag events when an external `DndContext` is provided.
+- Ensured `DragOverlay` and `activeEvent` state still function by hooking into the appropriate context (internal or external).
+
+**Rationale**: Allows developers to unify drag-and-drop state across different components by wrapping them in a single top-level `DndContext`.
+**References**: `packages/ui/src/components/Calendar/Calendar.tsx`, `packages/ui/src/components/Calendar/Calendar.types.ts`
+
+---
+
 _Last Updated: 2026-03-02_

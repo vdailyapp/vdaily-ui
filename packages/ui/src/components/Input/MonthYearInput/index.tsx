@@ -2,6 +2,7 @@ import React from 'react';
 import moment from 'moment';
 
 import { SelectInput } from '../SelectInput';
+import { inputLabelClass } from '../inputStyles';
 
 export type MonthYearValueType = {
   month?: number;
@@ -47,11 +48,11 @@ export const MonthYearInput: React.FC<MonthYearInputProps> = ({
   isHideMonth,
 }) => {
   return (
-    <div className="flex w-full flex-row items-center space-x-2">
-      {!hideLabel && !isHideMonth && <div>Tháng</div>}
+    <div className="flex w-full flex-wrap items-center gap-2 sm:gap-3">
+      {!hideLabel && !isHideMonth && <span className={inputLabelClass}>Tháng</span>}
       {!isHideMonth && (
         <SelectInput
-          className="w-full"
+          className="min-w-[140px] flex-1"
           options={monthOptions}
           value={value?.month}
           onChange={(month) => {
@@ -64,9 +65,9 @@ export const MonthYearInput: React.FC<MonthYearInputProps> = ({
         />
       )}
 
-      {!hideLabel && <div>Năm</div>}
+      {!hideLabel && <span className={inputLabelClass}>Năm</span>}
       <SelectInput
-        className="w-full"
+        className="min-w-[160px] flex-1"
         options={yearOptions(minYear, maxYear)}
         value={value?.year}
         onChange={(year) =>

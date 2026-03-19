@@ -1,4 +1,4 @@
-import React, { forwardRef, memo, PropsWithChildren } from 'react';
+import React, { forwardRef, PropsWithChildren } from 'react';
 
 import { useThemeProps } from '../hooks/use-theme-props';
 import { cn } from '../utils';
@@ -48,9 +48,15 @@ export interface ButtonProps extends PropsWithChildren, Omit<React.ButtonHTMLAtt
 }
 
 const sizeStyles: Record<ButtonSize, string> = {
-  sm: 'h-8 px-2 text-sm',
-  md: 'h-10 px-3',
-  lg: 'h-12 px-4 text-lg',
+  sm: 'h-8 px-3 text-sm',
+  md: 'h-10 px-4 text-sm',
+  lg: 'h-12 px-5 text-base',
+};
+
+const spinnerSizes: Record<ButtonSize, string> = {
+  sm: 'h-3.5 w-3.5',
+  md: 'h-4 w-4',
+  lg: 'h-5 w-5',
 };
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(props, ref) {
@@ -76,17 +82,11 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
     },
   });
 
-  // Prevent button actions when loading
-  const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
-    if (loading) {
-      e.preventDefault();
-      return;
-    }
-    onClick?.(e);
-  };
-
-  const content = title || children;
+  const content = children ?? title;
+  const hasContent = content !== undefined && content !== null;
   const isDisabled = disabled || loading;
+  const showStartIcon = !loading && startIcon;
+  const showEndIcon = !loading && endIcon;
 
   return (
     <button
@@ -104,29 +104,28 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
       )}
       disabled={isDisabled}
       {...rest}
-      onClick={handleClick}
+      onClick={onClick}
       role="button"
       aria-disabled={isDisabled}
       aria-busy={loading}
+      title={title}
     >
       {/* Loading spinner */}
       {loading && (
-        <svg className="mr-2 h-4 w-4 animate-spin" fill="none" viewBox="0 0 24 24">
+        <svg className={cn('animate-spin', spinnerSizes[size])} fill="none" viewBox="0 0 24 24">
           <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
           <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
         </svg>
       )}
 
       {/* Start Icon */}
-      {!loading && startIcon && <span className="mr-2 inline-flex items-center">{startIcon}</span>}
+      {showStartIcon && <span className="inline-flex items-center shrink-0">{startIcon}</span>}
 
       {/* Main Content */}
-      <span className={cn('flex items-center justify-center', (startIcon || loading) && 'ml-2', endIcon && 'mr-2')}>
-        {content}
-      </span>
+      {hasContent && <span className="inline-flex items-center">{content}</span>}
 
       {/* End Icon */}
-      {endIcon && <span className="ml-2 inline-flex items-center">{endIcon}</span>}
+      {showEndIcon && <span className="inline-flex items-center shrink-0">{endIcon}</span>}
     </button>
   );
 });

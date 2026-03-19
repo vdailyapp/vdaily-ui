@@ -1,7 +1,8 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 
 import { cn } from '../../utils';
 import { DateInput } from '../DateInput';
+import { inputLabelClass } from '../inputStyles';
 
 type DateRange = [string, string];
 
@@ -26,27 +27,27 @@ export const DateRangeInput: React.FC<DateRangeInputProps> = ({
   const toDate = valueProps?.[1] ? valueProps[1] : '';
 
   return (
-    <div className={cn('flex flex-row items-center space-x-2', className)}>
-      <span className="label">Từ</span>
+    <div className={cn('flex flex-wrap items-center gap-2 sm:gap-3', className)}>
+      <span className={inputLabelClass}>Từ</span>
       <DateInput
         value={fromDate}
         maxDate={toDate}
         onChange={(date) => {
           onChange?.([date, toDate]);
         }}
-        className="date-picker"
-        format={dateFormat}
+        className="min-w-[160px] flex-1"
+        dateFormat={dateFormat}
         disabled={disableFormDate}
       />
-      <span className="label">Đến</span>
+      <span className={inputLabelClass}>Đến</span>
       <DateInput
         value={toDate}
         minDate={fromDate}
         onChange={(date) => {
           onChange?.([fromDate, date]);
         }}
-        className="date-picker"
-        format={dateFormat}
+        className="min-w-[160px] flex-1"
+        dateFormat={dateFormat}
         disabled={disableToDate}
       />
     </div>

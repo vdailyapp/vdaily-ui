@@ -2,6 +2,8 @@ import React, { ComponentProps } from 'react';
 import { DatePicker } from 'antd';
 import dayjs from 'dayjs';
 import { InputProps } from '../Input.type';
+import { cn } from '../../utils';
+import { antdDatePickerClass } from '../inputStyles';
 
 export type DateInputProps = Omit<ComponentProps<typeof DatePicker>, 'value' | 'onChange' | 'maxDate' | 'minDate'> & {
   dateFormat?: string;
@@ -20,13 +22,12 @@ export const DateInput: React.FC<DateInputProps> = ({
 }) => {
   return (
     <DatePicker
-      size="large"
-      className={className}
+      className={cn(antdDatePickerClass, className)}
       value={value ? dayjs(value, dateFormat) : null}
-      onChange={(value) => {
-        onChange?.(dayjs(value).format(dateFormat));
+      onChange={(date) => {
+        onChange?.(date ? date.format(dateFormat) : '');
       }}
-      format={(value) => (value ? dayjs(value).format(dateFormat) : '')}
+      format={dateFormat}
       maxDate={maxDate ? dayjs(maxDate, dateFormat) : undefined}
       minDate={minDate ? dayjs(minDate, dateFormat) : undefined}
       {...props}

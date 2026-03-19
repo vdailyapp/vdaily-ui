@@ -1,3 +1,5 @@
+@import 'react-virtualized/styles.css';
+
 @layer tailwind-base, antd;
 
 @layer tailwind-base {
@@ -5,8 +7,6 @@
 }
 @tailwind components;
 @tailwind utilities;
-
-@import 'react-virtualized/styles.css';
 
 @layer base {
   :root {
