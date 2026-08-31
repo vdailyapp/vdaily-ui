@@ -13,6 +13,7 @@ import tailwindcss from 'tailwindcss';
 import autoprefixer from 'autoprefixer';
 import esbuild from 'rollup-plugin-esbuild';
 import { optimizeLodashImports } from '@optimize-lodash/rollup-plugin';
+import { visualizer } from 'rollup-plugin-visualizer';
 
 const packageJson = JSON.parse(readFileSync('./package.json'));
 
@@ -21,17 +22,23 @@ export default defineConfig([
     input: './src/index.ts',
     output: [
       {
-        file: packageJson.main,
+        dir: 'dist',
         format: 'cjs',
         exports: 'named',
         sourcemap: true,
+        preserveModules: true,
+        preserveModulesRoot: 'src',
+        entryFileNames: '[name].cjs',
       },
       {
-        file: packageJson.module,
+        dir: 'dist',
         format: 'es',
         exports: 'named',
         sourcemap: true,
-      }
+        preserveModules: true,
+        preserveModulesRoot: 'src',
+        entryFileNames: '[name].mjs',
+      },
     ],
     plugins: [
       esbuild({ minify: false, sourceMap: true, target: 'es2015' }),
@@ -47,6 +54,7 @@ export default defineConfig([
       }),
       terser(),
       optimizeLodashImports(),
+      visualizer(),
     ],
   },
   {

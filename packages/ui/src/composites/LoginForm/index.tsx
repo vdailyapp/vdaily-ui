@@ -1,4 +1,5 @@
-import { Card, Form, FormSchema, FormType } from '@/components';
+import { Card } from '@/components/Card';
+import { Form, FormSchema, FormType } from '@/components/Form';
 
 export type FormValue = {
   username: string;
