@@ -50,9 +50,9 @@ if (!bumpArg) {
   process.exit(1);
 }
 
-const status = execSync('git status --porcelain').toString().trim();
+const status = execSync('git status --porcelain --untracked-files=no').toString().trim();
 if (status) {
-  console.error('Working tree is not clean. Commit or stash changes before releasing.');
+  console.error('Working tree has uncommitted changes to tracked files. Commit or stash before releasing.');
   process.exit(1);
 }
 
