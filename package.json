@@ -9,7 +9,8 @@
     "type-check": "turbo type-check",
     "clean": "turbo clean",
     "format": "prettier --write \"**/*.{ts,tsx,md}\"",
-    "build:ui": "turbo build --filter=@vdailyapp/ui --filter=@vdailyapp/utils"
+    "build:ui": "turbo build --filter=@vdailyapp/ui --filter=@vdailyapp/utils",
+    "release": "node scripts/release.mjs"
   },
   "devDependencies": {
     "prettier": "^3.4.2",
