@@ -32,6 +32,20 @@ const config: StorybookConfig = {
     name: getAbsolutePath('@storybook/nextjs'),
     options: {},
   },
+
+  // @storybook/nextjs swaps React for the React 19 build bundled with Next.js.
+  // The packages support React 18, so use the installed version instead.
+  webpackFinal: (config) => {
+    const alias = config.resolve?.alias as Record<string, unknown> | undefined;
+    for (const name of Object.keys(alias ?? {})) {
+      if (/^react(-dom)?(\$|\/|$)/.test(name)) delete alias![name];
+    }
+    Object.assign(alias ?? {}, {
+      react: dirname(require.resolve('react/package.json')),
+      'react-dom': dirname(require.resolve('react-dom/package.json')),
+    });
+    return config;
+  },
 };
 export default config;
 

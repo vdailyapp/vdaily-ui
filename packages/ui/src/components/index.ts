@@ -27,6 +27,7 @@ export * from './EChart';
 export * from './Dropdown';
 export * from './DynamicWidth';
 export * from './FloatableResizableBox';
+export * from './FloatingButton';
 export * from './Pagination';
 export * from './Toast';
 export * from './Menu';
