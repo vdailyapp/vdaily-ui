@@ -1,0 +1,1219 @@
+{
+  "access": {
+    "label": "Quyền truy cập",
+    "category": "toolbar",
+    "keywords": [
+      "access",
+      "truy cập",
+      "chìa khoá",
+      "vào xem",
+      "mở quyền"
+    ]
+  },
+  "agent-add": {
+    "label": "Thêm Agent mới",
+    "category": "navigation",
+    "keywords": [
+      "agent",
+      "add",
+      "thêm agent",
+      "tạo trợ lý",
+      "mời agent"
+    ]
+  },
+  "agent-analyst": {
+    "label": "Agent Analyst",
+    "category": "members",
+    "keywords": [
+      "analyst",
+      "phân tích",
+      "số liệu",
+      "tiến độ",
+      "biểu đồ"
+    ]
+  },
+  "agent-archivist": {
+    "label": "Agent Archivist",
+    "category": "members",
+    "keywords": [
+      "archivist",
+      "lưu trữ",
+      "tổng hợp",
+      "quét tài liệu",
+      "điều phối file"
+    ]
+  },
+  "agent-memory": {
+    "label": "Bộ nhớ Agent",
+    "category": "members",
+    "keywords": [
+      "memory",
+      "bộ nhớ",
+      "ngữ cảnh",
+      "tri thức agent",
+      "ký ức"
+    ]
+  },
+  "agent-profile": {
+    "label": "Hồ sơ Agent",
+    "category": "members",
+    "keywords": [
+      "profile",
+      "hồ sơ agent",
+      "thông tin agent",
+      "chi tiết"
+    ]
+  },
+  "agent-scribe": {
+    "label": "Agent Scribe",
+    "category": "members",
+    "keywords": [
+      "scribe",
+      "thư ký",
+      "ghi chép",
+      "biên bản họp",
+      "tóm tắt"
+    ]
+  },
+  "agent": {
+    "label": "Agent AI (Chung)",
+    "category": "members",
+    "keywords": [
+      "agent",
+      "trợ lý",
+      "đồng nghiệp ai",
+      "máy",
+      "thành viên ảo"
+    ]
+  },
+  "alert-circle": {
+    "label": "Cảnh báo lỗi",
+    "category": "general",
+    "keywords": [
+      "alert circle",
+      "lỗi",
+      "cảnh báo tròn",
+      "sự cố",
+      "báo lỗi"
+    ]
+  },
+  "alert-triangle": {
+    "label": "Cảnh báo nguy hiểm",
+    "category": "general",
+    "keywords": [
+      "alert triangle",
+      "cảnh báo",
+      "nguy hiểm",
+      "lưu tâm",
+      "chú ý"
+    ]
+  },
+  "approve": {
+    "label": "Chấp thuận / Phê duyệt",
+    "category": "actions",
+    "keywords": [
+      "approve",
+      "duyệt",
+      "đồng ý",
+      "chấp thuận",
+      "xác nhận"
+    ]
+  },
+  "archive": {
+    "label": "Kho lưu trữ",
+    "category": "objects",
+    "keywords": [
+      "archive",
+      "lưu trữ",
+      "kho",
+      "đóng gói",
+      "cất"
+    ]
+  },
+  "arrow-down": {
+    "label": "Điều hướng xuống",
+    "category": "general",
+    "keywords": [
+      "arrow down",
+      "hướng xuống",
+      "kéo xuống",
+      "chuyển xuống"
+    ]
+  },
+  "arrow-left": {
+    "label": "Điều hướng trái",
+    "category": "general",
+    "keywords": [
+      "arrow left",
+      "hướng trái",
+      "sang trái",
+      "lùi lại"
+    ]
+  },
+  "arrow-right": {
+    "label": "Điều hướng phải",
+    "category": "general",
+    "keywords": [
+      "arrow right",
+      "hướng phải",
+      "sang phải",
+      "đi tiếp"
+    ]
+  },
+  "arrow-up": {
+    "label": "Điều hướng lên",
+    "category": "general",
+    "keywords": [
+      "arrow up",
+      "hướng lên",
+      "chuyển lên",
+      "đẩy lên"
+    ]
+  },
+  "ask-agent": {
+    "label": "Hỏi Agent",
+    "category": "actions",
+    "keywords": [
+      "ask",
+      "hỏi agent",
+      "tham vấn",
+      "giải thích",
+      "tra cứu"
+    ]
+  },
+  "assign-to-agent": {
+    "label": "Giao cho Agent",
+    "category": "actions",
+    "keywords": [
+      "assign",
+      "giao việc",
+      "giao agent",
+      "uỷ quyền",
+      "phân bổ"
+    ]
+  },
+  "attachment": {
+    "label": "Đính kèm tệp",
+    "category": "general",
+    "keywords": [
+      "attachment",
+      "kẹp ghim",
+      "đính kèm",
+      "file gửi kèm",
+      "gắn tệp"
+    ]
+  },
+  "bell": {
+    "label": "Chuông thông báo",
+    "category": "general",
+    "keywords": [
+      "bell",
+      "chuông",
+      "thông báo",
+      "nhắc nhở",
+      "tin mới"
+    ]
+  },
+  "bookmark": {
+    "label": "Đánh dấu trang",
+    "category": "objects",
+    "keywords": [
+      "bookmark",
+      "đánh dấu",
+      "lưu lại",
+      "yêu thích",
+      "ghim đọc"
+    ]
+  },
+  "calendar": {
+    "label": "Lịch biểu",
+    "category": "objects",
+    "keywords": [
+      "calendar",
+      "lịch",
+      "ngày tháng",
+      "hẹn",
+      "sự kiện"
+    ]
+  },
+  "call-end": {
+    "label": "Kết thúc cuộc gọi",
+    "category": "meeting",
+    "keywords": [
+      "call end",
+      "gác máy",
+      "rời họp",
+      "kết thúc",
+      "ngắt máy"
+    ]
+  },
+  "check": {
+    "label": "Đã chọn / Hoàn thành",
+    "category": "general",
+    "keywords": [
+      "check",
+      "hoàn thành",
+      "xong",
+      "chọn",
+      "tích"
+    ]
+  },
+  "chevron-down": {
+    "label": "Mũi tên xuống",
+    "category": "general",
+    "keywords": [
+      "chevron down",
+      "mũi tên xuống",
+      "mở ra",
+      "xổ xuống",
+      "dưới"
+    ]
+  },
+  "chevron-left": {
+    "label": "Mũi tên trái",
+    "category": "general",
+    "keywords": [
+      "chevron left",
+      "mũi tên trái",
+      "quay lại",
+      "lùi",
+      "trái"
+    ]
+  },
+  "chevron-right": {
+    "label": "Mũi tên phải",
+    "category": "general",
+    "keywords": [
+      "chevron right",
+      "mũi tên phải",
+      "tiến tới",
+      "tiếp theo",
+      "phải"
+    ]
+  },
+  "chevron-up": {
+    "label": "Mũi tên lên",
+    "category": "general",
+    "keywords": [
+      "chevron up",
+      "mũi tên lên",
+      "cuộn lên",
+      "thu vào",
+      "lên"
+    ]
+  },
+  "citation": {
+    "label": "Trích dẫn nguồn",
+    "category": "actions",
+    "keywords": [
+      "citation",
+      "trích dẫn",
+      "nguồn gốc",
+      "tham chiếu",
+      "chứng dẫn"
+    ]
+  },
+  "clipboard": {
+    "label": "Bảng ghi / Kẹp tài liệu",
+    "category": "objects",
+    "keywords": [
+      "clipboard",
+      "bảng kẹp",
+      "phiếu theo dõi",
+      "khảo sát"
+    ]
+  },
+  "close": {
+    "label": "Đóng / Huỷ",
+    "category": "general",
+    "keywords": [
+      "close",
+      "đóng",
+      "tắt",
+      "huỷ",
+      "xoá bỏ"
+    ]
+  },
+  "copy": {
+    "label": "Sao chép",
+    "category": "general",
+    "keywords": [
+      "copy",
+      "sao chép",
+      "nhân bản",
+      "lấy bản sao",
+      "chép"
+    ]
+  },
+  "decision": {
+    "label": "Quyết định chốt",
+    "category": "objects",
+    "keywords": [
+      "decision",
+      "quyết định",
+      "nghị quyết",
+      "chốt phương án",
+      "kết luận"
+    ]
+  },
+  "diff": {
+    "label": "So sánh thay đổi (Diff)",
+    "category": "actions",
+    "keywords": [
+      "diff",
+      "so sánh",
+      "khác biệt",
+      "thay đổi",
+      "so chiếu"
+    ]
+  },
+  "document": {
+    "label": "Tài liệu",
+    "category": "navigation",
+    "keywords": [
+      "document",
+      "tài liệu",
+      "văn bản",
+      "hồ sơ",
+      "trang"
+    ]
+  },
+  "dot": {
+    "label": "Chấm chỉ báo",
+    "category": "status",
+    "keywords": [
+      "dot",
+      "chấm",
+      "chỉ báo",
+      "thông báo",
+      "điểm nhấn"
+    ]
+  },
+  "download": {
+    "label": "Tải về",
+    "category": "general",
+    "keywords": [
+      "download",
+      "tải về",
+      "lưu máy",
+      "kết xuất về",
+      "lấy file"
+    ]
+  },
+  "drag-handle": {
+    "label": "Kéo thả vị trí",
+    "category": "toolbar",
+    "keywords": [
+      "drag handle",
+      "kéo thả",
+      "di chuyển",
+      "nắm kéo",
+      "sắp đặt"
+    ]
+  },
+  "edit": {
+    "label": "Chỉnh sửa",
+    "category": "actions",
+    "keywords": [
+      "edit",
+      "sửa",
+      "cập nhật",
+      "viết lại",
+      "thay đổi"
+    ]
+  },
+  "export": {
+    "label": "Xuất dữ liệu",
+    "category": "toolbar",
+    "keywords": [
+      "export",
+      "xuất file",
+      "tải ra",
+      "chia sẻ ngoài",
+      "kết xuất"
+    ]
+  },
+  "external-link": {
+    "label": "Mở trang ngoài",
+    "category": "general",
+    "keywords": [
+      "external link",
+      "mở tab mới",
+      "liên kết ngoài",
+      "sang web khác"
+    ]
+  },
+  "eye-off": {
+    "label": "Ẩn đi",
+    "category": "general",
+    "keywords": [
+      "eye off",
+      "ẩn",
+      "che giấu",
+      "khoá xem",
+      "kín đáo"
+    ]
+  },
+  "eye": {
+    "label": "Hiển thị",
+    "category": "general",
+    "keywords": [
+      "eye",
+      "xem",
+      "hiển thị",
+      "mở khoá xem",
+      "nhìn thấy"
+    ]
+  },
+  "file": {
+    "label": "Tệp tin",
+    "category": "objects",
+    "keywords": [
+      "file",
+      "tệp",
+      "tập tin",
+      "dữ liệu",
+      "văn bản"
+    ]
+  },
+  "filter": {
+    "label": "Bộ lọc",
+    "category": "toolbar",
+    "keywords": [
+      "filter",
+      "bộ lọc",
+      "lọc dữ liệu",
+      "tiêu chí",
+      "chọn lọc"
+    ]
+  },
+  "folder": {
+    "label": "Thư mục",
+    "category": "objects",
+    "keywords": [
+      "folder",
+      "thư mục",
+      "ngăn kéo",
+      "phân loại",
+      "kho"
+    ]
+  },
+  "history": {
+    "label": "Lịch sử thay đổi",
+    "category": "objects",
+    "keywords": [
+      "history",
+      "lịch sử",
+      "nhật ký",
+      "dòng thời gian",
+      "trước đây"
+    ]
+  },
+  "home": {
+    "label": "Trang chủ / Tổng quan",
+    "category": "navigation",
+    "keywords": [
+      "home",
+      "tổng quan",
+      "trang chủ",
+      "bảng tin",
+      "dashboard"
+    ]
+  },
+  "info": {
+    "label": "Thông tin trợ giúp",
+    "category": "general",
+    "keywords": [
+      "info",
+      "thông tin",
+      "hướng dẫn",
+      "chi tiết",
+      "giải thích"
+    ]
+  },
+  "jump-to-source": {
+    "label": "Nhảy tới nguồn",
+    "category": "actions",
+    "keywords": [
+      "jump",
+      "source",
+      "nhảy tới nguồn",
+      "vị trí gốc",
+      "chuyển đến"
+    ]
+  },
+  "keyboard": {
+    "label": "Phím tắt bàn phím",
+    "category": "general",
+    "keywords": [
+      "keyboard",
+      "bàn phím",
+      "phím tắt",
+      "gõ",
+      "tổ hợp phím"
+    ]
+  },
+  "knowledge-map": {
+    "label": "Bản đồ tri thức",
+    "category": "navigation",
+    "keywords": [
+      "knowledge",
+      "map",
+      "bản đồ tri thức",
+      "sơ đồ",
+      "liên kết",
+      "node"
+    ]
+  },
+  "link": {
+    "label": "Liên kết",
+    "category": "objects",
+    "keywords": [
+      "link",
+      "đường dẫn",
+      "liên kết",
+      "kết nối",
+      "url"
+    ]
+  },
+  "loader": {
+    "label": "Đang tải",
+    "category": "status",
+    "keywords": [
+      "loader",
+      "loading",
+      "đang tải",
+      "xoay",
+      "chờ tải"
+    ]
+  },
+  "lock": {
+    "label": "Khoá bảo mật",
+    "category": "general",
+    "keywords": [
+      "lock",
+      "khoá",
+      "bảo mật",
+      "an toàn",
+      "giới hạn"
+    ]
+  },
+  "meeting": {
+    "label": "Cuộc họp",
+    "category": "navigation",
+    "keywords": [
+      "meeting",
+      "họp",
+      "cuộc họp",
+      "hội nghị",
+      "trao đổi"
+    ]
+  },
+  "members": {
+    "label": "Đội ngũ (Người & Agent)",
+    "category": "members",
+    "keywords": [
+      "members",
+      "thành viên",
+      "đội ngũ",
+      "nhóm",
+      "cộng tác",
+      "team"
+    ]
+  },
+  "message-square": {
+    "label": "Bình luận / Khung chat",
+    "category": "general",
+    "keywords": [
+      "message square",
+      "bình luận",
+      "ý kiến",
+      "thảo luận",
+      "hộp tin"
+    ]
+  },
+  "message": {
+    "label": "Tin nhắn hội thoại",
+    "category": "general",
+    "keywords": [
+      "message",
+      "tin nhắn",
+      "chat",
+      "trò chuyện",
+      "tin thoại"
+    ]
+  },
+  "mic-off": {
+    "label": "Tắt Micro",
+    "category": "meeting",
+    "keywords": [
+      "mic off",
+      "tắt tiếng",
+      "im lặng",
+      "mute",
+      "khoá mic"
+    ]
+  },
+  "mic": {
+    "label": "Bật Micro",
+    "category": "meeting",
+    "keywords": [
+      "mic",
+      "micro",
+      "thu âm",
+      "nói",
+      "tiếng"
+    ]
+  },
+  "minus": {
+    "label": "Dấu trừ / Thu bớt",
+    "category": "general",
+    "keywords": [
+      "minus",
+      "trừ",
+      "giảm",
+      "bớt",
+      "thu nhỏ"
+    ]
+  },
+  "moon": {
+    "label": "Chế độ Tối",
+    "category": "general",
+    "keywords": [
+      "moon",
+      "tối",
+      "ban đêm",
+      "chế độ tối",
+      "mặt trăng"
+    ]
+  },
+  "more-horizontal": {
+    "label": "Thêm tuỳ chọn",
+    "category": "toolbar",
+    "keywords": [
+      "more",
+      "ba chấm",
+      "thêm lựa chọn",
+      "menu phụ",
+      "mở rộng"
+    ]
+  },
+  "note": {
+    "label": "Ghi chú",
+    "category": "objects",
+    "keywords": [
+      "note",
+      "ghi chú",
+      "lưu ý",
+      "nháp",
+      "sổ tay"
+    ]
+  },
+  "orphan-node": {
+    "label": "Node mồ côi (Tách rời)",
+    "category": "objects",
+    "keywords": [
+      "orphan",
+      "node mồ côi",
+      "tách rời",
+      "thiếu liên kết",
+      "đơn độc"
+    ]
+  },
+  "panel-toggle": {
+    "label": "Đóng/Mở khung phụ",
+    "category": "toolbar",
+    "keywords": [
+      "panel",
+      "khung phụ",
+      "bảng chi tiết",
+      "đóng mở tab",
+      "ngăn"
+    ]
+  },
+  "permission-revoke": {
+    "label": "Thu hồi quyền",
+    "category": "members",
+    "keywords": [
+      "revoke",
+      "thu hồi",
+      "huỷ quyền",
+      "cấm",
+      "chặn"
+    ]
+  },
+  "permissions": {
+    "label": "Phân quyền",
+    "category": "members",
+    "keywords": [
+      "permissions",
+      "phân quyền",
+      "vai trò",
+      "quyền hạn",
+      "bảo vệ"
+    ]
+  },
+  "person": {
+    "label": "Người dùng",
+    "category": "members",
+    "keywords": [
+      "person",
+      "người",
+      "thành viên",
+      "cá nhân",
+      "tài khoản",
+      "lead"
+    ]
+  },
+  "pin": {
+    "label": "Ghim mục",
+    "category": "toolbar",
+    "keywords": [
+      "pin",
+      "ghim",
+      "đính kèm",
+      "cố định",
+      "đưa lên đầu"
+    ]
+  },
+  "plan": {
+    "label": "Kế hoạch các bước",
+    "category": "actions",
+    "keywords": [
+      "plan",
+      "kế hoạch",
+      "lộ trình",
+      "các bước",
+      "dự định"
+    ]
+  },
+  "plus": {
+    "label": "Dấu cộng / Tạo mới",
+    "category": "general",
+    "keywords": [
+      "plus",
+      "cộng",
+      "thêm mới",
+      "tạo",
+      "bổ sung"
+    ]
+  },
+  "record": {
+    "label": "Ghi âm / Ghi hình cuộc họp",
+    "category": "meeting",
+    "keywords": [
+      "record",
+      "thu âm",
+      "ghi lại",
+      "bản thu",
+      "ghi hình"
+    ]
+  },
+  "refresh": {
+    "label": "Làm mới",
+    "category": "general",
+    "keywords": [
+      "refresh",
+      "làm mới",
+      "tải lại",
+      "cập nhật lại",
+      "đồng bộ"
+    ]
+  },
+  "reject": {
+    "label": "Từ chối / Trả lại",
+    "category": "actions",
+    "keywords": [
+      "reject",
+      "từ chối",
+      "trả lại",
+      "bác bỏ",
+      "yêu cầu sửa"
+    ]
+  },
+  "review-queue": {
+    "label": "Hàng chờ duyệt",
+    "category": "navigation",
+    "keywords": [
+      "review",
+      "queue",
+      "chờ duyệt",
+      "hàng đợi",
+      "kiểm duyệt"
+    ]
+  },
+  "screen-share": {
+    "label": "Chia sẻ màn hình",
+    "category": "meeting",
+    "keywords": [
+      "screen share",
+      "chia sẻ màn hình",
+      "trình chiếu",
+      "chia sẻ",
+      "phát hình"
+    ]
+  },
+  "search": {
+    "label": "Tìm kiếm",
+    "category": "toolbar",
+    "keywords": [
+      "search",
+      "tìm kiếm",
+      "tra cứu",
+      "soi",
+      "lọc tìm"
+    ]
+  },
+  "send": {
+    "label": "Gửi tin nhắn / Lệnh",
+    "category": "general",
+    "keywords": [
+      "send",
+      "gửi",
+      "phát lệnh",
+      "chuyển đi",
+      "đăng"
+    ]
+  },
+  "settings": {
+    "label": "Cài đặt hệ thống",
+    "category": "navigation",
+    "keywords": [
+      "settings",
+      "cài đặt",
+      "thiết lập",
+      "cấu hình",
+      "tuỳ chọn"
+    ]
+  },
+  "share": {
+    "label": "Chia sẻ",
+    "category": "general",
+    "keywords": [
+      "share",
+      "chia sẻ",
+      "gửi bạn bè",
+      "lan toả",
+      "liên kết ngoài"
+    ]
+  },
+  "sidebar-toggle": {
+    "label": "Đóng/Mở thanh bên",
+    "category": "toolbar",
+    "keywords": [
+      "sidebar",
+      "thanh bên",
+      "thu gọn",
+      "mở rộng menu",
+      "ngăn kéo"
+    ]
+  },
+  "skip": {
+    "label": "Bỏ qua",
+    "category": "actions",
+    "keywords": [
+      "skip",
+      "bỏ qua",
+      "chuyển tiếp",
+      "để sau",
+      "qua bước"
+    ]
+  },
+  "sort": {
+    "label": "Sắp xếp",
+    "category": "toolbar",
+    "keywords": [
+      "sort",
+      "sắp xếp",
+      "thứ tự",
+      "tăng giảm",
+      "phân loại"
+    ]
+  },
+  "split-view": {
+    "label": "Chia đôi khung nhìn",
+    "category": "toolbar",
+    "keywords": [
+      "split view",
+      "chia đôi",
+      "song song",
+      "hai màn hình",
+      "đối chiếu"
+    ]
+  },
+  "state-approved": {
+    "label": "Trạng thái: Đã duyệt",
+    "category": "state",
+    "keywords": [
+      "approved",
+      "đã duyệt",
+      "chính thức",
+      "hoàn thành",
+      "chấp thuận"
+    ]
+  },
+  "state-conflict": {
+    "label": "Trạng thái: Mâu thuẫn",
+    "category": "state",
+    "keywords": [
+      "conflict",
+      "mâu thuẫn",
+      "xung đột",
+      "bất đồng",
+      "va chạm"
+    ]
+  },
+  "state-draft": {
+    "label": "Trạng thái: Dự thảo",
+    "category": "state",
+    "keywords": [
+      "draft",
+      "dự thảo",
+      "tạm thời",
+      "chưa duyệt",
+      "nháp"
+    ]
+  },
+  "state-stale": {
+    "label": "Trạng thái: Đã cũ / Hết hạn",
+    "category": "state",
+    "keywords": [
+      "stale",
+      "đã cũ",
+      "lỗi thời",
+      "cần cập nhật",
+      "hết hạn"
+    ]
+  },
+  "status-idle": {
+    "label": "Đang rảnh / Chờ lệnh",
+    "category": "status",
+    "keywords": [
+      "idle",
+      "rảnh rỗi",
+      "chờ việc",
+      "sẵn sàng",
+      "nghỉ"
+    ]
+  },
+  "status-pending": {
+    "label": "Đang chờ duyệt",
+    "category": "status",
+    "keywords": [
+      "pending",
+      "chờ xử lý",
+      "chờ duyệt",
+      "treo",
+      "tạm hoãn"
+    ]
+  },
+  "status-working": {
+    "label": "Đang xử lý / Hoạt động",
+    "category": "status",
+    "keywords": [
+      "working",
+      "đang làm",
+      "hoạt động",
+      "tiến hành",
+      "chạy"
+    ]
+  },
+  "step-done": {
+    "label": "Bước hoàn thành",
+    "category": "status",
+    "keywords": [
+      "step",
+      "done",
+      "bước xong",
+      "hoàn tất bước",
+      "thành công"
+    ]
+  },
+  "step-running": {
+    "label": "Bước đang chạy",
+    "category": "status",
+    "keywords": [
+      "step",
+      "running",
+      "bước hiện tại",
+      "đang thực thi",
+      "tiến trình"
+    ]
+  },
+  "step-todo": {
+    "label": "Bước chưa làm",
+    "category": "status",
+    "keywords": [
+      "step",
+      "todo",
+      "bước kế tiếp",
+      "chưa chạy",
+      "dự kiến"
+    ]
+  },
+  "sun": {
+    "label": "Chế độ Sáng",
+    "category": "general",
+    "keywords": [
+      "sun",
+      "sáng",
+      "ban ngày",
+      "chế độ sáng",
+      "mặt trời"
+    ]
+  },
+  "tag": {
+    "label": "Thẻ phân loại",
+    "category": "objects",
+    "keywords": [
+      "tag",
+      "nhãn",
+      "thẻ",
+      "đánh dấu",
+      "từ khoá"
+    ]
+  },
+  "task-new": {
+    "label": "Thêm công việc mới",
+    "category": "navigation",
+    "keywords": [
+      "task",
+      "new",
+      "việc mới",
+      "tạo việc",
+      "thêm nhiệm vụ"
+    ]
+  },
+  "tasks": {
+    "label": "Danh sách công việc",
+    "category": "navigation",
+    "keywords": [
+      "tasks",
+      "công việc",
+      "nhiệm vụ",
+      "việc cần làm",
+      "todo"
+    ]
+  },
+  "team": {
+    "label": "Không gian nhóm / Đội ngũ",
+    "category": "navigation",
+    "keywords": [
+      "team",
+      "nhóm",
+      "đội ngũ",
+      "không gian",
+      "tổ chức"
+    ]
+  },
+  "timestamp": {
+    "label": "Mốc thời gian",
+    "category": "actions",
+    "keywords": [
+      "timestamp",
+      "thời điểm",
+      "mốc giờ",
+      "phút giây",
+      "ghi nhận"
+    ]
+  },
+  "transcript": {
+    "label": "Bản ghi lời thoại",
+    "category": "objects",
+    "keywords": [
+      "transcript",
+      "biên bản thoại",
+      "lời thoại",
+      "bản ghi",
+      "phát biểu"
+    ]
+  },
+  "trash": {
+    "label": "Thùng rác / Xoá",
+    "category": "general",
+    "keywords": [
+      "trash",
+      "thùng rác",
+      "xoá bỏ",
+      "vứt",
+      "huỷ bỏ"
+    ]
+  },
+  "undo": {
+    "label": "Hoàn tác",
+    "category": "general",
+    "keywords": [
+      "undo",
+      "hoàn tác",
+      "làm lại",
+      "quay về trước",
+      "huỷ thao tác"
+    ]
+  },
+  "upload": {
+    "label": "Tải lên",
+    "category": "general",
+    "keywords": [
+      "upload",
+      "tải lên",
+      "đăng tải",
+      "nạp file",
+      "gửi lên"
+    ]
+  },
+  "video-off": {
+    "label": "Tắt Video",
+    "category": "meeting",
+    "keywords": [
+      "video off",
+      "tắt cam",
+      "không hình",
+      "khoá camera",
+      "ẩn hình"
+    ]
+  },
+  "video": {
+    "label": "Bật Video",
+    "category": "meeting",
+    "keywords": [
+      "video",
+      "camera",
+      "hình ảnh",
+      "quay phim",
+      "ghi hình"
+    ]
+  },
+  "view-board": {
+    "label": "Dạng bảng (Kanban)",
+    "category": "toolbar",
+    "keywords": [
+      "view board",
+      "kanban",
+      "dạng cột",
+      "thẻ",
+      "bảng việc"
+    ]
+  },
+  "view-list": {
+    "label": "Dạng danh sách",
+    "category": "toolbar",
+    "keywords": [
+      "view list",
+      "danh sách",
+      "dòng",
+      "bảng biểu",
+      "hàng dọc"
+    ]
+  },
+  "view-map": {
+    "label": "Dạng bản đồ",
+    "category": "toolbar",
+    "keywords": [
+      "view map",
+      "bản đồ",
+      "sơ đồ mạng",
+      "không gian",
+      "đồ thị"
+    ]
+  }
+}
