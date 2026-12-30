@@ -1,6 +1,6 @@
 {
   "name": "vdaily-ui",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "private": true,
   "description": "Monorepo of the VDaily React UI packages",
   "license": "MIT",
