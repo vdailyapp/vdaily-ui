@@ -7,6 +7,8 @@ This document provides essential information for AI agents working on the VDaily
 - **Monorepo**: Turborepo + pnpm 8.15.6.
 - **Packages**:
   - `packages/ui`: Main React TypeScript component library (@vdailyapp/ui).
+  - `packages/core`: Dependency-free components and design tokens (@vdailyapp/core), built with Bun.
+  - `packages/icons`: SVG icons for React and React Native (@vdailyapp/icons), built with Bun.
   - `packages/utils`: Shared utility functions (@vdailyapp/utils).
   - `packages/config-*`: Shared configurations (ESLint, Prettier, Tailwind, TypeScript).
 - **Apps**:
@@ -18,7 +20,7 @@ This document provides essential information for AI agents working on the VDaily
 ### Root Commands (Turbo)
 
 - `pnpm build`: Build all packages and apps.
-- `pnpm build:ui`: Build only `@vdailyapp/ui` and `@vdailyapp/utils`.
+- `pnpm build:packages`: Build every package, without the apps.
 - `pnpm dev`: Start all development servers.
 - `pnpm lint`: Run linting across the monorepo.
 - `pnpm type-check`: Run TypeScript checks across the monorepo.
@@ -31,7 +33,7 @@ This document provides essential information for AI agents working on the VDaily
 - `pnpm test`: Run all tests using Vitest.
 - `pnpm test -t 'pattern'`: Run specific tests by name.
 - `pnpm test path/to/file.test.tsx`: Run a single test file.
-- `pnpm check-types`: Run TypeScript check.
+- `pnpm type-check`: Run TypeScript check.
 - `pnpm sync:shadcn`: Sync component exports.
 
 ## Code Style & Conventions
@@ -109,13 +111,13 @@ This document provides essential information for AI agents working on the VDaily
 
 ## Versioning
 
-- Use `./update_version.sh X.Y.Z` at the root to sync versions across all `package.json` files.
+- All packages share one version. Run the **Release** workflow in GitHub Actions; do not edit versions by hand.
 
 ## Common Pitfalls & Solutions
 
 1. **Infinite Re-renders**: Often caused by unstable object references in `useEffect` or `useMemo`. Separate `useEffect` hooks by concern.
 2. **Missing Exports**: New components MUST be exported in `packages/ui/src/components/index.ts` to be available in the library.
 3. **Tailwind Processing**: Ensure `apps` have the correct Tailwind configuration to process classes from `packages/ui`.
-4. **Type Safety**: Always run `pnpm type-check` or `pnpm check-types` before committing to catch generic or missing types.
+4. **Type Safety**: Always run `pnpm type-check` before committing to catch generic or missing types.
 5. **Asset Cleanup**: Always use `URL.revokeObjectURL` for any temporary URLs created for file previews.
 6. **Form State**: Access form state via `useFormContext()` within sub-components of a `Form`.

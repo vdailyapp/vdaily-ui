@@ -1,4 +1,4 @@
-import { readFileSync } from 'fs';
+import { readdirSync } from 'fs';
 import { defineConfig } from 'rollup';
 import resolve from '@rollup/plugin-node-resolve';
 import commonjs from '@rollup/plugin-commonjs';
@@ -15,11 +15,15 @@ import esbuild from 'rollup-plugin-esbuild';
 import { optimizeLodashImports } from '@optimize-lodash/rollup-plugin';
 import { visualizer } from 'rollup-plugin-visualizer';
 
-const packageJson = JSON.parse(readFileSync('./package.json'));
+// Index files that only re-export are dropped by Rollup unless they are entries.
+// The `./components/*` export needs one per component.
+const componentEntries = readdirSync('./src/components', { recursive: true })
+  .filter((file) => /^[^/]+\/index\.tsx?$/.test(file))
+  .map((file) => `./src/components/${file}`);
 
 export default defineConfig([
   {
-    input: './src/index.ts',
+    input: ['./src/index.ts', ...componentEntries],
     output: [
       {
         dir: 'dist',

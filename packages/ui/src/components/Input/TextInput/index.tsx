@@ -4,8 +4,10 @@ import { cn } from '../../utils';
 import { InputProps } from '../Input.type';
 import { baseInputClass } from '../inputStyles';
 
-export type TextInputProps = React.DetailedHTMLProps<React.InputHTMLAttributes<HTMLInputElement>, HTMLInputElement> &
-  InputProps<string>;
+export type TextInputProps = Omit<React.ComponentPropsWithRef<'input'>, 'value' | 'onChange'> & {
+  value?: string | number;
+  onChange?: InputProps<string>['onChange'];
+};
 
 export const TextInput: React.FC<TextInputProps> = ({ value, onChange, className, disabled, ...props }) => {
   return (

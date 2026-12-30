@@ -1,7 +1,6 @@
 import React from 'react';
 import { format, startOfMonth, endOfMonth, isWithinInterval } from 'date-fns';
 import { ViewProps, CalendarEvent } from './Calendar.types';
-import { cn } from '../utils';
 
 export const AgendaView: React.FC<ViewProps> = ({ date, events, onEventClick, renderEvent }) => {
   const monthStart = startOfMonth(date);

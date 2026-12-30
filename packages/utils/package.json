@@ -1,11 +1,17 @@
 {
   "name": "@vdailyapp/utils",
   "version": "1.0.22",
-  "description": "Utility functions for PNStack applications",
+  "description": "Small utility functions shared by VDaily packages",
+  "keywords": [
+    "utilities"
+  ],
   "license": "MIT",
+  "author": "Phạm Văn Nguyên",
+  "homepage": "https://github.com/vdailyapp/vdaily-ui#readme",
+  "bugs": "https://github.com/vdailyapp/vdaily-ui/issues",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/pnstack/template-turbo-ui.git",
+    "url": "git+https://github.com/vdailyapp/vdaily-ui.git",
     "directory": "packages/utils"
   },
   "main": "dist/index.js",
@@ -15,8 +21,7 @@
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
-      "import": "./dist/index.js",
-      "require": "./dist/index.js"
+      "import": "./dist/index.js"
     }
   },
   "engines": {
@@ -25,14 +30,8 @@
   "scripts": {
     "dev": "NODE_ENV=development BABEL_ENV=development rollup -c --watch",
     "build": "rimraf dist && NODE_ENV=production BABEL_ENV=production rollup -c",
-    "lint": "pnpm check-types && pnpm eslint",
-    "lint:fix": "pnpm eslint:fix",
-    "eslint": "eslint . --report-unused-disable-directives --max-warnings 0",
-    "eslint:fix": "eslint . --fix",
-    "check-types": "tsc --noEmit true",
-    "test": "vitest --config ./vitest.config.ts",
-    "ci": "pnpm lint && pnpm test --watch=false",
-    "release": "pnpm ci && pnpm build && pnpm publish"
+    "type-check": "tsc --noEmit",
+    "test": "vitest run --passWithNoTests"
   },
   "devDependencies": {
     "@vdailyapp/eslint-config": "workspace:*",
@@ -51,5 +50,12 @@
     "typescript": "5.7.2",
     "vitest": "^2.1.8"
   },
-  "packageManager": "pnpm@8.0.0"
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
 }

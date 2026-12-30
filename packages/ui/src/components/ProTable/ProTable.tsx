@@ -91,7 +91,7 @@ const setByPath = <TData,>(obj: TData, path: string, value: unknown): TData => {
 const getColumnField = <TData,>(column: Column<TData, unknown>): string | undefined => {
   const meta = column.columnDef.meta as ProTableColumnMeta<TData> | undefined;
   if (meta?.field) return meta.field;
-  const accessorKey = column.columnDef.accessorKey;
+  const accessorKey = 'accessorKey' in column.columnDef ? column.columnDef.accessorKey : undefined;
   return typeof accessorKey === 'string' ? accessorKey : undefined;
 };
 
@@ -184,7 +184,7 @@ export const ProTable = <TData,>({
     return columns.map((column) => {
       const meta = column.meta as ProTableColumnMeta<TData> | undefined;
       if (meta?.filterType && !column.filterFn && meta.filterType !== 'none') {
-        return { ...column, filterFn: meta.filterType } as ProTableColumn<TData>;
+        return { ...column, filterFn: filterFns[meta.filterType] as FilterFn<TData> } as ProTableColumn<TData>;
       }
       return column;
     });
@@ -197,7 +197,7 @@ export const ProTable = <TData,>({
 
     const actionColumn: ProTableColumn<TData> = {
       id: '__actions',
-      header: rowActionsHeader ?? 'Actions',
+      header: () => rowActionsHeader ?? 'Actions',
       size: rowActionsWidth,
       enableSorting: false,
       enableColumnFilter: false,
@@ -322,7 +322,7 @@ export const ProTable = <TData,>({
     getFacetedRowModel: enableColumnFilters && !manualFiltering ? getFacetedRowModel() : undefined,
     getFacetedUniqueValues: enableColumnFilters && !manualFiltering ? getFacetedUniqueValues() : undefined,
     filterFns,
-    globalFilterFn: 'text',
+    globalFilterFn: textFilter as FilterFn<TData>,
     enableSorting,
     enableColumnFilters,
     enableGlobalFilter,

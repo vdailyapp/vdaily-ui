@@ -29,7 +29,6 @@ interface FileWithDetails {
 }
 
 const FileInput = ({
-  value,
   onChange,
   accept,
   multiple = true,
@@ -37,7 +36,6 @@ const FileInput = ({
   maxFiles,
   clearOnUpload = false,
   errorMessages,
-  ...props
 }: FileInputProps) => {
   const [files, setFiles] = useState<FileWithDetails[]>([]);
   const [errors, setErrors] = useState<string[]>([]);

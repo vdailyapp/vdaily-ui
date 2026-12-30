@@ -128,7 +128,7 @@ export function KanbanExample() {
           columns={columns}
           onCardMove={handleCardMove}
           onCardClick={handleCardClick}
-          renderCard={(card, columnId) => (
+          renderCard={(card) => (
             <div className="space-y-2">
               <div className="flex items-start justify-between">
                 <h4 className="text-sm font-semibold text-gray-900">{card.title}</h4>

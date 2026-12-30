@@ -1,6 +1,5 @@
 import React, { useEffect } from 'react';
 import {
-  Command,
   CommandDialog,
   CommandEmpty,
   CommandGroup,

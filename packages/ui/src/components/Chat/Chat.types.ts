@@ -1,4 +1,4 @@
-import { ReactNode, HTMLAttributes, FormEvent } from 'react';
+import { ReactNode, HTMLAttributes } from 'react';
 
 export interface ChatAttachment {
   id: string;

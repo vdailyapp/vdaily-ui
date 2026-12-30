@@ -4,7 +4,7 @@ import { cn } from '../utils';
 import { ImageGalleryItem } from './ImageGalleryItem';
 import type { ImageGalleryProps } from './ImageGallery.types';
 
-export const ImageGallery = memo(
+const ImageGalleryBase = memo(
   ({
     images = [],
     columns = 3,
@@ -127,7 +127,6 @@ export const ImageGallery = memo(
   },
 );
 
-ImageGallery.displayName = 'ImageGallery';
+ImageGalleryBase.displayName = 'ImageGallery';
 
-// Attach sub-component
-ImageGallery.Item = ImageGalleryItem;
+export const ImageGallery = Object.assign(ImageGalleryBase, { Item: ImageGalleryItem });

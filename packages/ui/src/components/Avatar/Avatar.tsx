@@ -96,7 +96,7 @@ export const Avatar = memo(
           src={src}
           alt={title}
           className="h-full w-full object-cover"
-          preview={enablePreview}
+          isPreview={enablePreview}
           fallback={fallback || getDefaultFallback(title)}
           aria-label={`Avatar for ${title}`}
         />

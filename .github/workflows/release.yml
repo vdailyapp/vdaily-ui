@@ -1,0 +1,42 @@
+name: Release
+
+# Raises the shared version, tags it and publishes every package to npm.
+# Needs the NPM_TOKEN secret. Rules live in https://github.com/vdailyapp/actions
+
+on:
+  workflow_dispatch:
+    inputs:
+      bump:
+        type: choice
+        options: [auto, patch, minor, major]
+        default: auto
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    uses: vdailyapp/actions/.github/workflows/release.yml@v1
+    permissions:
+      contents: write
+    with:
+      bump: ${{ inputs.bump }}
+      version-files: package.json packages/ui/package.json packages/utils/package.json packages/icons/package.json packages/core/package.json
+
+  publish:
+    needs: release
+    strategy:
+      fail-fast: false
+      matrix:
+        package: [utils, icons, core, ui]
+    uses: vdailyapp/actions/.github/workflows/publish-package.yml@v1
+    permissions:
+      contents: read
+      packages: write
+    with:
+      ecosystem: npm
+      ref: ${{ needs.release.outputs.tag }}
+      working-directory: packages/${{ matrix.package }}
+      build-command: npm install -g pnpm@8.15.6 bun@1.4.3 && pnpm install --frozen-lockfile && pnpm run build
+    secrets:
+      token: ${{ secrets.NPM_TOKEN }}

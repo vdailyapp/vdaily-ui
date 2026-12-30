@@ -45,7 +45,7 @@ const initialEdges: FlowEdge[] = [
  * Example usage of Flow component
  */
 export function FlowExample() {
-  const [nodes, setNodes] = useState<FlowNode[]>(initialNodes);
+  const [nodes] = useState<FlowNode[]>(initialNodes);
   const [edges, setEdges] = useState<FlowEdge[]>(initialEdges);
 
   const handleConnect = useCallback(

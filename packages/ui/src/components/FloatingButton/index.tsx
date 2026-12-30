@@ -1,8 +1,15 @@
 import React, { useState } from 'react';
-import { Plus, X, MessageSquare, Edit3, Settings } from 'lucide-react';
+
+export interface FloatingActionButtonProps {
+  icon: React.ReactNode;
+  onClick?: React.MouseEventHandler<HTMLButtonElement>;
+  bgColor?: string;
+  hoverBgColor?: string;
+  tooltip?: string;
+}
 
 // Main Floating Action Button (FAB) component
-const FloatingActionButton = ({ icon, onClick, bgColor = 'bg-blue-600', hoverBgColor = 'bg-blue-700', tooltip }) => {
+const FloatingActionButton = ({ icon, onClick, bgColor = 'bg-blue-600', hoverBgColor = 'hover:bg-blue-700', tooltip }: FloatingActionButtonProps) => {
   const [isHovered, setIsHovered] = useState(false);
 
   return (

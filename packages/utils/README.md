@@ -1,6 +1,6 @@
 # @vdailyapp/utils
 
-A collection of utility functions for PNStack applications.
+A collection of utility functions for VDaily packages.
 
 ## Installation
 

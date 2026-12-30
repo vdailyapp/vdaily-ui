@@ -276,8 +276,8 @@ useEffect(() => {
 ### Critical Commands
 
 ```bash
-pnpm build:ui           # Build library only
-pnpm check-types        # TypeScript validation
+pnpm build:packages     # Build every package
+pnpm type-check        # TypeScript validation
 ./update_version.sh     # Sync versions
 pnpm sync:shadcn        # Update component exports
 ```

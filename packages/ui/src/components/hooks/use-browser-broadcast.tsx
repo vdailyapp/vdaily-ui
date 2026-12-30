@@ -19,9 +19,9 @@ export const useBrowserBroadcast = (channel: string, callback?: any) => {
   const id = useUUID();
   const broadcastRef = useRef<BroadcastChannel>();
 
-  const handleOnMessage = useCallback((message) => {
+  const handleOnMessage = useCallback((message: unknown) => {
     callback?.(message);
-  }, []);
+  }, [callback]);
 
   useEffect(() => {
     broadcastRef.current = new BroadcastChannel(channel);

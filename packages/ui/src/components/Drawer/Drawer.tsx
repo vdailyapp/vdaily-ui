@@ -18,8 +18,8 @@ export const Drawer: React.FC<DrawerProps> = ({ onClose, isOpen, children, ...pr
       open={isOpen}
       footer={
         <Space>
-          <Button onClick={onClose}>Cancel</Button>
-          <Button type="primary" onClick={onClose}>
+          <Button variant="secondary" onClick={onClose}>Cancel</Button>
+          <Button variant="primary" onClick={onClose}>
             OK
           </Button>
         </Space>

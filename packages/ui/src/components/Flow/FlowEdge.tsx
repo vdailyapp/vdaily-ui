@@ -31,8 +31,6 @@ export const FlowEdge = memo<FlowEdgeComponentProps>(function FlowEdge({
   sourceY,
   targetX,
   targetY,
-  sourcePosition,
-  targetPosition,
   label,
   style = {},
   markerEnd,

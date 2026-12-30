@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { FieldValues } from 'react-hook-form';
-import { z } from 'zod';
+import type { ZodSchema } from 'zod';
 
 import { AvatarInput, Codemirror } from '../Input';
 
@@ -59,7 +59,7 @@ export const FormSchema = <T extends FieldValues>({ config, layout, className, .
   };
 
   return (
-    <Form validationSchema={schema} showSubmitButton {...props}>
+    <Form validationSchema={schema as ZodSchema<T>} {...props}>
       <div
         className={cn(
           'w-full grid',

@@ -1,5 +1,4 @@
 import React from 'react';
-import moment from 'moment';
 
 import { SelectInput } from '../SelectInput';
 import { inputLabelClass } from '../inputStyles';
@@ -58,7 +57,7 @@ export const MonthYearInput: React.FC<MonthYearInputProps> = ({
           onChange={(month) => {
             onChange?.({
               month: month,
-              year: value?.year ?? moment().year(),
+              year: value?.year ?? new Date().getFullYear(),
             });
           }}
           allowClear={false}
@@ -72,7 +71,7 @@ export const MonthYearInput: React.FC<MonthYearInputProps> = ({
         value={value?.year}
         onChange={(year) =>
           onChange?.({
-            month: value?.month ?? moment().month() + 1,
+            month: value?.month ?? new Date().getMonth() + 1,
             year: year,
           })
         }

@@ -1,6 +1,5 @@
-import { get, merge } from 'lodash';
+import { merge } from 'lodash';
 import { useMemo } from 'react';
-import { ClassValue } from 'clsx';
 
 import { theme } from '../theme';
 import { cn } from '../utils';
@@ -28,7 +27,8 @@ export const useThemeProps = <T extends BaseThemeProps>({ name, props }: UseThem
   return useMemo(() => {
     try {
       // If no theme exists for component, return original props
-      if (!theme?.[name]) {
+      const themeConfig = theme[name];
+      if (!themeConfig) {
         if (process.env.NODE_ENV !== 'production') {
           console.warn(`Theme not found for component: ${name}`);
         }
@@ -38,7 +38,6 @@ export const useThemeProps = <T extends BaseThemeProps>({ name, props }: UseThem
       const variant = props.variant || 'default';
 
       // Get theme properties with type checking
-      const themeConfig = theme[name];
       const defaultTheme = themeConfig.default;
       const variantTheme = variant !== 'default' && themeConfig.variant ? themeConfig.variant[variant] : undefined;
 

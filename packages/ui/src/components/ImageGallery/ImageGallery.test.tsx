@@ -1,4 +1,4 @@
-import { render, screen, fireEvent, waitFor } from '@testing-library/react';
+import { render, screen, fireEvent } from '@testing-library/react';
 import { ImageGallery } from './ImageGallery';
 import type { ImageItem } from './ImageGallery.types';
 import '@testing-library/jest-dom';
@@ -28,9 +28,9 @@ describe('ImageGallery Component', () => {
   it('should render images from images prop', () => {
     render(<ImageGallery images={mockImages} />);
 
-    expect(screen.getByAlt('Image 1')).toBeInTheDocument();
-    expect(screen.getByAlt('Image 2')).toBeInTheDocument();
-    expect(screen.getByAlt('Image 3')).toBeInTheDocument();
+    expect(screen.getByAltText('Image 1')).toBeInTheDocument();
+    expect(screen.getByAltText('Image 2')).toBeInTheDocument();
+    expect(screen.getByAltText('Image 3')).toBeInTheDocument();
   });
 
   it('should render with custom columns', () => {
@@ -57,10 +57,10 @@ describe('ImageGallery Component', () => {
   });
 
   it('should call onImageClick when image is clicked', () => {
-    const handleClick = jest.fn();
+    const handleClick = vi.fn();
     render(<ImageGallery images={mockImages} onImageClick={handleClick} />);
 
-    const firstImage = screen.getByAlt('Image 1');
+    const firstImage = screen.getByAltText('Image 1');
     fireEvent.click(firstImage);
 
     expect(handleClick).toHaveBeenCalledWith(mockImages[0], 0);
@@ -88,14 +88,14 @@ describe('ImageGallery Component', () => {
       </ImageGallery>,
     );
 
-    expect(screen.getByAlt('Image 1')).toBeInTheDocument();
-    expect(screen.getByAlt('Image 2')).toBeInTheDocument();
+    expect(screen.getByAltText('Image 1')).toBeInTheDocument();
+    expect(screen.getByAltText('Image 2')).toBeInTheDocument();
   });
 
   it('should disable preview when enablePreview is false', () => {
     render(<ImageGallery images={mockImages} enablePreview={false} />);
 
-    const firstImage = screen.getByAlt('Image 1');
+    const firstImage = screen.getByAltText('Image 1');
     expect(firstImage).not.toHaveClass('cursor-pointer');
   });
 
@@ -136,7 +136,7 @@ describe('ImageGallery with Infinite Scroll', () => {
   });
 
   it('should call onLoadMore when scrolling to bottom', async () => {
-    const handleLoadMore = jest.fn().mockResolvedValue(undefined);
+    const handleLoadMore = vi.fn().mockResolvedValue(undefined);
 
     render(
       <ImageGallery
@@ -149,7 +149,7 @@ describe('ImageGallery with Infinite Scroll', () => {
 
     // Note: Testing actual intersection observer behavior requires more complex setup
     // This test verifies the component renders with infinite scroll enabled
-    expect(screen.getByAlt('Image 1')).toBeInTheDocument();
+    expect(screen.getByAltText('Image 1')).toBeInTheDocument();
   });
 
   it('should not show loading indicator when hasMore is false', () => {
@@ -171,7 +171,7 @@ describe('ImageGalleryItem Component', () => {
   it('should render image', () => {
     render(<ImageGallery.Item image={mockImage} index={0} />);
 
-    expect(screen.getByAlt('Test Image')).toBeInTheDocument();
+    expect(screen.getByAltText('Test Image')).toBeInTheDocument();
   });
 
   it('should render with thumbnail', () => {
@@ -182,15 +182,15 @@ describe('ImageGalleryItem Component', () => {
 
     render(<ImageGallery.Item image={imageWithThumbnail} index={0} />);
 
-    const img = screen.getByAlt('Test Image');
+    const img = screen.getByAltText('Test Image');
     expect(img).toHaveAttribute('src', 'https://example.com/thumbnail.jpg');
   });
 
   it('should call onClick when clicked', () => {
-    const handleClick = jest.fn();
+    const handleClick = vi.fn();
     render(<ImageGallery.Item image={mockImage} index={0} onClick={handleClick} />);
 
-    const img = screen.getByAlt('Test Image');
+    const img = screen.getByAltText('Test Image');
     fireEvent.click(img);
 
     expect(handleClick).toHaveBeenCalledWith(mockImage, 0);

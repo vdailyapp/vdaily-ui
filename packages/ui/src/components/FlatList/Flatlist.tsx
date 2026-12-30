@@ -26,7 +26,7 @@ export const FlatList: React.FC<FlatListProps> = ({
   }, [data, columnCount]);
 
   const rowRenderer = useCallback(
-    ({ index, key, style }: ListRowProps) => {
+    ({ index, style }: ListRowProps) => {
       return (
         <div key={keyExtractor?.(data[index], index)} style={style} className={`flex w-full flex-row items-center`}>
           {Array(columnCount)

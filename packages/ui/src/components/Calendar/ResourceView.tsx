@@ -11,7 +11,7 @@ import {
   startOfDay,
   endOfDay,
 } from 'date-fns';
-import { ViewProps, CalendarEvent, CalendarResource } from './Calendar.types';
+import { ViewProps, CalendarEvent } from './Calendar.types';
 import { cn } from '../utils';
 
 interface ResourceCellProps {

@@ -41,7 +41,7 @@ describe('Breadcrumb Component', () => {
   });
 
   it('should call onItemClick when clicking an item', () => {
-    const handleClick = jest.fn();
+    const handleClick = vi.fn();
     render(<Breadcrumb items={mockItems} onItemClick={handleClick} />);
     
     const homeLink = screen.getByText('Home').closest('a');
@@ -142,16 +142,12 @@ describe('Breadcrumb Component', () => {
   it('should handle empty items array', () => {
     const { container } = render(<Breadcrumb items={[]} />);
     
-    const nav = container.querySelector('nav');
-    expect(nav).toBeInTheDocument();
-    
-    const items = container.querySelectorAll('li');
-    expect(items.length).toBe(0);
+    expect(container.firstChild).toBeNull();
   });
 
   it('should prevent default click behavior', () => {
-    const handleClick = jest.fn();
-    const preventDefault = jest.fn();
+    const handleClick = vi.fn();
+    const preventDefault = vi.fn();
     render(<Breadcrumb items={mockItems} onItemClick={handleClick} />);
     
     const homeLink = screen.getByText('Home').closest('a');
@@ -195,5 +191,30 @@ describe('BreadcrumbItem Component', () => {
     );
     
     expect(screen.getByTestId('test-icon')).toBeInTheDocument();
+  });
+});
+
+describe('Breadcrumb copy button', () => {
+  const items = [
+    { label: 'Home', path: '/' },
+    { label: 'Products', path: '/products' },
+  ];
+
+  it('should call onCopy after copying the path', async () => {
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true });
+    const handleCopy = vi.fn();
+    render(<Breadcrumb items={items} onCopy={handleCopy} />);
+
+    fireEvent.click(screen.getByTitle('Copy path'));
+
+    await waitFor(() => expect(handleCopy).toHaveBeenCalledWith('/'));
+    expect(writeText).toHaveBeenCalledWith('/');
+  });
+
+  it('should hide the copy button when enableCopy is false', () => {
+    render(<Breadcrumb items={items} enableCopy={false} />);
+
+    expect(screen.queryByTitle('Copy path')).not.toBeInTheDocument();
   });
 });

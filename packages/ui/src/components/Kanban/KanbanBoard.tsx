@@ -1,4 +1,4 @@
-import React, { forwardRef, useCallback, useMemo, useState } from 'react';
+import React, { forwardRef, useCallback, useState } from 'react';
 import {
   DndContext,
   DragEndEvent,
@@ -17,7 +17,7 @@ import { cn } from '../utils';
 
 import { KanbanCard } from './KanbanCard';
 import { KanbanColumn } from './KanbanColumn';
-import { CardMoveEvent, KanbanBoardProps, KanbanCard as KanbanCardType, KanbanColumn as KanbanColumnType } from './Kanban.types';
+import { CardMoveEvent, KanbanBoardProps, KanbanCard as KanbanCardType } from './Kanban.types';
 
 /**
  * Main Kanban Board component with drag-and-drop functionality

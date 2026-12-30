@@ -5,12 +5,9 @@ import type { ImageGalleryItemProps } from './ImageGallery.types';
 
 export const ImageGalleryItem = memo(
   ({ image, index, enablePreview = true, className, onClick }: ImageGalleryItemProps) => {
-    const handleClick = useCallback(
-      (e: React.MouseEvent<HTMLImageElement>) => {
-        onClick?.(image, index);
-      },
-      [image, index, onClick],
-    );
+    const handleClick = useCallback(() => {
+      onClick?.(image, index);
+    }, [image, index, onClick]);
 
     return (
       <div

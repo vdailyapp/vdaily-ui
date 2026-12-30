@@ -3,7 +3,8 @@ import { BreadcrumbItemConfig, RouterConfig } from './Breadcrumb.types';
 
 /**
  * Hook to automatically generate breadcrumbs from router path
- * Supports React Router, Next.js, and custom router configurations
+ * Reads window.location by default. For Next.js or React Router, pass `getCurrentPath`
+ * (e.g. `() => pathname` from `usePathname()`), so the component follows client navigation.
  */
 export function useBreadcrumbs(config?: RouterConfig): {
   items: BreadcrumbItemConfig[];
@@ -14,21 +15,7 @@ export function useBreadcrumbs(config?: RouterConfig): {
       return config.getCurrentPath();
     }
 
-    // Try Next.js
-    if (typeof window !== 'undefined') {
-      // Check for Next.js router
-      try {
-        // @ts-expect-error - Next.js router may not be available
-        const { usePathname } = require('next/navigation');
-        const pathname = usePathname?.();
-        if (pathname) return pathname;
-      } catch {
-        // Next.js not available
-      }
-
-      // Fallback to window.location
-      return window.location.pathname;
-    }
+    if (typeof window !== 'undefined') return window.location.pathname;
 
     return '/';
   }, [config]);
@@ -91,19 +78,6 @@ export function useBreadcrumbNavigation(config?: RouterConfig) {
       if (config?.navigate) {
         config.navigate(path);
         return;
-      }
-
-      // Try Next.js
-      try {
-        // @ts-expect-error - Next.js router may not be available
-        const { useRouter } = require('next/navigation');
-        const router = useRouter?.();
-        if (router?.push) {
-          router.push(path);
-          return;
-        }
-      } catch {
-        // Next.js not available
       }
 
       // Fallback to window.location

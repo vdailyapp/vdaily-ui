@@ -18,7 +18,7 @@
     "isolatedModules": true,
     "allowJs": false,
     "resolveJsonModule": true,
-    "types": ["jest", "node"],
+    "types": ["vitest/globals", "node"],
     "baseUrl": ".",
     "paths": {
       "@/*": ["src/*"],

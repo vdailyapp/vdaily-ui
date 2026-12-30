@@ -21,7 +21,6 @@ const ImagePreview: React.FC<ImagePreviewProps> = ({ isOpen, onClose, value, onS
     height: 0,
   });
 
-  const [url, setUrl] = useState<string>('');
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [isDrawing, setIsDrawing] = useState(false);
   const [startPos, setStartPos] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
@@ -30,7 +29,6 @@ const ImagePreview: React.FC<ImagePreviewProps> = ({ isOpen, onClose, value, onS
 
   useEffect(() => {
     const _url = getPreviewUrl(value);
-    setUrl(_url);
 
     const img = new Image();
     img.src = _url;

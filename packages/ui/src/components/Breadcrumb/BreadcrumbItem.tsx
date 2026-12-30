@@ -7,7 +7,7 @@ import { cn } from '../utils';
  */
 export const BreadcrumbItem = memo(
   forwardRef<HTMLLIElement, BreadcrumbItemProps>(function BreadcrumbItem(
-    { label, path, icon, preview, isLast = false, onClick, className },
+    { label, path, icon, preview, isLast = false, onClick, enableCopy = true, onCopy, className },
     ref,
   ) {
     const [showPreview, setShowPreview] = useState(false);
@@ -30,13 +30,14 @@ export const BreadcrumbItem = memo(
           try {
             await navigator.clipboard.writeText(path);
             setCopied(true);
+            onCopy?.(path);
             setTimeout(() => setCopied(false), 2000);
           } catch (err) {
             console.error('Failed to copy:', err);
           }
         }
       },
-      [path],
+      [path, onCopy],
     );
 
     const handleMouseEnter = useCallback(() => {
@@ -51,7 +52,11 @@ export const BreadcrumbItem = memo(
 
     return (
       <li ref={ref} className={cn('inline-flex items-center', className)}>
-        <div className="relative inline-flex items-center group">
+        <div
+          className="relative inline-flex items-center group"
+          onMouseEnter={handleMouseEnter}
+          onMouseLeave={handleMouseLeave}
+        >
           {isLast ? (
             <span className="inline-flex items-center text-gray-900 dark:text-gray-100 font-medium">
               {icon && <span className="mr-2">{icon}</span>}
@@ -61,8 +66,6 @@ export const BreadcrumbItem = memo(
             <a
               href={path}
               onClick={handleClick}
-              onMouseEnter={handleMouseEnter}
-              onMouseLeave={handleMouseLeave}
               className={cn(
                 'inline-flex items-center',
                 'text-gray-600 dark:text-gray-400',
@@ -77,7 +80,7 @@ export const BreadcrumbItem = memo(
           )}
 
           {/* Copy button */}
-          {path && !isLast && (
+          {enableCopy && path && !isLast && (
             <button
               onClick={handleCopy}
               className={cn(

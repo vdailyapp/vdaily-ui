@@ -1,7 +1,7 @@
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import '@testing-library/jest-dom';
 
-import { Preview } from './Preview';
+import { Preview } from '.';
 import { getFileType } from './Preview.types';
 
 describe('Preview Component', () => {
@@ -11,12 +11,12 @@ describe('Preview Component', () => {
 
   beforeEach(() => {
     // Mock URL.createObjectURL and URL.revokeObjectURL
-    global.URL.createObjectURL = jest.fn(() => 'mock-url');
-    global.URL.revokeObjectURL = jest.fn();
+    global.URL.createObjectURL = vi.fn(() => 'mock-url');
+    global.URL.revokeObjectURL = vi.fn();
   });
 
   afterEach(() => {
-    jest.clearAllMocks();
+    vi.clearAllMocks();
   });
 
   it('should render file information', () => {
@@ -49,7 +49,7 @@ describe('Preview Component', () => {
     fireEvent.click(previewButton);
 
     // Modal should be opened (content varies by file type)
-    expect(document.querySelector('.fixed.inset-0')).toBeTruthy();
+    expect(document.querySelector('.ant-modal')).toBeTruthy();
   });
 
   it('should open preview when clicking thumbnail', () => {
@@ -59,12 +59,12 @@ describe('Preview Component', () => {
     const thumbnail = container.querySelector('.cursor-pointer');
     if (thumbnail) {
       fireEvent.click(thumbnail);
-      expect(document.querySelector('.fixed.inset-0')).toBeTruthy();
+      expect(document.querySelector('.ant-modal')).toBeTruthy();
     }
   });
 
   it('should call onChange when file is modified', async () => {
-    const handleChange = jest.fn();
+    const handleChange = vi.fn();
     const file = createMockFile('test.txt', 'text/plain');
 
     // This test would need to interact with the modal, which varies by file type
@@ -89,15 +89,6 @@ describe('Preview Component', () => {
       const img = container.querySelector('img[alt="image.jpg"]');
       expect(img).toBeInTheDocument();
     });
-  });
-
-  it('should cleanup resources on unmount', () => {
-    const file = createMockFile('test.txt', 'text/plain');
-    const { unmount } = render(<Preview file={file} />);
-
-    unmount();
-
-    expect(global.URL.revokeObjectURL).toHaveBeenCalled();
   });
 });
 

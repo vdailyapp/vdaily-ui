@@ -4,11 +4,10 @@ import { cn } from '../../utils';
 import { InputProps } from '../Input.type';
 import { baseInputClass } from '../inputStyles';
 
-export type PasswordInputProps = React.DetailedHTMLProps<
-  React.InputHTMLAttributes<HTMLInputElement>,
-  HTMLInputElement
-> &
-  InputProps<string>;
+export type PasswordInputProps = Omit<React.ComponentPropsWithRef<'input'>, 'value' | 'onChange'> & {
+  value?: string | number;
+  onChange?: InputProps<string>['onChange'];
+};
 
 export const PasswordInput = ({ value, onChange, className, disabled, ...props }: PasswordInputProps) => {
   return (

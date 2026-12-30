@@ -60,6 +60,17 @@ export interface BreadcrumbItemProps {
   onClick?: (path?: string) => void;
 
   /**
+   * Whether to show the copy path button
+   * @default true
+   */
+  enableCopy?: boolean;
+
+  /**
+   * Handler called after the path is copied
+   */
+  onCopy?: (path: string) => void;
+
+  /**
    * Custom className for styling
    */
   className?: string;

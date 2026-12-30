@@ -75,14 +75,14 @@ This is a **Turborepo + pnpm** monorepo containing a React TypeScript component 
 ```bash
 # Root level (runs across all packages via Turbo)
 pnpm build              # Build all packages
-pnpm build:ui           # Build only @vdailyapp/ui and utils
+pnpm build:packages     # Build every package
 pnpm dev                # Start all dev servers
 pnpm storybook          # Run Storybook (in apps/web)
 
 # In packages/ui/
 pnpm build              # Production build (rimraf dist && rollup)
 pnpm dev                # Watch mode with rollup
-pnpm check-types        # TypeScript check without emit
+pnpm type-check        # TypeScript check without emit
 pnpm test               # Run Vitest
 pnpm sync:shadcn        # Sync component exports in index.ts
 
@@ -291,6 +291,6 @@ const meta: Meta<typeof Component> = {
 1. **Infinite re-renders**: Separate `useEffect` hooks by concern, check dependency arrays
 2. **Missing in build**: New components MUST be exported in `packages/ui/src/components/index.ts`
 3. **Tailwind not working**: Apps must use `transpilePackages: ['@vdailyapp/ui']` in next.config.js
-4. **Type errors**: Run `pnpm check-types` in packages/ui before committing
+4. **Type errors**: Run `pnpm type-check` in packages/ui before committing
 5. **Memory leaks**: Always cleanup in `useEffect` return (URLs, timers, subscriptions)
 ````

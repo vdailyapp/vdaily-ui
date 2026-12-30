@@ -131,7 +131,7 @@ export const Field: React.FC<PropsWithChildren<FieldProps>> = ({
       name={name}
       control={control}
       rules={rules}
-      render={({ field: { onChange, onBlur, value }, fieldState, formState }) => {
+      render={({ field: { onChange, onBlur, value }, fieldState }) => {
         const hasError = !!fieldState.error;
         const inputStyle = hasError ? 'border-red-500 border-[1px]' : '';
 

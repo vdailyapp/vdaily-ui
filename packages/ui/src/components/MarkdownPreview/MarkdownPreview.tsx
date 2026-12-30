@@ -138,7 +138,7 @@ export const MarkdownPreview = forwardRef(function MarkdownPreview(
         remarkPlugins={remarkPlugins}
         rehypePlugins={rehypePlugins}
         components={{
-          code({ node, inline, className, children, ...props }: any) {
+          code({ inline, className, children }: any) {
             return (
               <CodeBlock inline={inline} className={className} onApplyCode={onApplyCode}>
                 {children}

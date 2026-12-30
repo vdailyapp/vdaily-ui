@@ -3,17 +3,17 @@ import React, { useRef, useState } from 'react';
 const FloatableResizableBox = () => {
   const [dimensions, setDimensions] = useState({ width: 200, height: 200 });
   const [position, setPosition] = useState({ x: 0, y: 0 });
-  const boxRef = useRef(null);
-  const resizeHandleRef = useRef(null);
-  const dragHandleRef = useRef(null);
+  const boxRef = useRef<HTMLDivElement>(null);
+  const dragHandleRef = useRef<HTMLDivElement>(null);
 
-  const handleMouseDownResize = (e) => {
+  const handleMouseDownResize = (e: React.MouseEvent) => {
     e.preventDefault();
     document.addEventListener('mousemove', handleMouseMoveResize);
     document.addEventListener('mouseup', handleMouseUpResize);
   };
 
-  const handleMouseMoveResize = (e) => {
+  const handleMouseMoveResize = (e: MouseEvent) => {
+    if (!boxRef.current) return;
     const newWidth = e.clientX - boxRef.current.getBoundingClientRect().left;
     const newHeight = e.clientY - boxRef.current.getBoundingClientRect().top;
     setDimensions({ width: newWidth, height: newHeight });
@@ -24,13 +24,14 @@ const FloatableResizableBox = () => {
     document.removeEventListener('mouseup', handleMouseUpResize);
   };
 
-  const handleMouseDownDrag = (e) => {
+  const handleMouseDownDrag = (e: React.MouseEvent) => {
     e.preventDefault();
     document.addEventListener('mousemove', handleMouseMoveDrag);
     document.addEventListener('mouseup', handleMouseUpDrag);
   };
 
-  const handleMouseMoveDrag = (e) => {
+  const handleMouseMoveDrag = (e: MouseEvent) => {
+    if (!dragHandleRef.current) return;
     setPosition({
       x: e.clientX - dragHandleRef.current.offsetWidth / 2,
       y: e.clientY - dragHandleRef.current.offsetHeight / 2,
@@ -71,7 +72,6 @@ const FloatableResizableBox = () => {
       </div>
       <div>Resize me!</div>
       <div
-        ref={resizeHandleRef}
         onMouseDown={handleMouseDownResize}
         style={{
           width: '10px',

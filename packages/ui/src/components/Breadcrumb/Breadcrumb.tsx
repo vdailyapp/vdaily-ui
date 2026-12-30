@@ -42,12 +42,6 @@ export const BreadcrumbComponent = forwardRef<HTMLElement, BreadcrumbProps>(func
     }
   };
 
-  const handleCopy = (path: string) => {
-    if (onCopy) {
-      onCopy(path);
-    }
-  };
-
   // Render from items prop
   if (items && items.length > 0) {
     return (
@@ -68,6 +62,8 @@ export const BreadcrumbComponent = forwardRef<HTMLElement, BreadcrumbProps>(func
                   preview={enablePreview ? item.preview : undefined}
                   isLast={isLast}
                   onClick={handleItemClick}
+                  enableCopy={enableCopy}
+                  onCopy={onCopy}
                 />
                 {!isLast && (
                   <li className="inline-flex items-center text-gray-400 dark:text-gray-600" aria-hidden="true">
@@ -103,6 +99,8 @@ export const BreadcrumbComponent = forwardRef<HTMLElement, BreadcrumbProps>(func
                 {cloneElement(child, {
                   isLast,
                   onClick: handleItemClick,
+                  enableCopy,
+                  onCopy,
                   ...child.props,
                 })}
                 {!isLast && (

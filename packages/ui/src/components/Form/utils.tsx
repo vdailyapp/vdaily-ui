@@ -1,5 +1,6 @@
 import { FormConfig, FormType } from './Form.types';
 import { flattenObject } from '../utils';
+import { set } from 'lodash';
 import z from 'zod';
 
 export function generateFormConfig(init: Record<string, any>, prefix?: string): FormConfig[] {
@@ -26,7 +27,7 @@ export function generateFormConfig(init: Record<string, any>, prefix?: string): 
       default:
         if (Array.isArray(value)) {
           fieldConfig.type = FormType.Text;
-        } else if (typeof value === 'object') {
+        } else if (typeof value === 'object' && value !== null) {
           formConfig.push(...generateFormConfig(value));
           continue; // Skip adding fieldConfig for nested objects
         }
@@ -44,7 +45,7 @@ export const makeSchema = (config: Field[]) => {
   const shape: Record<string, any> = {};
 
   for (const { name, schema } of config) {
-    _.set(shape, name, schema ?? z.any());
+    set(shape, name, schema ?? z.any());
   }
 
   const convertToZod = (obj: any): z.ZodTypeAny => {

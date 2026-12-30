@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from 'react';
-import moment from 'moment';
 
 import { Icon } from '../Icon';
 
@@ -7,8 +6,8 @@ import AudioPreview from './AudioPreview';
 import DocumentPreview from './DocumentPreview';
 import ImagePreview from './ImagePreview';
 import PDFPreview from './PDFPreview';
-import type { PreviewProps, PreviewSource } from './Preview.types';
-import { getFileType, getPreviewUrl } from './Preview.types';
+import type { PreviewProps } from './Preview.types';
+import { getFileType } from './Preview.types';
 import TextPreview from './TextPreview';
 import UnsupportedPreview from './UnsupportedPreview';
 import VideoPreview from './VideoPreview';
@@ -20,21 +19,16 @@ export const Preview: React.FC<PreviewProps> = ({ file, onChange, className = ''
   const [thumbnail, setThumbnail] = useState<string>('');
 
   useEffect(() => {
-    // Generate thumbnail for certain file types
-    if (file.type.startsWith('image/') || file.type.startsWith('video/') || file.type.startsWith('audio/')) {
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        if (e.target?.result) {
-          setThumbnail(e.target.result as string);
-        }
-      };
-      reader.readAsDataURL(file);
-    }
+    setThumbnail('');
+    // Only images can be rendered in the <img> thumbnail
+    if (!file.type.startsWith('image/')) return;
+
+    const reader = new FileReader();
+    reader.onload = () => setThumbnail(reader.result as string);
+    reader.readAsDataURL(file);
 
     return () => {
-      if (thumbnail) {
-        URL.revokeObjectURL(thumbnail);
-      }
+      reader.onload = null;
     };
   }, [file]);
 

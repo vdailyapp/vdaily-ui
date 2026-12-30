@@ -1,5 +1,4 @@
 import type { ReactNode } from 'react';
-import type * as THREE from 'three';
 
 /**
  * Props for the Scene3D Canvas component

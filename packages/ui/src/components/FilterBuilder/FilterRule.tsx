@@ -70,22 +70,12 @@ export const FilterRule: React.FC<FilterRuleProps> = ({ rule, fields, onChange, 
       return (
         <TextInput
           value={rule.value || ''}
-          onChange={(e) => {
-            const value = typeof e === 'string' ? e : e.target.value;
-            handleValueChange(value);
-          }}
+          onChange={handleValueChange}
           placeholder="Value"
           className="flex-1"
         />
       );
     }
-
-    const inputProps = {
-      value: rule.value || '',
-      onChange: handleValueChange,
-      placeholder: 'Value',
-      className: 'flex-1',
-    };
 
     switch (selectedField.type) {
       case 'number':
@@ -135,10 +125,7 @@ export const FilterRule: React.FC<FilterRuleProps> = ({ rule, fields, onChange, 
         return (
           <TextInput
             value={rule.value || ''}
-            onChange={(e) => {
-              const value = typeof e === 'string' ? e : e.target.value;
-              handleValueChange(value);
-            }}
+            onChange={handleValueChange}
             placeholder="Value"
             className="flex-1"
           />
@@ -174,10 +161,7 @@ export const FilterRule: React.FC<FilterRuleProps> = ({ rule, fields, onChange, 
         return (
           <TextInput
             value={rule.value2 || ''}
-            onChange={(e) => {
-              const value = typeof e === 'string' ? e : e.target.value;
-              handleValue2Change(value);
-            }}
+            onChange={handleValue2Change}
             placeholder="Value 2"
             className="flex-1"
           />

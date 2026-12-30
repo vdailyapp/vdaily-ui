@@ -66,7 +66,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
     loading,
     title,
     className,
-    variant = 'primary',
+    variant: _variant, // applied through the theme, must not reach the DOM
     size = 'md',
     startIcon,
     endIcon,

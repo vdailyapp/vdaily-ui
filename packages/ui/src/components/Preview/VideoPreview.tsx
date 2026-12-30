@@ -1,6 +1,6 @@
 import React, { memo, useEffect, useState } from 'react';
 
-import type { BasePreviewProps, PreviewSource } from './Preview.types';
+import type { BasePreviewProps } from './Preview.types';
 import { getPreviewUrl } from './Preview.types';
 
 export type VideoPreviewProps = BasePreviewProps;
