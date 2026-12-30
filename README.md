@@ -2,6 +2,8 @@
 
 React UI packages used by the VDaily apps.
 
+**[Browse the components in Storybook](https://vdailyapp.github.io/vdaily-ui/)**
+
 | Package | What it is |
 | --- | --- |
 | [`@vdailyapp/ui`](packages/ui) | Full component library on Tailwind CSS, Radix UI and Ant Design: forms, tables, calendar, kanban, chat, charts, flow and more |

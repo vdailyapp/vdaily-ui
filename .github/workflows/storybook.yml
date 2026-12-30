@@ -1,12 +1,11 @@
 name: Storybook
 
 # Builds Storybook on every push and publishes it to GitHub Pages.
-# Pages needs a public repository on the free plan, so the deploy job waits for that.
+# Pages needs a public repository on the free plan, so private copies skip the deploy.
 
 on:
   push:
     branches: [main]
-  public:
   workflow_dispatch:
 
 permissions:
