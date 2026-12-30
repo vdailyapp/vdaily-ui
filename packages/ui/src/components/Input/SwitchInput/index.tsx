@@ -1,5 +1,4 @@
 import React from 'react';
-import { motion } from 'motion/react';
 
 import { cn } from '../../utils';
 import { InputProps } from '../Input.type';
@@ -26,15 +25,11 @@ export const SwitchInput: React.FC<SwitchInputProps> = ({ value, onChange, disab
           !disabled && 'hover:shadow-md',
         )}
       >
-        <motion.span
+        <span
           className="inline-block h-5 w-5 transform rounded-full bg-white shadow-lg ring-0"
-          animate={{
-            x: value ? 20 : 0,
-            transition: {
-              type: 'spring',
-              stiffness: 400,
-              damping: 25,
-            },
+          style={{
+            transform: `translateX(${value ? 20 : 0}px)`,
+            transition: 'transform 300ms cubic-bezier(0.34, 1.3, 0.64, 1)', // slight overshoot, like a spring
           }}
         />
       </button>

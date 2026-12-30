@@ -1,6 +1,8 @@
 import React, { memo } from 'react';
 
-import { Icon } from '../Icon';
+import { FaFileAlt } from '../Icon/fontAwesome';
+
+import { BaseIcon } from '../Icon/BaseIcon';
 
 export type UnsupportedPreviewProps = {
   /** The file or URL that cannot be previewed */
@@ -20,7 +22,7 @@ const UnsupportedPreview: React.FC<UnsupportedPreviewProps> = ({ value, classNam
       className={`flex flex-col items-center justify-center space-y-4 rounded-lg border-2 border-dashed border-gray-300 bg-gray-50 p-8 ${className}`}
       style={style}
     >
-      <Icon name="FaFileAlt:fa5" className="h-16 w-16 text-gray-400" />
+      <BaseIcon as={FaFileAlt} className="h-16 w-16 text-gray-400" />
       <div className="text-center">
         <p className="text-lg font-medium text-gray-700">{fileName}</p>
         {fileSize && <p className="mt-1 text-sm text-gray-500">{fileSize}</p>}

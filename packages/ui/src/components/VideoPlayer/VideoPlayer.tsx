@@ -1,5 +1,7 @@
 import React, { forwardRef, useRef, useState, useEffect, useCallback, useImperativeHandle, memo } from 'react';
-import { Icon } from '../Icon';
+import { Maximize, Minimize, Pause, Play, Volume1, Volume2, VolumeX } from 'lucide-react';
+
+import { BaseIcon } from '../Icon/BaseIcon';
 import { cn } from '../utils';
 
 export interface VideoPlayerProps extends Omit<React.VideoHTMLAttributes<HTMLVideoElement>, 'controls' | 'src' | 'onPlay' | 'onPause' | 'onEnded' | 'onTimeUpdate' | 'onVolumeChange'> {
@@ -492,8 +494,8 @@ export const VideoPlayer = memo(
                   className="hover:bg-white/20 p-2 rounded transition-colors"
                   aria-label={isPlaying ? 'Pause' : 'Play'}
                 >
-                  <Icon
-                    name={isPlaying ? 'Pause' : 'Play'}
+                  <BaseIcon
+                    as={isPlaying ? Pause : Play}
                     fontSize={20}
                     className="text-white"
                   />
@@ -518,8 +520,8 @@ export const VideoPlayer = memo(
                     className="hover:bg-white/20 p-2 rounded transition-colors"
                     aria-label={isMuted ? 'Unmute' : 'Mute'}
                   >
-                    <Icon
-                      name={isMuted || volume === 0 ? 'VolumeX' : volume < 0.5 ? 'Volume1' : 'Volume2'}
+                    <BaseIcon
+                      as={isMuted || volume === 0 ? VolumeX : volume < 0.5 ? Volume1 : Volume2}
                       fontSize={20}
                       className="text-white"
                     />
@@ -549,8 +551,8 @@ export const VideoPlayer = memo(
                   className="hover:bg-white/20 p-2 rounded transition-colors"
                   aria-label={isFullscreen ? 'Exit fullscreen' : 'Enter fullscreen'}
                 >
-                  <Icon
-                    name={isFullscreen ? 'Minimize' : 'Maximize'}
+                  <BaseIcon
+                    as={isFullscreen ? Minimize : Maximize}
                     fontSize={20}
                     className="text-white"
                   />

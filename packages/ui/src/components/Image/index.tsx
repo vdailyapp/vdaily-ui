@@ -1,5 +1,7 @@
-import React, { memo, useState, useCallback } from 'react';
-import { Modal } from '../Modal';
+import React, { lazy, memo, Suspense, useState, useCallback } from 'react';
+
+// Most images never open a preview, so the modal is only downloaded on the first click
+const Modal = lazy(() => import('../Modal').then(({ Modal }) => ({ default: Modal })));
 
 export interface ImageProps extends Omit<React.ImgHTMLAttributes<HTMLImageElement>, 'onError'> {
   /** Alternative text for the image - required for accessibility */
@@ -28,12 +30,14 @@ export const Image = memo(
     ...restProps
   }: ImageProps) => {
     const [isPreviewOpen, setIsPreviewOpen] = useState(false);
+    const [hasOpenedPreview, setHasOpenedPreview] = useState(false);
     const [hasError, setHasError] = useState(false);
 
     const handlePreviewOpen = useCallback(
       (e: React.MouseEvent<HTMLImageElement>) => {
         if (isPreview) {
           setIsPreviewOpen(true);
+          setHasOpenedPreview(true);
         }
         onClick?.(e);
       },
@@ -69,16 +73,18 @@ export const Image = memo(
           {...restProps}
         />
 
-        {isPreview && (
-          <Modal
-            isOpen={isPreviewOpen}
-            onClose={handlePreviewClose}
-            className={`max-w-screen-lg ${previewClassName || ''}`}
-          >
-            <div className="flex items-center justify-center">
-              <img src={src} alt={alt} className="max-h-[90vh] w-auto" style={{ objectFit: 'contain' }} />
-            </div>
-          </Modal>
+        {isPreview && hasOpenedPreview && (
+          <Suspense fallback={null}>
+            <Modal
+              isOpen={isPreviewOpen}
+              onClose={handlePreviewClose}
+              className={`max-w-screen-lg ${previewClassName || ''}`}
+            >
+              <div className="flex items-center justify-center">
+                <img src={src} alt={alt} className="max-h-[90vh] w-auto" style={{ objectFit: 'contain' }} />
+              </div>
+            </Modal>
+          </Suspense>
         )}
       </>
     );

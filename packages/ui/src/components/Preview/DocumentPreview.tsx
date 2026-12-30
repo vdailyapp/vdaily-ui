@@ -1,6 +1,8 @@
 import React, { memo, useEffect, useState } from 'react';
 
-import { Icon } from '../Icon';
+import { FaFileAlt } from '../Icon/fontAwesome';
+
+import { BaseIcon } from '../Icon/BaseIcon';
 
 import type { BasePreviewProps } from './Preview.types';
 import { getPreviewUrl } from './Preview.types';
@@ -52,7 +54,7 @@ const DocumentPreview: React.FC<DocumentPreviewProps> = ({
         className={`flex flex-col items-center justify-center space-y-4 rounded-lg border-2 border-dashed border-gray-300 bg-gray-50 p-8 ${className}`}
         style={{ height, ...style }}
       >
-        <Icon name="FaFileAlt:fa5" className="h-16 w-16 text-gray-400" />
+        <BaseIcon as={FaFileAlt} className="h-16 w-16 text-gray-400" />
         <div className="text-center">
           <p className="text-lg font-medium text-gray-700">{fileName}</p>
           <p className="mt-2 text-sm text-gray-500">

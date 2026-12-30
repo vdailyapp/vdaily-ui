@@ -1,7 +1,9 @@
 import React, { useMemo } from 'react';
 
 import { Button } from '../Button';
-import { Icon } from '../Icon';
+import { Trash2 } from 'lucide-react';
+
+import { BaseIcon } from '../Icon/BaseIcon';
 import { DateInput } from '../Input/DateInput';
 import { NumberInput } from '../Input/NumberInput';
 import { SelectInput } from '../Input/SelectInput';
@@ -202,7 +204,7 @@ export const FilterRule: React.FC<FilterRuleProps> = ({ rule, fields, onChange, 
         onClick={onRemove}
         className={cn('text-red-600 hover:text-red-700 hover:bg-red-50 p-2')}
       >
-        <Icon name="Trash2" fontSize={18} />
+        <BaseIcon as={Trash2} fontSize={18} />
       </Button>
     </div>
   );

@@ -2,7 +2,10 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useDropzone, FileRejection, Accept } from 'react-dropzone-esm';
 import { v4 as uuidv4 } from 'uuid';
 
-import { Icon } from '../../Icon';
+import { Trash } from 'lucide-react';
+import { FaUpload } from '../../Icon/fontAwesome';
+
+import { BaseIcon } from '../../Icon/BaseIcon';
 import { Preview } from '../../Preview/Preview';
 import { InputProps } from '../Input.type';
 import { Button } from '../../Button';
@@ -164,8 +167,8 @@ const FileInput = ({
         <input {...(getInputProps() as React.InputHTMLAttributes<HTMLInputElement>)} />
         <div className="flex flex-col items-center justify-center gap-3 text-center">
           <div className={`rounded-full p-3 transition-colors ${isDragActive ? 'bg-blue-100' : 'bg-gray-100'}`}>
-            <Icon
-              name="FaUpload:fa6"
+            <BaseIcon
+              as={FaUpload}
               className={`h-6 w-6 transition-colors ${isDragActive ? 'text-blue-600' : 'text-gray-500'}`}
             />
           </div>
@@ -224,7 +227,7 @@ const FileInput = ({
                   className="flex-shrink-0 rounded-full p-2 text-red-600 transition-all hover:bg-red-50 hover:text-red-700"
                   aria-label="Remove file"
                 >
-                  <Icon name="Trash" className="h-4 w-4" />
+                  <BaseIcon as={Trash} className="h-4 w-4" />
                 </Button>
               </div>
             ))}

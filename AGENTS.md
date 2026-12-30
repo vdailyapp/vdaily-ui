@@ -34,6 +34,7 @@ This document provides essential information for AI agents working on the VDaily
 - `pnpm test -t 'pattern'`: Run specific tests by name.
 - `pnpm test path/to/file.test.tsx`: Run a single test file.
 - `pnpm type-check`: Run TypeScript check.
+- `pnpm size`: After a build, print the initial and lazy bundle size of every component.
 - `pnpm sync:shadcn`: Sync component exports.
 
 ## Code Style & Conventions
@@ -81,6 +82,12 @@ This document provides essential information for AI agents working on the VDaily
 - **Forms**: Use `onError` callback in `Form` component to handle validation failures.
 - **Logic**: Use `try/catch` with specific error logging. Avoid swallowing errors.
 - **Cleanup**: Always return a cleanup function in `useEffect` for timers, subscriptions, or object URLs.
+
+### 7. Bundle Size
+
+- Inside the library, render icons with `BaseIcon` and an icon imported from `lucide-react`. Do not use `Icon` or `react-icons/<set>`: both pull in whole icon sets.
+- Load heavy editors and rarely opened UI with `React.lazy`, as in `Input/Codemirror`.
+- Do not re-export third-party names directly (`export { x } from 'pkg'`). They stay in every bundle when the package lacks `sideEffects: false`.
 
 ## Memory & Decisions
 

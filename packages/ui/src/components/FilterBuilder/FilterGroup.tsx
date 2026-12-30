@@ -1,7 +1,9 @@
 import React from 'react';
 
 import { Button } from '../Button';
-import { Icon } from '../Icon';
+import { FolderPlus, Plus, Trash2 } from 'lucide-react';
+
+import { BaseIcon } from '../Icon/BaseIcon';
 import { SelectInput } from '../Input/SelectInput';
 import { cn } from '../utils';
 
@@ -105,7 +107,7 @@ export const FilterGroup: React.FC<FilterGroupProps> = ({
             onClick={onRemove}
             className="ml-auto text-red-600 hover:text-red-700 hover:bg-red-50"
           >
-            <Icon name="Trash2" fontSize={16} className="mr-1" />
+            <BaseIcon as={Trash2} fontSize={16} className="mr-1" />
             Remove Group
           </Button>
         )}
@@ -145,12 +147,12 @@ export const FilterGroup: React.FC<FilterGroupProps> = ({
       {/* Action Buttons */}
       <div className="flex gap-2 pt-2">
         <Button variant="secondary" size="sm" onClick={handleAddRule} className="text-blue-600 hover:text-blue-700">
-          <Icon name="Plus" fontSize={16} className="mr-1" />
+          <BaseIcon as={Plus} fontSize={16} className="mr-1" />
           Add Rule
         </Button>
         {canAddGroup && (
           <Button variant="secondary" size="sm" onClick={handleAddGroup} className="text-green-600 hover:text-green-700">
-            <Icon name="FolderPlus" fontSize={16} className="mr-1" />
+            <BaseIcon as={FolderPlus} fontSize={16} className="mr-1" />
             Add Group
           </Button>
         )}

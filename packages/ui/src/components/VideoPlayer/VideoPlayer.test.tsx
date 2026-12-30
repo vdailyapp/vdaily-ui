@@ -4,11 +4,6 @@ import '@testing-library/jest-dom';
 import { createRef } from 'react';
 import { vi } from 'vitest';
 
-// Mock the Icon component
-vi.mock('../Icon', () => ({
-  Icon: ({ name }: { name: string }) => <span data-testid={`icon-${name}`}>{name}</span>,
-}));
-
 describe('VideoPlayer Component', () => {
   const mockSrc = 'https://example.com/video.mp4';
   

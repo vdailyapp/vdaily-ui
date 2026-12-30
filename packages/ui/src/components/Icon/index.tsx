@@ -1,33 +1,26 @@
+import { ComponentType, lazy, ReactElement, Suspense } from 'react';
 import { IconBaseProps } from 'react-icons';
-import * as fa5Icons from 'react-icons/fa';
-import * as fa6Icons from 'react-icons/fa6';
-import * as fcIcons from 'react-icons/fc';
-import * as ioIcons from 'react-icons/io';
-import * as luIcons from 'react-icons/lu';
-import * as luxIcon from 'lucide-react';
-import { get, merge } from 'lodash';
 
-import { cn } from '../utils';
+import { BaseIcon } from './BaseIcon';
 
-// Constants
-const DEFAULT_FONT_SIZE = 24;
+export { allIconName } from './iconNames';
+
 const DEFAULT_ICON_SET = 'default';
 
-// Icon set definitions with stronger typing
-const iconSets = {
-  default: luxIcon,
-  lu: luIcons,
-  fa6: fa6Icons,
-  fc: fcIcons,
-  fa5: fa5Icons,
-  io: ioIcons,
-  svg: {},
-} as const;
+// Icon sets are large, so each one is only downloaded when an icon of that set is rendered
+type IconSets = {
+  default: typeof import('lucide-react');
+  lu: typeof import('react-icons/lu');
+  fa6: typeof import('react-icons/fa6');
+  fc: typeof import('react-icons/fc');
+  fa5: typeof import('react-icons/fa');
+  io: typeof import('react-icons/io');
+  svg: object;
+};
 
-type IconSet = typeof iconSets;
-type IconSetKey = keyof IconSet;
+type IconSetKey = keyof IconSets;
 
-export type IconSetName<T extends keyof typeof iconSets> = keyof (typeof iconSets)[T];
+export type IconSetName<T extends IconSetKey> = keyof IconSets[T];
 export type IconName =
   | `${IconSetName<'lu'>}:lu`
   | `${IconSetName<'fa6'>}:fa6`
@@ -37,68 +30,62 @@ export type IconName =
   | `${IconSetName<'io'>}:io`
   | IconSetName<'default'>;
 
-const getAllIconNames = () =>
-  Object.entries(iconSets).flatMap(([set, icons]) => Object.keys(icons).map((icon) => `${icon}:${set}`));
-
-export const allIconName = getAllIconNames();
-
 // Type definitions
-type BaseIconProps = {
+type NamedIconProps = {
   name: IconName;
   type?: IconSetKey;
   fontSize?: number;
   width?: number;
   height?: number;
   className?: string;
-  fallback?: React.ReactElement;
+  fallback?: ReactElement;
 };
 
-export type IconProps = BaseIconProps & IconBaseProps;
+export type IconProps = NamedIconProps & IconBaseProps;
 
-const getIconComponent = (name: string, type: IconSetKey): React.ComponentType<IconBaseProps> | undefined => {
-  const iconSet = get(iconSets, type || DEFAULT_ICON_SET);
-  return get(iconSet, name);
+type IconSetProps = IconBaseProps &
+  Pick<IconProps, 'fontSize' | 'width' | 'height'> & { iconName: string; fallback: ReactElement };
+
+const lazyIconSet = (load: () => Promise<any>) =>
+  lazy(() =>
+    load()
+      .catch(() => ({})) // offline or outdated chunk: show the fallback instead of crashing the page
+      .then((icons) => ({
+        default: ({ iconName, fallback, ...props }: IconSetProps) => {
+          const IconComponent: ComponentType<IconBaseProps> | undefined = icons[iconName];
+          if (!IconComponent) {
+            console.error(`Icon not found: ${iconName}`);
+            return fallback;
+          }
+          return <BaseIcon as={IconComponent} {...props} />;
+        },
+      })),
+  );
+
+const iconSets: Partial<Record<string, ReturnType<typeof lazyIconSet>>> = {
+  default: lazyIconSet(() => import('lucide-react')),
+  lu: lazyIconSet(() => import('react-icons/lu')),
+  fa6: lazyIconSet(() => import('react-icons/fa6')),
+  fc: lazyIconSet(() => import('react-icons/fc')),
+  fa5: lazyIconSet(() => import('react-icons/fa')),
+  io: lazyIconSet(() => import('react-icons/io')),
 };
 
-export function Icon({
-  name,
-  type = DEFAULT_ICON_SET,
-  fontSize = DEFAULT_FONT_SIZE,
-  width,
-  height,
-  className,
-  fallback = <></>,
-  ...props
-}: IconProps): React.ReactElement {
-  try {
-    const [iconName, iconType = type] = name?.split(':') as [string, IconSetKey];
+export function Icon({ name, type = DEFAULT_ICON_SET, fallback = <></>, ...props }: IconProps): ReactElement {
+  const [iconName, iconType = type] = (name ?? '').split(':');
+  const IconSet = iconSets[iconType];
 
-    if (!iconName) {
-      console.error('Invalid icon name provided:', name);
-      return fallback;
-    }
-
-    const IconComponent = getIconComponent(iconName, iconType);
-
-    if (!IconComponent) {
-      console.error(`Icon not found: ${name}`);
-      return fallback;
-    }
-
-    const dimensions = {
-      width: width || fontSize,
-      height: height || fontSize,
-    };
-
-    const iconProps = merge({}, dimensions, props);
-
-    return (
-      <div className={cn('inline-flex items-center justify-center', className)}>
-        <IconComponent {...iconProps} />
-      </div>
-    );
-  } catch (error) {
-    console.error('Error rendering icon:', error);
+  if (!iconName || !IconSet) {
+    console.error(iconName ? `Icon not found: ${name}` : `Invalid icon name provided: ${name}`);
     return fallback;
   }
+
+  const { fontSize, width, height, className } = props;
+
+  return (
+    // An empty icon of the same size holds the place while the set loads
+    <Suspense fallback={<BaseIcon {...{ fontSize, width, height, className }} aria-hidden />}>
+      <IconSet iconName={iconName} fallback={fallback} {...props} />
+    </Suspense>
+  );
 }

@@ -30,6 +30,16 @@ A single component can also be imported on its own:
 import { Button } from '@vdailyapp/ui/components/Button';
 ```
 
+## Bundle size
+
+- Use a bundler that supports tree shaking and `import()` (Vite, Next.js, webpack, Rollup).
+- `Icon` downloads an icon set the first time a name from it is rendered. When the icon is known in advance,
+  import it from `lucide-react` directly; it is much smaller.
+- `allIconName` bundles every icon set (about 5 MB). Only use it for an icon picker, behind `import()`.
+- `Codemirror`, `MarkdownEditor` and the preview of `Image` are downloaded when first shown.
+
+After `pnpm build`, run `pnpm size` to see what each component adds to an app, or `pnpm size Form` for one of them.
+
 ## Optional peer dependencies
 
 Install these only for the components that use them. Without them, import the other components

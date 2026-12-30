@@ -23,8 +23,7 @@
     "paths": {
       "@/*": ["src/*"],
       "*.svg": ["./src/global.d.ts"]
-    },
-    "jsxImportSource": "@emotion/react"
+    }
   },
   "include": ["src"],
   "exclude": [

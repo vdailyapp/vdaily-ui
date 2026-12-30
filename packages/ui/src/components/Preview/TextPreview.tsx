@@ -1,6 +1,6 @@
 import React, { memo, useEffect, useState } from 'react';
 
-import { CodeInput } from '../Input';
+import { CodeInput } from '../Input/CodeInput';
 import { Modal } from '../Modal';
 
 import type { ModalPreviewProps } from './Preview.types';

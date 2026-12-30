@@ -49,6 +49,7 @@
     "lint": "eslint . --max-warnings 0",
     "lint:fix": "eslint . --fix",
     "test": "vitest run",
+    "size": "node ./scripts/bundle-size.mjs",
     "sync:shadcn": "node ./scripts/sync-index.cjs",
     "type-check": "tsc --noEmit"
   },
@@ -123,6 +124,7 @@
     "autoprefixer": "^10.4.20",
     "echarts": "^6.0.0",
     "echarts-for-react": "^3.0.2",
+    "esbuild": "^0.25.10",
     "eslint": "^9.28.0",
     "eslint-config-prettier": "^9.1.0",
     "eslint-plugin-react-hooks": "^5.2.0",

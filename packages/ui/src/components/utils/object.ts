@@ -1,11 +1,11 @@
-import _ from 'lodash';
+import { forOwn, isArray, isDate, isObject } from 'lodash';
 export function flattenObject(obj: any): any {
   const result: any = {};
 
   function recurse(curr: object, key: string) {
-    if (_.isObject(curr) && !_.isDate(curr)) {
-      if (_.isArray(curr)) {
-        if (curr.every((value) => !_.isObject(value))) {
+    if (isObject(curr) && !isDate(curr)) {
+      if (isArray(curr)) {
+        if (curr.every((value) => !isObject(value))) {
           // Array contains only primitive data; assign as-is
           result[key] = curr;
         } else {
@@ -17,7 +17,7 @@ export function flattenObject(obj: any): any {
         }
       } else {
         // Regular object; recurse into properties
-        _.forOwn(curr, (value, prop) => {
+        forOwn(curr, (value, prop) => {
           const newKey = key ? `${key}.${prop}` : prop;
           recurse(value, newKey);
         });

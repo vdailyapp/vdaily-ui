@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from 'react';
 
-import { Icon } from '../Icon';
+import { FaFileAlt, FaTimes } from '../Icon/fontAwesome';
+
+import { BaseIcon } from '../Icon/BaseIcon';
 
 import AudioPreview from './AudioPreview';
 import DocumentPreview from './DocumentPreview';
@@ -57,7 +59,7 @@ export const Preview: React.FC<PreviewProps> = ({ file, onChange, className = ''
                   onClick={() => setOpenPreview(false)}
                   className="absolute -right-4 -top-4 rounded-full bg-white p-2 text-gray-800 hover:bg-gray-200"
                 >
-                  <Icon name="FaTimes:fa5" className="h-6 w-6" />
+                  <BaseIcon as={FaTimes} className="h-6 w-6" />
                 </button>
                 <VideoPreview value={file} />
               </div>
@@ -75,7 +77,7 @@ export const Preview: React.FC<PreviewProps> = ({ file, onChange, className = ''
                   onClick={() => setOpenPreview(false)}
                   className="absolute -right-4 -top-4 rounded-full bg-white p-2 text-gray-800 hover:bg-gray-200"
                 >
-                  <Icon name="FaTimes:fa5" className="h-6 w-6" />
+                  <BaseIcon as={FaTimes} className="h-6 w-6" />
                 </button>
                 <AudioPreview value={file} />
               </div>
@@ -93,7 +95,7 @@ export const Preview: React.FC<PreviewProps> = ({ file, onChange, className = ''
                   onClick={() => setOpenPreview(false)}
                   className="absolute -right-4 -top-4 rounded-full bg-white p-2 text-gray-800 hover:bg-gray-200"
                 >
-                  <Icon name="FaTimes:fa5" className="h-6 w-6" />
+                  <BaseIcon as={FaTimes} className="h-6 w-6" />
                 </button>
                 <PDFPreview value={file} height="100%" />
               </div>
@@ -111,7 +113,7 @@ export const Preview: React.FC<PreviewProps> = ({ file, onChange, className = ''
                   onClick={() => setOpenPreview(false)}
                   className="absolute -right-4 -top-4 rounded-full bg-white p-2 text-gray-800 hover:bg-gray-200"
                 >
-                  <Icon name="FaTimes:fa5" className="h-6 w-6" />
+                  <BaseIcon as={FaTimes} className="h-6 w-6" />
                 </button>
                 <DocumentPreview value={file} height="100%" />
               </div>
@@ -142,7 +144,7 @@ export const Preview: React.FC<PreviewProps> = ({ file, onChange, className = ''
                   onClick={() => setOpenPreview(false)}
                   className="absolute -right-4 -top-4 rounded-full bg-white p-2 text-gray-800 hover:bg-gray-200"
                 >
-                  <Icon name="FaTimes:fa5" className="h-6 w-6" />
+                  <BaseIcon as={FaTimes} className="h-6 w-6" />
                 </button>
                 <UnsupportedPreview value={file} />
               </div>
@@ -168,7 +170,7 @@ export const Preview: React.FC<PreviewProps> = ({ file, onChange, className = ''
             {thumbnail ? (
               <img src={thumbnail} alt={file.name} className="h-12 w-12 rounded-md object-cover" />
             ) : (
-              <Icon name="FaFileAlt:fa5" className="h-6 w-6 text-gray-400" />
+              <BaseIcon as={FaFileAlt} className="h-6 w-6 text-gray-400" />
             )}
           </div>
 
