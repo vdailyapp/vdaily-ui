@@ -13,6 +13,14 @@ All packages share one version.
 
 ## Quick start
 
+The packages are on GitHub Packages, which needs a token even to install. Create a
+[personal access token](https://github.com/settings/tokens) with the `read:packages` scope and add this to `.npmrc`:
+
+```ini
+@vdailyapp:registry=https://npm.pkg.github.com
+//npm.pkg.github.com/:_authToken=${GITHUB_TOKEN}
+```
+
 ```bash
 pnpm add @vdailyapp/ui
 ```

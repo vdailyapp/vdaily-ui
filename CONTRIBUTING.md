@@ -11,4 +11,4 @@ Use [Conventional Commits](https://www.conventionalcommits.org): the release wor
 
 ## Releasing (maintainers)
 
-Run the **Release** workflow from the Actions tab. It raises the shared version, tags it and publishes every package to npm. It needs the `NPM_TOKEN` repository secret.
+Run the **Release** workflow from the Actions tab. It raises the shared version, tags it and publishes every package to GitHub Packages.

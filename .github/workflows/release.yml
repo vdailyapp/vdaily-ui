@@ -1,7 +1,7 @@
 name: Release
 
-# Raises the shared version, tags it and publishes every package to npm.
-# Needs the NPM_TOKEN secret. Rules live in https://github.com/vdailyapp/actions
+# Raises the shared version, tags it and publishes every package to GitHub Packages.
+# Rules live in https://github.com/vdailyapp/actions
 
 on:
   workflow_dispatch:
@@ -35,8 +35,7 @@ jobs:
       packages: write
     with:
       ecosystem: npm
+      npm-registry: https://npm.pkg.github.com
       ref: ${{ needs.release.outputs.tag }}
       working-directory: packages/${{ matrix.package }}
       build-command: npm install -g pnpm@8.15.6 bun@1.4.3 && pnpm install --frozen-lockfile && pnpm run build
-    secrets:
-      token: ${{ secrets.NPM_TOKEN }}
